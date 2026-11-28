@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from 'motion/react'
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
-import { TRAVEL_TIPS } from '../config'
+import { STAYS, TRAVEL_TIPS } from '../config'
 import { Btn, Card, Eyebrow, H2, LockedPage, useToast } from '../components/ui'
 import { fmtDate, isUnlocked, phaseInfo } from '../lib/phase'
 import { sb } from '../lib/supabase'
@@ -137,6 +137,23 @@ function TravelDesk() {
           </div>
         </Card>
       </>}
+
+      <Card>
+        <Eyebrow>Where to stay</Eyebrow>
+        <p className="mt-1 text-sm text-muted">Hotels near Flag’s Banquet, Evershine Mall. Rates change daily, so check before booking. Staying with family? Just add it in your travel plan.</p>
+        <ul className="mt-3 space-y-2">
+          {STAYS.map(h => (
+            <li key={h.name}>
+              <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.name + ' ' + h.area + ' Mumbai')}`} target="_blank" rel="noreferrer"
+                className="flex items-start gap-3 rounded-2xl bg-cream p-3">
+                <span className={`mt-0.5 shrink-0 rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase ${h.tier === 'Closest' ? 'bg-rani text-white' : h.tier === 'Premium' ? 'bg-gold text-plum' : 'bg-line text-ink-soft'}`}>{h.tier}</span>
+                <span className="min-w-0 flex-1"><span className="block font-bold">{h.name}</span><span className="block text-xs text-muted">{h.area}</span><span className="mt-0.5 block text-sm text-ink-soft">{h.note}</span></span>
+                <span className="text-rani">📍</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Card>
 
       <Card>
         <Eyebrow>Good to know</Eyebrow>

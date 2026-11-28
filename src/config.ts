@@ -265,3 +265,14 @@ export const BINGO_MOMENTS = [
   'Someone says “in our time…”', 'The bride laughs mid-ritual', 'Group photo with 20+ people',
   'Someone wears #18', 'Kid steals the spotlight on stage',
 ]
+
+// ── Where to stay (Phase 2 travel desk) ── researched 28 Nov 2026; confirm before Feb. No prices: they change daily.
+// TODO(Hetansh): if you book a room block / family rate somewhere, add it here with a note.
+export const STAYS: { name: string; tier: 'Closest' | 'Comfort' | 'Premium'; area: string; note: string }[] = [
+  { name: 'Hotel Sai Palace Grand Malad', tier: 'Closest', area: 'New Link Road, Evershine Nagar, Malad West', note: 'Same road as the venue, the most convenient for the wedding day.' },
+  { name: 'Lemon Tree Premier Malad', tier: 'Comfort', area: 'Malad West, near Inorbit Mall', note: 'Well reviewed, short drive to Evershine Mall.' },
+  { name: 'Hotel Mumbai House Mindspace', tier: 'Comfort', area: 'Mindspace, Malad West', note: 'Budget-friendly and close to Inorbit Mall.' },
+  { name: 'Sheetal Residency', tier: 'Comfort', area: 'Malad West, near Inorbit Mall', note: 'Simple and close by.' },
+  { name: 'Radisson Mumbai Goregaon', tier: 'Premium', area: 'Goregaon West', note: 'Upscale, about one suburb south of Malad.' },
+  { name: 'The Fern, Goregaon', tier: 'Premium', area: 'Goregaon', note: 'Upscale with good reviews; a short drive from the venue.' },
+]
