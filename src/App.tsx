@@ -22,6 +22,8 @@ const Hunt = lazy(() => import('./pages/Hunt'))
 const Live = lazy(() => import('./pages/Live'))
 const CheckIn = lazy(() => import('./pages/CheckIn'))
 const Wall = lazy(() => import('./pages/Wall'))
+const OgCard = lazy(() => import('./pages/Exports').then(m => ({ default: m.OgCard })))
+const PrintCard = lazy(() => import('./pages/Exports').then(m => ({ default: m.PrintCard })))
 import { currentPhase } from './lib/phase'
 import { useAnnouncements } from './lib/live'
 
@@ -55,7 +57,7 @@ function TabBar() {
 function Shell() {
   const loc = useLocation()
   const nav = useNavigate()
-  const fullscreen = ['/', '/story', '/characters', '/stickers', '/wall'].includes(loc.pathname)
+  const fullscreen = ['/', '/story', '/characters', '/stickers', '/wall', '/og', '/print-card'].includes(loc.pathname)
   return (
     <>
       <AnimatePresence mode="wait">
@@ -85,6 +87,8 @@ function Shell() {
             <Route path="/live" element={<Live />} />
             <Route path="/checkin/:event/:code" element={<CheckIn />} />
             <Route path="/wall" element={<Wall />} />
+            <Route path="/og" element={<OgCard />} />
+            <Route path="/print-card" element={<PrintCard />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
           </Suspense>
