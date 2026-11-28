@@ -8,6 +8,7 @@ import { Btn, Card, Eyebrow, H2, LockedTile } from '../components/ui'
 import { AddToCalendar } from '../components/AddToCalendar'
 import { TeamScore } from '../components/TeamScore'
 import { PushToggle } from '../components/PushToggle'
+import { Crest } from '../components/Crest'
 import { fetchStatus, useAnnouncements, usePoll } from '../lib/live'
 import { currentPhase, fmtDate } from '../lib/phase'
 import engagement from '../assets/engagement.jpeg'
@@ -47,6 +48,7 @@ export default function Home() {
       <Petals count={10} />
       {/* hero */}
       <header className="relative pt-6 text-center">
+        <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8 }} className="mx-auto mb-3 w-40"><Crest showNames={false} className="w-full" /></motion.div>
         <Eyebrow>28 – 29 May 2027 · Mumbai</Eyebrow>
         <motion.h1 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ type: 'spring' }}
           className="mt-4 font-display text-[clamp(3rem,15vw,4.6rem)] font-bold leading-[.92] tracking-tight text-ink">

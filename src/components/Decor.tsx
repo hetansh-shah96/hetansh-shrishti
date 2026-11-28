@@ -79,9 +79,12 @@ export function WaxSeal({ size = 96 }: { size?: number }) {
       </defs>
       <path d="M50 3 C62 6 66 2 74 9 C82 15 90 16 92 28 C95 38 99 44 96 56 C93 68 96 74 86 83 C77 91 70 96 56 96 C44 97 36 99 25 91 C14 84 8 80 5 66 C2 54 1 48 5 36 C9 24 12 16 24 10 C34 4 40 1 50 3 Z" fill="url(#wax)" />
       <circle cx={50} cy={50} r={30} fill="none" stroke="#f6c3d6" strokeOpacity={0.5} strokeWidth={1.5} />
-      <text x={50} y={60} textAnchor="middle" fontFamily="Bodoni Moda, serif" fontSize={28} fontWeight={700} fill="#fbe3ec">
-        H<tspan fontStyle="italic" fontWeight={400} fill="#f2c14e">&amp;</tspan>S
-      </text>
+      <text x={29} y={61} textAnchor="middle" fontFamily="Bodoni Moda, serif" fontSize={30} fontWeight={700} fill="#fbe3ec">H</text>
+      <text x={71} y={61} textAnchor="middle" fontFamily="Bodoni Moda, serif" fontSize={30} fontWeight={700} fill="#fbe3ec">S</text>
+      {/* gathbandhan knot as the ampersand */}
+      <path d="M41 50 C41 43 49 43 50 50 C51 57 59 57 59 50 C59 43 51 43 50 50 C49 57 41 57 41 50 Z" fill="none" stroke="#f2c14e" strokeWidth={2.6} />
+      <path d="M50 52 C48 58 46 63 47 69 M50 52 C52 58 54 63 53 68" stroke="#f2c14e" strokeWidth={2.2} fill="none" strokeLinecap="round" />
+      <rect x={47.5} y={47.5} width={5} height={5} rx={1.5} fill="#f2c14e" transform="rotate(45 50 50)" />
     </svg>
   )
 }

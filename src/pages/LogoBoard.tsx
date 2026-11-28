@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { CricketHeart, KnotMark, LOGO_COLORS as C, SSHeart } from '../components/Logos'
+import { Crest } from '../components/Crest'
 
 // Hidden page (#/logo): concept board + export targets ([data-logo] boxes, transparent).
 const CONCEPTS = [
@@ -35,6 +36,18 @@ export default function LogoBoard() {
             </div>
           </div>
         ))}
+      </div>
+
+      {/* final crest */}
+      <div className="mt-12 grid grid-cols-2 gap-8">
+        <div className="rounded-[28px] border border-[#e6d9c4] bg-white p-8 text-center">
+          <p className="text-sm font-extrabold uppercase tracking-[.35em] text-[#8a6a1f]">Final crest · on paper</p>
+          <div data-logo="crest" className="mx-auto mt-4 w-[560px]"><Crest className="w-full" /></div>
+        </div>
+        <div className="rounded-[28px] p-8 text-center" style={{ background: C.PLUM }}>
+          <p className="text-sm font-extrabold uppercase tracking-[.35em] text-[#c9a227]">Final crest · on plum</p>
+          <div data-logo="crest-dark" className="mx-auto mt-4 w-[560px]"><Crest ink="#f3d6de" textInk="#e8c860" className="w-full" /></div>
+        </div>
       </div>
 
       {/* recommended system */}
