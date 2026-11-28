@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from 'motion/react'
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
-import { DAYS, HOUSES, SITE_URL, WHATSAPP_TEMPLATE, type House } from '../config'
+import { DAYS, HOUSES, SITE_URL, WHATSAPP_REMINDER, WHATSAPP_TEMPLATE, type House } from '../config'
 import { Btn, Card, Eyebrow, H2, useToast } from '../components/ui'
 import { sb } from '../lib/supabase'
 import { HostLive } from '../components/HostLive'
@@ -25,7 +25,7 @@ const waNumber = (phone: string | null) => {
   if (d.length === 11 && d.startsWith('0')) return '91' + d.slice(1)
   return d
 }
-const waLink = (f: Family) => `https://wa.me/${waNumber(f.phone)}?text=${encodeURIComponent(WHATSAPP_TEMPLATE.replace('{name}', f.display_name).replace('{link}', linkFor(f.code)))}`
+const waLink = (f: Family, tpl = WHATSAPP_TEMPLATE) => `https://wa.me/${waNumber(f.phone)}?text=${encodeURIComponent(tpl.replace('{name}', f.display_name).replace('{link}', linkFor(f.code)))}`
 const status = (f: Family): Exclude<Filter, 'all'> => f.archived ? 'archived' : f.rsvp ? 'replied' : f.opened_at ? 'opened' : 'unopened'
 const STATUS_STYLE = { replied: 'bg-leaf/20 text-[#2f6b3a]', opened: 'bg-marigold/25 text-gold-deep', unopened: 'bg-line text-muted', archived: 'bg-ink/10 text-muted' }
 const STATUS_TEXT = { replied: 'Replied', opened: 'Opened, no reply', unopened: 'Not opened', archived: 'Archived' }
@@ -209,6 +209,7 @@ function Console({ dash, hostKey, reload, signOut }: { dash: Dash; hostKey: stri
                       className={`rounded-full px-3 py-1.5 text-xs font-bold text-white ${sent.has(f.id) ? 'bg-leaf/70' : 'bg-[#25a35a]'}`}>
                       {sent.has(f.id) ? '✓ WhatsApp again' : 'WhatsApp invite'}
                     </a>
+                    {!f.rsvp && sent.has(f.id) && <a href={waLink(f, WHATSAPP_REMINDER)} target="_blank" rel="noreferrer" className="rounded-full border border-[#25a35a] px-3 py-1.5 text-xs font-bold text-[#1d7a44]">⏰ Nudge</a>}
                     <button onClick={() => copy(linkFor(f.code), 'Link copied')} className="rounded-full border border-line px-3 py-1.5 text-xs font-bold">Copy link</button>
                     <button onClick={() => setEditing(f)} className="rounded-full border border-line px-3 py-1.5 text-xs font-bold">Edit</button>
                   </>}
@@ -230,6 +231,8 @@ function Console({ dash, hostKey, reload, signOut }: { dash: Dash; hostKey: stri
       )}
 
       <TravelHost hostKey={hostKey} />
+
+      <CapsuleHost hostKey={hostKey} />
 
       <HostLive hostKey={hostKey} families={dash.families} />
 
@@ -366,6 +369,22 @@ function TravelHost({ hostKey }: { hostKey: string }) {
           </div>
         ))}
       </div>
+    </Card>
+  )
+}
+
+function CapsuleHost({ hostKey }: { hostKey: string }) {
+  const [d, setD] = useState<{ count: number; unlocks_at: string; letters: { author: string; body: string; created_at: string }[] | null } | null>(null)
+  useEffect(() => { sb.rpc('capsule_open', { p_key: hostKey }).then(({ data }) => setD(data)) }, [hostKey])
+  if (!d) return null
+  const days = Math.ceil((new Date(d.unlocks_at).getTime() - Date.now()) / 864e5)
+  return (
+    <Card>
+      <Eyebrow>💌 Time capsule</Eyebrow>
+      <p className="mt-1 font-display text-3xl font-bold text-maroon tabular-nums">{d.count} <span className="text-base text-muted">letters sealed</span></p>
+      {d.letters ? (
+        <ul className="mt-3 space-y-2">{d.letters.map((l, i) => <li key={i} className="rounded-xl bg-cream p-3"><p className="text-xs font-bold text-gold-deep">{l.author}</p><p className="mt-1 whitespace-pre-line font-hand text-xl leading-snug">{l.body}</p></li>)}</ul>
+      ) : <p className="mt-1 text-sm text-muted">Sealed by the database until 29 May 2028 ({days} days). Not even this console can read them before then. 🔒</p>}
     </Card>
   )
 }

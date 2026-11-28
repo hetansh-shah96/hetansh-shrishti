@@ -33,7 +33,7 @@ const FEATURES = [
   { phase: 2, emoji: '🌳', title: 'Family tree', to: '/family' },
   { phase: 3, emoji: '💬', title: 'Chat', to: '/chat' },
   { phase: 3, emoji: '🎯', title: 'Couple quiz', to: '/quiz' },
-  { phase: 3, emoji: '🎶', title: 'Sangeet playlist' },
+  { phase: 1, emoji: '💌', title: 'Time capsule', to: '/capsule' },
   { phase: 4, emoji: '📸', title: 'Live albums', to: '/photos' },
   { phase: 4, emoji: '📍', title: 'Scavenger hunt', to: '/hunt' },
   { phase: 4, emoji: '📣', title: 'Live updates', to: '/live' },

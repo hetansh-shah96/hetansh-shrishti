@@ -83,7 +83,8 @@ export default function Rsvp() {
               {anyYes && <AddToCalendar dark className="mt-4 w-full" label="📅 Save the dates to my calendar" />}
               {anyYes && <div className="mt-3 text-left"><PushToggle dark /></div>}
               <div className="mt-3 flex justify-center gap-2">
-                <Btn variant="gold" href="#/pureblood">Take the Pureblood test 🧪</Btn>
+                <Btn variant="gold" href="#/capsule">Write us a letter 💌</Btn>
+                <Btn variant="ghost" href="#/pureblood">Pureblood test 🧪</Btn>
                 <Btn variant="ghost" onClick={() => setDone(false)}>Edit</Btn>
               </div>
             </Card>

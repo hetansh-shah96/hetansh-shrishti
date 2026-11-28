@@ -250,3 +250,7 @@ export const STATUS_PRESETS = [
 // ── Push notifications ─────────────────────────────────────────────────
 // Public half of the VAPID key pair (safe to ship). Private half: Supabase app_secrets / Wedding\Private\PUSH_KEYS.txt
 export const PUSH_PUBLIC_KEY = 'BIG7q1ANS7u-ZvSZyCWNRQ25zswVA__U62Z0aao7R-Tf4qLPM-o6WLCncXvZp1TpWArim6sDUuIl71YmGeeSoxc'
+
+// WhatsApp reminder for families who haven't replied. {name} and {link} are filled in.
+export const WHATSAPP_REMINDER =
+  'Hi {name}! 🙏 Just a gentle reminder to RSVP for Hetansh & Shrishti’s wedding on *29 May 2027*. It takes 30 seconds: {link}\n\nThank you! 💌'

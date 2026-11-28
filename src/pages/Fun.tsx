@@ -9,6 +9,7 @@ const ITEMS: { to?: string; emoji: string; title: string; blurb: string; phase: 
   { to: '/pureblood', emoji: '🧪', title: 'Pilvai Pureblood test', blurb: 'Find your blood status and snack house', phase: 1 },
   { to: '/family', emoji: '🌳', title: 'Family tree', blurb: 'Who’s who across both Shah families', phase: 2 },
   { to: '/story', emoji: '🎬', title: 'Our story', blurb: 'Replay the save-the-date', phase: 1 },
+  { to: '/capsule', emoji: '💌', title: 'Time capsule', blurb: 'A letter we’ll open on our first anniversary', phase: 1 },
   { to: '/quiz', emoji: '🎯', title: 'How well do you know us?', blurb: 'The couple quiz, with a leaderboard', phase: 3 },
   { to: '/chat', emoji: '💬', title: 'Chat & updates', blurb: 'Group chat and announcements', phase: 3 },
   { to: '/travel', emoji: '🚕', title: 'Travel desk', blurb: 'Arrivals board & cab buddies', phase: 2 },
