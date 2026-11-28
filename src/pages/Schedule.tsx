@@ -1,26 +1,15 @@
 import { motion } from 'motion/react'
-import { COUPLE, DAYS, EVENTS, RITUALS, VENUES } from '../config'
+import { DAYS, EVENTS, RITUALS, VENUES } from '../config'
+import { AddToCalendar } from '../components/AddToCalendar'
+import { googleCalendarUrl } from '../lib/calendar'
 import { Btn, Card, Eyebrow, H2, LockedTile } from '../components/ui'
 import { isUnlocked, fmtDate, phaseInfo } from '../lib/phase'
-
-function icsFor(day: (typeof DAYS)[number]) {
-  const d = day.date.replaceAll('-', '')
-  const next = new Date(day.date + 'T00:00:00Z'); next.setUTCDate(next.getUTCDate() + 1)
-  const v = VENUES[day.venue]
-  const body = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//HS Wedding//EN', 'BEGIN:VEVENT',
-    `UID:${day.id}-hs-wedding-2027`, `DTSTART;VALUE=DATE:${d}`, `DTEND;VALUE=DATE:${next.toISOString().slice(0, 10).replaceAll('-', '')}`,
-    `SUMMARY:${COUPLE.groom} & ${COUPLE.bride} — ${day.title}`, `LOCATION:${v.name}, ${v.address}`.replaceAll(',', '\\,'),
-    'END:VEVENT', 'END:VCALENDAR',
-  ].join('\r\n')
-  return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(body)
-}
 
 export default function Schedule() {
   const full = isUnlocked(2)
   return (
     <div className="space-y-5 pt-6">
-      <div><Eyebrow>The plan</Eyebrow><H2>Two days of celebration</H2></div>
+      <div><Eyebrow>The plan</Eyebrow><H2>Two days of celebration</H2><AddToCalendar className="mt-3" /></div>
 
       {DAYS.map((d, i) => {
         const v = VENUES[d.venue]
@@ -64,7 +53,7 @@ export default function Schedule() {
 
             <div className="mt-4 flex flex-wrap gap-2">
               {v.maps && <Btn variant="ghost" href={v.maps}>🗺️ Directions</Btn>}
-              <Btn variant="ghost" href={icsFor(d)}>🗓️ Add to calendar</Btn>
+              <Btn variant="ghost" href={googleCalendarUrl(d)}>🗓️ Google Calendar</Btn>
             </div>
           </Card>
         )

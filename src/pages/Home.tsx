@@ -5,6 +5,7 @@ import { COUPLE, DAYS, FAQ, PHASES, VENUES } from '../config'
 import { Couple } from '../components/Characters'
 import { Countdown, Petals, Sparkles } from '../components/Decor'
 import { Btn, Card, Eyebrow, H2, LockedTile } from '../components/ui'
+import { AddToCalendar } from '../components/AddToCalendar'
 import { currentPhase, fmtDate } from '../lib/phase'
 import engagement from '../assets/engagement.jpeg'
 import bandhani from '../assets/bandhani.jpeg'
@@ -101,7 +102,8 @@ export default function Home() {
             </Link>
           ))}
         </div>
-        <div className="mt-4 grid grid-cols-2 gap-2">
+        <AddToCalendar className="mt-4 w-full" />
+        <div className="mt-2 grid grid-cols-2 gap-2">
           <Btn href="#/rsvp">💌 RSVP</Btn>
           <Btn variant="ghost" href={VENUES.flags.maps}>📍 Directions</Btn>
         </div>

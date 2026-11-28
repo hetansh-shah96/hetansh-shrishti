@@ -4,6 +4,7 @@ import { COUPLE, STORY } from '../config'
 import { Couple } from './Characters'
 import { SceneHetansh, SceneHouses, SceneMontage, SceneShrishti } from './StoryScenes'
 import { BrushWipe, Sparkles } from './Decor'
+import { AddToCalendar } from './AddToCalendar'
 
 const DEFAULT_MS = 5600
 
@@ -40,9 +41,10 @@ export function SaveTheDate({ onEnter }: { onEnter?: () => void }) {
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.6 }}>
           <p className="font-display text-3xl font-bold tracking-wide text-gold">29 · 05 · 2027</p>
           <p className="text-sm text-white/75">Flag’s Banquet, Evershine · Malad, Mumbai</p>
+          <AddToCalendar dark className="mt-3 !py-2.5" />
           {onEnter && (
             <motion.button onClick={onEnter} whileTap={{ scale: 0.95 }} animate={{ scale: [1, 1.04, 1] }} transition={{ duration: 1.8, repeat: Infinity }}
-              className="mt-4 rounded-full bg-gold px-6 py-3 text-sm font-extrabold text-plum shadow-[0_0_30px_rgba(201,162,39,.5)]">
+              className="mt-2.5 block w-full rounded-full bg-gold px-6 py-3 text-sm font-extrabold text-plum shadow-[0_0_30px_rgba(201,162,39,.5)]">
               Open the invite →
             </motion.button>
           )}
