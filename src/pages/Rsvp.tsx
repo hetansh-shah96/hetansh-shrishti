@@ -92,7 +92,7 @@ export default function Rsvp() {
           <motion.form key="form" onSubmit={submit} exit={{ opacity: 0, y: -10 }}>
             <Card>
               <label className={label} htmlFor="name">Your name</label>
-              <input id="name" required maxLength={120} className={input} value={f.name} onChange={e => setF({ ...f, name: e.target.value })} placeholder="e.g. Riya Shah" />
+              <input id="name" required maxLength={120} className={input} value={f.name} onChange={e => setF({ ...f, name: e.target.value })} placeholder="e.g. Dipti Shah" />
               <label className={label} htmlFor="phone">WhatsApp number</label>
               <input id="phone" inputMode="tel" maxLength={20} className={input} value={f.phone} onChange={e => setF({ ...f, phone: e.target.value })} placeholder="For day-of updates" />
 

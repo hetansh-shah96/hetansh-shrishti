@@ -168,7 +168,7 @@ function PlanForm({ code, plan, onDone }: { code: string; plan: Plan | null; onD
       <div className="mt-3 space-y-3 rounded-2xl border border-line p-3">
         <div className="grid grid-cols-[1fr_auto] gap-2">
           <div><label className="text-xs font-bold" htmlFor="t-name">Who’s travelling?</label>
-            <input id="t-name" className={`${input} mt-1`} value={f.traveller} onChange={e => set('traveller', e.target.value)} placeholder="e.g. Riya & kids" required /></div>
+            <input id="t-name" className={`${input} mt-1`} value={f.traveller} onChange={e => set('traveller', e.target.value)} placeholder="e.g. Dipti & kids" required /></div>
           <div><label className="text-xs font-bold" htmlFor="t-people">People</label>
             <input id="t-people" type="number" min={1} max={30} className={`${input} mt-1 w-20`} value={f.people} onChange={e => set('people', Number(e.target.value))} /></div>
         </div>
