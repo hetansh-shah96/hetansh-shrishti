@@ -13,6 +13,7 @@ const ITEMS: { to?: string; emoji: string; title: string; blurb: string; phase: 
   { to: '/quiz', emoji: '🎯', title: 'How well do you know us?', blurb: 'The couple quiz, with a leaderboard', phase: 3 },
   { to: '/chat', emoji: '💬', title: 'Chat & updates', blurb: 'Group chat and announcements', phase: 3 },
   { to: '/travel', emoji: '🚕', title: 'Travel desk', blurb: 'Arrivals board & cab buddies', phase: 2 },
+  { to: '/bingo', emoji: '🎲', title: 'Wedding bingo', blurb: 'Spot the moments, complete lines, score for your team', phase: 4 },
   { to: '/hunt', emoji: '📸', title: 'Photo scavenger hunt', blurb: 'Snap the moments, win points for your side', phase: 4 },
   { to: '/photos', emoji: '🖼️', title: 'Live photo albums', blurb: 'Everyone’s photos from every event', phase: 4 },
   { to: '/live', emoji: '📡', title: 'Live on the day', blurb: 'Ritual tracker, emoji to the big screen, livestream', phase: 4 },

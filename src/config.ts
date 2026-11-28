@@ -254,3 +254,14 @@ export const PUSH_PUBLIC_KEY = 'BIG7q1ANS7u-ZvSZyCWNRQ25zswVA__U62Z0aao7R-Tf4qLP
 // WhatsApp reminder for families who haven't replied. {name} and {link} are filled in.
 export const WHATSAPP_REMINDER =
   'Hi {name}! 🙏 Just a gentle reminder to RSVP for Hetansh & Shrishti’s wedding on *29 May 2027*. It takes 30 seconds: {link}\n\nThank you! 💌'
+
+// ── Wedding bingo (Phase 4) ── each guest gets a shuffled 4×4 card from this list (needs 15+; one square is FREE)
+export const BINGO_MOMENTS = [
+  'Dhol starts and an uncle jumps in', 'Someone cries at the pheras', 'Groom’s nose caught at Ponkhvu',
+  'A kid falls asleep on chairs', 'Someone asks “beta, when is your turn?”', 'Photographer says “one more!”',
+  'Jutta chupai negotiations begin', 'Someone dances to Dholida', 'An aunty fixes someone’s dupatta',
+  'Second helping of dessert', 'A selfie with the couple', 'Someone spots Hetansh’s white sneakers',
+  'Garba circle forms out of nowhere', 'Couple feed each other kansar', 'A WhatsApp forward about the wedding',
+  'Someone says “in our time…”', 'The bride laughs mid-ritual', 'Group photo with 20+ people',
+  'Someone wears #18', 'Kid steals the spotlight on stage',
+]

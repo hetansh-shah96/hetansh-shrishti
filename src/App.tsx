@@ -23,6 +23,7 @@ const Live = lazy(() => import('./pages/Live'))
 const CheckIn = lazy(() => import('./pages/CheckIn'))
 const Wall = lazy(() => import('./pages/Wall'))
 const Capsule = lazy(() => import('./pages/Capsule'))
+const Bingo = lazy(() => import('./pages/Bingo'))
 const OgCard = lazy(() => import('./pages/Exports').then(m => ({ default: m.OgCard })))
 const PrintCard = lazy(() => import('./pages/Exports').then(m => ({ default: m.PrintCard })))
 import { currentPhase } from './lib/phase'
@@ -89,6 +90,7 @@ function Shell() {
             <Route path="/checkin/:event/:code" element={<CheckIn />} />
             <Route path="/wall" element={<Wall />} />
             <Route path="/capsule" element={<Capsule />} />
+            <Route path="/bingo" element={<Bingo />} />
             <Route path="/og" element={<OgCard />} />
             <Route path="/print-card" element={<PrintCard />} />
             <Route path="*" element={<Navigate to="/" replace />} />
