@@ -2,10 +2,12 @@ import { motion } from 'motion/react'
 import { DAYS, EVENTS, RITUALS, VENUES } from '../config'
 import { AddToCalendar } from '../components/AddToCalendar'
 import { googleCalendarUrl } from '../lib/calendar'
+import { useOnline } from '../lib/online'
 import { Btn, Card, Eyebrow, H2, LockedTile } from '../components/ui'
 import { isUnlocked, fmtDate, phaseInfo } from '../lib/phase'
 
 export default function Schedule() {
+  const online = useOnline()
   const full = isUnlocked(2)
   return (
     <div className="space-y-5 pt-6">
@@ -64,7 +66,9 @@ export default function Schedule() {
         <h3 className="mt-1 font-display text-2xl font-bold">{VENUES.flags.name}</h3>
         <p className="text-sm text-muted">{VENUES.flags.address}</p>
         <ul className="mt-3 space-y-1 text-sm">{VENUES.flags.notes.map(n => <li key={n}>✦ {n}</li>)}</ul>
-        <iframe title="Map to Flag's Banquet" src={VENUES.flags.embed} loading="lazy" className="mt-4 h-56 w-full rounded-2xl border border-line" />
+        {online
+          ? <iframe title="Map to Flag's Banquet" src={VENUES.flags.embed} loading="lazy" className="mt-4 h-56 w-full rounded-2xl border border-line" />
+          : <div className="mt-4 rounded-2xl border border-dashed border-line bg-cream p-4 text-sm"><p className="font-bold">📶 Map needs signal</p><p className="mt-1 text-muted">Show this address to your driver: {VENUES.flags.address}</p></div>}
         <div className="mt-3 flex gap-2">
           <Btn href={VENUES.flags.maps}>Open in Maps</Btn>
           <Btn variant="ghost" href={`tel:${VENUES.flags.phone}`}>📞 Venue</Btn>

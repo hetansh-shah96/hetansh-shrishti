@@ -186,7 +186,7 @@ function Faq() {
 /** Phase 3+: latest announcement + team battle. Phase 4: "happening now" ticker. */
 function LiveBanners({ phase }: { phase: number }) {
   const { list, unread } = useAnnouncements()
-  const status = usePoll(fetchStatus, phase >= 4 ? 15000 : 600000)
+  const status = usePoll(fetchStatus, phase >= 4 ? 15000 : 600000, [], 'status')
   if (phase < 3) return null
   const latest = list?.[0]
   return (

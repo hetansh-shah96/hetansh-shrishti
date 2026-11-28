@@ -5,7 +5,7 @@ import { Hetansh, Shrishti } from './Characters'
 
 /** Live tug-of-war bar: Team Hetansh vs Team Shrishti. */
 export function TeamScore({ compact = false }: { compact?: boolean }) {
-  const s = usePoll(fetchTeams, 20000)
+  const s = usePoll(fetchTeams, 20000, [], 'teams')
   const g = s?.groom ?? 0, b = s?.bride ?? 0, total = g + b
   const pct = total ? (g / total) * 100 : 50
   const lead = g === b ? null : g > b ? 'groom' : 'bride'

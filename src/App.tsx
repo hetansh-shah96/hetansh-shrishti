@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { lazy, Suspense } from 'react'
 import { HashRouter, Navigate, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { ToastProvider } from './components/ui'
+import { OfflineBanner } from './components/OfflineBanner'
 import { StoryPlayer } from './components/Story'
 import Intro, { INTRO_KEY } from './pages/Intro'
 import Home from './pages/Home'
@@ -90,6 +91,7 @@ function Shell() {
         </motion.main>
       </AnimatePresence>
       {!fullscreen && loc.pathname !== '/host' && <TabBar />}
+      <OfflineBanner />
     </>
   )
 }

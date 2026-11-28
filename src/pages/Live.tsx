@@ -16,7 +16,7 @@ export default function Live() {
 }
 
 function LiveScreen() {
-  const status = usePoll(fetchStatus, 10000)
+  const status = usePoll(fetchStatus, 10000, [], 'status')
   const { list } = useAnnouncements()
   const latest = list?.[0]
   return (
