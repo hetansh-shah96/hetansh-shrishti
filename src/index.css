@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+/* Shah² brand tokens — shared with the Shruti & Parth invite family style */
+@theme {
+  --color-cream: #fbf6ee;
+  --color-paper: #fffdf9;
+  --color-line: #ede3d2;
+  --color-ink: #2a1420;
+  --color-ink-soft: #4a2f3b;
+  --color-muted: #7a6670;
+  --color-plum: #3b0f3a;
+  --color-plum-2: #5a1752;
+  --color-rani: #d42a6b;
+  --color-maroon: #7a1631;
+  --color-gold: #c9a227;
+  --color-gold-deep: #8a6a1f;
+  --color-marigold: #f2a93b;
+  --color-leaf: #6a9a5b;
+  --color-blush: #f3d6de;
+
+  --font-display: "Bodoni Moda", Georgia, serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-hand: "Caveat", "Comic Sans MS", cursive;
+}
+
+html, body, #root { min-height: 100%; }
+body {
+  margin: 0;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+
+/* paper grain on cream pages */
+.paper {
+  background-color: var(--color-cream);
+  background-image:
+    radial-gradient(circle at 20% 10%, rgb(201 162 39 / .07), transparent 40%),
+    radial-gradient(circle at 90% 80%, rgb(212 42 107 / .06), transparent 45%);
+}
+/* night sky for story scenes */
+.night {
+  background:
+    radial-gradient(ellipse at 50% 0%, #6b1d5f 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 120%, #2a0a2a 0%, transparent 60%),
+    var(--color-plum);
+}
+.wavy-frame {
+  border: 2px dashed transparent;
+  background:
+    linear-gradient(var(--color-plum), var(--color-plum)) padding-box,
+    repeating-linear-gradient(45deg, var(--color-gold) 0 6px, transparent 6px 12px) border-box;
+}
+.gold-text {
+  background: linear-gradient(100deg, #8a6a1f 0%, #e8c860 35%, #c9a227 50%, #f6e29a 65%, #8a6a1f 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shimmer 6s ease-in-out infinite;
+}
+@keyframes shimmer { 0%,100% { background-position: 0% 0 } 50% { background-position: 100% 0 } }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
