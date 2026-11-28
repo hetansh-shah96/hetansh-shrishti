@@ -10,7 +10,7 @@ export function TeamScore({ compact = false }: { compact?: boolean }) {
   const pct = total ? (g / total) * 100 : 50
   const lead = g === b ? null : g > b ? 'groom' : 'bride'
   return (
-    <div className="rounded-3xl border border-line bg-paper p-4 shadow-[0_18px_40px_-28px_rgba(59,15,58,.55)]">
+    <div className="border-y-2 border-ink bg-paper/60 px-1 py-4">
       <p className="text-center text-[11px] font-bold uppercase tracking-[.24em] text-gold-deep">Team battle</p>
       <div className="mt-2 flex items-end justify-between gap-4">
         <div className="flex items-end gap-1">

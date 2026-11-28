@@ -5,7 +5,6 @@ import { COUPLE } from '../config'
 import { Sparkles, WaxSeal } from '../components/Decor'
 import { StoryPlayer } from '../components/Story'
 import { AddToCalendar } from '../components/AddToCalendar'
-import { Crest } from '../components/Crest'
 
 export const INTRO_KEY = 'hs-seen-intro'
 
@@ -59,8 +58,8 @@ export default function Intro({ next = '/home' }: { next?: string }) {
           <div className="absolute inset-2 rounded-sm border-2 border-double border-gold/70" />
           {open && (
             <div className="relative flex h-full flex-col items-center px-5 pb-5 pt-8">
-              <motion.div {...line(1.1)} className="-mt-3 w-24"><Crest showNames={false} className="w-full" /></motion.div>
-              <motion.p {...line(1.45)} className="font-hand text-3xl text-rani">Save the Date</motion.p>
+              <motion.p {...line(1.2)} className="text-[10px] font-extrabold uppercase tracking-[.3em] text-gold-deep">With love from the Shahs</motion.p>
+              <motion.p {...line(1.45)} className="mt-3 font-hand text-3xl text-rani">Save the Date</motion.p>
               <motion.h2 {...line(1.7)} className="mt-1 font-display text-[2.6rem] font-bold leading-[0.95]">
                 {COUPLE.groom}<br /><span className="gold-text italic font-normal">&amp;</span> {COUPLE.bride}
               </motion.h2>

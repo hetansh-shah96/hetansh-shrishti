@@ -1,44 +1,54 @@
 import { motion } from 'motion/react'
 import { Link } from 'react-router-dom'
-import { Eyebrow, H2 } from '../components/ui'
 import { TeamScore } from '../components/TeamScore'
-import { currentPhase, fmtDate, phaseInfo } from '../lib/phase'
-import type { PhaseId } from '../config'
+import { MAGAZINE, pageNo } from '../lib/magazine'
+import { currentPhase } from '../lib/phase'
 
-const ITEMS: { to?: string; emoji: string; title: string; blurb: string; phase: PhaseId }[] = [
-  { to: '/pureblood', emoji: '🧪', title: 'Pilvai Pureblood test', blurb: 'Find your blood status and snack house', phase: 1 },
-  { to: '/family', emoji: '🌳', title: 'Family tree', blurb: 'Who’s who across both Shah families', phase: 2 },
-  { to: '/story', emoji: '🎬', title: 'Our story', blurb: 'Replay the save-the-date', phase: 1 },
-  { to: '/capsule', emoji: '💌', title: 'Time capsule', blurb: 'A letter we’ll open on our first anniversary', phase: 1 },
-  { to: '/quiz', emoji: '🎯', title: 'How well do you know us?', blurb: 'The couple quiz, with a leaderboard', phase: 3 },
-  { to: '/chat', emoji: '💬', title: 'Chat & updates', blurb: 'Group chat and announcements', phase: 3 },
-  { to: '/travel', emoji: '🚕', title: 'Travel desk', blurb: 'Arrivals board & cab buddies', phase: 2 },
-  { to: '/bingo', emoji: '🎲', title: 'Wedding bingo', blurb: 'Spot the moments, complete lines, score for your team', phase: 4 },
-  { to: '/hunt', emoji: '📸', title: 'Photo scavenger hunt', blurb: 'Snap the moments, win points for your side', phase: 4 },
-  { to: '/photos', emoji: '🖼️', title: 'Live photo albums', blurb: 'Everyone’s photos from every event', phase: 4 },
-  { to: '/live', emoji: '📡', title: 'Live on the day', blurb: 'Ritual tracker, emoji to the big screen, livestream', phase: 4 },
-]
+// Contents page: every section of the app as a magazine table of contents.
+const BLURB: Record<string, string> = {
+  '/schedule': 'Both days, timings, rituals explained',
+  '/rsvp': 'Tell us you’re coming',
+  '/travel': 'Arrivals board, cab buddies, where to stay',
+  '/family': 'Two Shah families, decoded',
+  '/chat': 'Updates from us, chat with everyone',
+  '/quiz': 'Ten questions, one leaderboard',
+  '/pureblood': 'Find your blood status and snack house',
+  '/bingo': 'Spot the moments on the day',
+  '/hunt': 'Snap it to score it',
+  '/photos': 'Everyone’s photos, every event',
+  '/live': 'Ritual tracker, emoji to the big screen',
+  '/capsule': 'A letter we open on our first anniversary',
+}
 
 export default function Fun() {
   const phase = currentPhase()
+  const pages = MAGAZINE.map((p, i) => ({ ...p, i })).filter(p => p.path !== '/home' && p.path !== '/fun')
   return (
-    <div className="space-y-5 pt-6">
-      <div><Eyebrow>Games & extras</Eyebrow><H2>The fun stuff</H2></div>
-      {phase >= 3 && <TeamScore />}
-      <div className="grid gap-3">
-        {ITEMS.map((it, i) => {
-          const open = it.phase <= phase && it.to
-          const body = (
-            <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }} whileTap={open ? { scale: 0.98 } : undefined}
-              className={`flex items-center gap-4 rounded-3xl border p-4 ${open ? 'border-line bg-paper shadow-[0_14px_30px_-24px_rgba(59,15,58,.6)]' : 'border-dashed border-line bg-cream/60'}`}>
-              <span className={`grid size-14 shrink-0 place-items-center rounded-2xl text-3xl ${open ? 'bg-blush/60' : 'bg-line/60 grayscale'}`}>{it.emoji}</span>
-              <div className="min-w-0 flex-1"><p className="font-bold">{it.title}</p><p className="text-sm text-muted">{open ? it.blurb : `🔒 Unlocks ${fmtDate(phaseInfo(it.phase).unlock)}`}</p></div>
-              {open && <span className="text-xl text-rani">›</span>}
-            </motion.div>
-          )
-          return open ? <Link key={it.title} to={it.to!}>{body}</Link> : <div key={it.title}>{body}</div>
-        })}
-      </div>
+    <div className="pt-6">
+      <p className="kicker text-rani">In this issue</p>
+      <h1 className="font-display text-[3.4rem] font-bold leading-none tracking-tight">Contents</h1>
+      <ol className="mt-6">
+        {pages.map((p, k) => (
+          <motion.li key={p.path} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: k * 0.03 }}>
+            <Link to={p.path} className="group block border-b border-ink/15 py-3">
+              <span className="flex items-baseline gap-2">
+                <span className="font-display text-[1.35rem] font-bold leading-tight group-hover:text-rani">{p.title}</span>
+                <span className="flex-1 translate-y-[-4px] border-b-2 border-dotted border-ink/35" />
+                <span className="font-display text-[1.35rem] font-bold text-rani">{pageNo(p.i)}</span>
+              </span>
+              <span className="kicker mt-1 block text-muted">{p.section} · {BLURB[p.path]}</span>
+            </Link>
+          </motion.li>
+        ))}
+        <li>
+          <Link to="/story" className="group block border-b border-ink/15 py-3">
+            <span className="flex items-baseline gap-2"><span className="font-display text-[1.35rem] font-bold italic group-hover:text-rani">Our story, animated</span>
+              <span className="flex-1 translate-y-[-4px] border-b-2 border-dotted border-ink/35" /><span className="font-display text-[1.35rem] font-bold text-rani">▶</span></span>
+            <span className="kicker mt-1 block text-muted">Special · the save-the-date film</span>
+          </Link>
+        </li>
+      </ol>
+      {phase >= 3 && <div className="mt-8"><TeamScore /></div>}
     </div>
   )
 }

@@ -2,7 +2,7 @@ import QRCode from 'qrcode'
 import { useEffect, useState } from 'react'
 import { COUPLE, SITE_URL, VENUES } from '../config'
 import { Sparkles } from '../components/Decor'
-import { Crest } from '../components/Crest'
+import { Couple } from '../components/Characters'
 
 // Hidden pages used to export images: #/og (WhatsApp/social preview 1200×630) and #/print-card (printable QR card).
 
@@ -16,7 +16,7 @@ export function OgCard() {
         <p className="mt-6 font-display text-5xl font-bold tracking-wide text-gold">29 · 05 · 2027</p>
         <p className="mt-2 text-2xl text-white/80">Mumbai · tap to open your invite 💌</p>
       </div>
-      <div className="relative z-10 w-[470px]"><Crest showNames={false} ink="#f3d6de" className="w-full" /></div>
+      <div className="relative z-10 w-[440px]"><Couple outfit="festive" /></div>
     </div>
   )
 }
@@ -30,7 +30,10 @@ export function PrintCard() {
       <div className="absolute inset-8 rounded-[36px] border-[6px] border-double border-[#c9a227]" />
       <p className="text-2xl font-extrabold uppercase tracking-[.4em] text-[#8a6a1f]">With love from the Shahs</p>
       <p className="mt-4 font-hand text-7xl text-[#d42a6b]">Save the Date</p>
-      <div className="mt-2 w-[820px]"><Crest className="w-full" /></div>
+      <h1 className="mt-4 font-display text-[124px] font-bold leading-[0.95]">{COUPLE.groom}<br /><span className="italic font-normal text-[#d42a6b]">&amp;</span> {COUPLE.bride}</h1>
+      <div className="my-8 h-[3px] w-40 bg-[#c9a227]" />
+      <p className="font-display text-7xl font-bold tracking-wide text-[#7a1631]">29 · 05 · 2027</p>
+      <div className="mt-8 w-[520px]"><Couple outfit="festive" hearts={false} /></div>
       <p className="mt-2 font-hand text-6xl text-[#4a2f3b]">are getting married!</p>
       <p className="mt-4 text-3xl font-semibold text-[#75606b]">{VENUES.flags.name} · Malad, Mumbai</p>
       <div className="mt-auto flex items-center gap-12 rounded-[32px] border-2 border-[#e6d9c4] bg-white p-8 text-left">
