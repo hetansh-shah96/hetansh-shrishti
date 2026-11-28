@@ -1,7 +1,6 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { lazy, Suspense, useRef, type TouchEvent } from 'react'
-import { MAGAZINE, pageIndex, pageNo } from './lib/magazine'
-import { HashRouter, Link, Navigate, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { lazy, Suspense } from 'react'
+import { HashRouter, Navigate, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { ToastProvider } from './components/ui'
 import { OfflineBanner } from './components/OfflineBanner'
 import { StoryPlayer } from './components/Story'
@@ -36,24 +35,36 @@ import { useAnnouncements } from './lib/live'
 type Tab = { to: string; icon: string; label: string; badge?: boolean }
 // Tabs change as phases unlock (max 5).
 function tabsFor(phase: number): Tab[] {
-  if (OPEN_ALL && datePhase() < 4) return [{ to: '/home', icon: '🏠', label: 'Cover' }, { to: '/schedule', icon: '🗓️', label: 'Plan' }, { to: '/rsvp', icon: '💌', label: 'RSVP' }, { to: '/chat', icon: '💬', label: 'Chat', badge: true }, { to: '/fun', icon: '🎉', label: 'Contents' }]
-  if (phase >= 4) return [{ to: '/home', icon: '🏠', label: 'Cover' }, { to: '/live', icon: '📡', label: 'Live' }, { to: '/photos', icon: '📸', label: 'Photos' }, { to: '/chat', icon: '💬', label: 'Chat', badge: true }, { to: '/fun', icon: '🎉', label: 'Contents' }]
-  if (phase >= 3) return [{ to: '/home', icon: '🏠', label: 'Cover' }, { to: '/schedule', icon: '🗓️', label: 'Plan' }, { to: '/chat', icon: '💬', label: 'Chat', badge: true }, { to: '/travel', icon: '🚕', label: 'Travel' }, { to: '/fun', icon: '🎉', label: 'Contents' }]
-  return [{ to: '/home', icon: '🏠', label: 'Cover' }, { to: '/schedule', icon: '🗓️', label: 'Plan' }, { to: '/rsvp', icon: '💌', label: 'RSVP' }, { to: '/travel', icon: '🚕', label: 'Travel' }, { to: '/fun', icon: '🎉', label: 'Contents' }]
+  if (OPEN_ALL && datePhase() < 4) return [{ to: '/home', icon: '🏠', label: 'Home' }, { to: '/schedule', icon: '🗓️', label: 'Schedule' }, { to: '/rsvp', icon: '💌', label: 'RSVP' }, { to: '/chat', icon: '💬', label: 'Chat', badge: true }, { to: '/fun', icon: '🎉', label: 'More' }]
+  if (phase >= 4) return [{ to: '/home', icon: '🏠', label: 'Home' }, { to: '/live', icon: '📡', label: 'Live' }, { to: '/photos', icon: '📸', label: 'Photos' }, { to: '/chat', icon: '💬', label: 'Chat', badge: true }, { to: '/fun', icon: '🎉', label: 'More' }]
+  if (phase >= 3) return [{ to: '/home', icon: '🏠', label: 'Home' }, { to: '/schedule', icon: '🗓️', label: 'Schedule' }, { to: '/chat', icon: '💬', label: 'Chat', badge: true }, { to: '/travel', icon: '🚕', label: 'Travel' }, { to: '/fun', icon: '🎉', label: 'More' }]
+  return [{ to: '/home', icon: '🏠', label: 'Home' }, { to: '/schedule', icon: '🗓️', label: 'Schedule' }, { to: '/rsvp', icon: '💌', label: 'RSVP' }, { to: '/travel', icon: '🚕', label: 'Travel' }, { to: '/fun', icon: '🎉', label: 'More' }]
+}
+
+const ICONS: Record<string, string> = {
+  '/home': 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',
+  '/schedule': 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5',
+  '/rsvp': 'M3 6h18v12H3zM3 7l9 6 9-6',
+  '/chat': 'M4 5h16v11H9l-5 4z',
+  '/fun': 'M4 7h16M4 12h16M4 17h16',
+  '/live': 'M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M7 7a7 7 0 0 0 0 10M17 7a7 7 0 0 1 0 10',
+  '/photos': 'M4 7h4l2-2h4l2 2h4v12H4zM12 13m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0',
+  '/travel': 'M5 16l1-5h12l1 5M5 16h14v3H5zM7 19v2M17 19v2',
 }
 
 function TabBar() {
   const phase = currentPhase()
   const { unread } = useAnnouncements()
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-30 flex justify-center bg-ink pb-[env(safe-area-inset-bottom)] text-cream">
+    <nav className="fixed inset-x-0 bottom-0 z-30 flex justify-center border-t border-ink/15 bg-paper/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
       <div className="flex w-full max-w-[560px]">
         {tabsFor(phase).map(t => (
-          <NavLink key={t.to} to={t.to} className="relative flex flex-1 justify-center py-3.5 text-[10.5px] font-extrabold uppercase tracking-[.2em]">
+          <NavLink key={t.to} to={t.to} className="relative flex flex-1 flex-col items-center gap-0.5 pb-2 pt-2.5 text-[11px] font-bold">
             {({ isActive }) => <>
-              {isActive && <motion.span layoutId="tab-line" className="absolute inset-x-3 top-0 h-[3px] bg-rani" transition={{ type: 'spring', stiffness: 500, damping: 35 }} />}
-              <span className={isActive ? 'text-cream' : 'text-cream/50'}>{t.label}</span>
-              {t.badge && unread > 0 && phase >= 3 && <span className="absolute right-[18%] top-2 size-1.5 rounded-full bg-rani" />}
+              {isActive && <motion.span layoutId="tab-line" className="absolute inset-x-5 top-0 h-[3px] bg-rani" transition={{ type: 'spring', stiffness: 500, damping: 35 }} />}
+              <svg viewBox="0 0 24 24" className={`size-6 ${isActive ? 'text-ink' : 'text-muted'}`} fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round"><path d={ICONS[t.to] ?? ICONS['/fun']} /></svg>
+              <span className={isActive ? 'text-ink' : 'text-muted'}>{t.label}</span>
+              {t.badge && unread > 0 && phase >= 3 && <span className="absolute right-[24%] top-1.5 size-2 rounded-full bg-rani" />}
             </>}
           </NavLink>
         ))}
@@ -62,63 +73,17 @@ function TabBar() {
   )
 }
 
-/** Running header + folio footer, like a printed magazine page. */
-function Folio({ idx, children }: { idx: number; children: React.ReactNode }) {
-  const page = MAGAZINE[idx], prev = MAGAZINE[idx - 1], next = MAGAZINE[idx + 1]
-  return (
-    <>
-      {idx > 0 && (
-        <div className="flex items-baseline justify-between border-b border-ink/80 pb-2 pt-5">
-          <span className="kicker text-ink">No. {pageNo(idx)} · {page.section}</span>
-          <span className="kicker text-muted">Issue 01 · May 2027</span>
-        </div>
-      )}
-      {children}
-      <footer className="mt-12 flex items-center justify-between border-t border-ink/80 pt-3 text-[11px] font-bold uppercase tracking-[.18em] text-muted">
-        {prev ? <Link to={prev.path} className="hover:text-rani">‹ {prev.title}</Link> : <span />}
-        <span className="text-ink">p. {pageNo(idx)}</span>
-        {next ? <Link to={next.path} className="text-right hover:text-rani">{next.title} ›</Link> : <span />}
-      </footer>
-    </>
-  )
-}
-
 function Shell() {
   const loc = useLocation()
   const nav = useNavigate()
   const fullscreen = ['/', '/story', '/characters', '/stickers', '/wall', '/og', '/print-card', '/logo', '/logo2'].includes(loc.pathname)
-  const idx = pageIndex(loc.pathname)
-  const last = useRef(idx)
-  const dir = idx >= 0 && last.current >= 0 ? Math.sign(idx - last.current) || 1 : 1
-  last.current = idx
-  const touch = useRef<{ x: number; y: number; ok: boolean } | null>(null)
-  const onTouchStart = (e: TouchEvent) => {
-    const el = e.target as HTMLElement
-    const ok = idx >= 0 && !el.closest('input, textarea, select, .overflow-x-auto, [data-noswipe]')
-    touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY, ok }
-  }
-  const onTouchEnd = (e: TouchEvent) => {
-    const t = touch.current; touch.current = null
-    if (!t?.ok) return
-    const dx = e.changedTouches[0].clientX - t.x, dy = e.changedTouches[0].clientY - t.y
-    if (Math.abs(dx) < 70 || Math.abs(dy) > 60) return
-    const to = MAGAZINE[idx + (dx < 0 ? 1 : -1)]
-    if (to) nav(to.path)
-  }
   return (
     <>
-      <div style={{ perspective: 1800 }}>
-      <AnimatePresence mode="wait" custom={dir}>
-        <motion.main key={loc.pathname} custom={dir} className={fullscreen ? '' : 'paper relative z-10 mx-auto min-h-dvh max-w-[560px] px-4 pb-28 shadow-[0_0_40px_rgba(0,0,0,.08)]'}
-          variants={{
-            enter: (d: number) => fullscreen ? { opacity: 0 } : { rotateY: d > 0 ? 62 : -62, opacity: 0.4, filter: 'brightness(.82)' },
-            center: { rotateY: 0, opacity: 1, filter: 'brightness(1)' },
-            leave: { opacity: 0, transition: { duration: 0.12 } },
-          }}
-          style={{ transformOrigin: dir > 0 ? 'left center' : 'right center' }}
-          initial="enter" animate="center" exit="leave" transition={{ type: 'spring', stiffness: 120, damping: 20, mass: 0.8 }}
-          onAnimationStart={() => window.scrollTo({ top: 0 })} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-          <Suspense fallback={<p className="pt-24 text-center font-display text-2xl text-ink">Turning the page…</p>}>
+      <AnimatePresence mode="wait">
+        <motion.main key={loc.pathname} className={fullscreen ? '' : 'paper relative z-10 mx-auto min-h-dvh max-w-[560px] px-4 pb-28'}
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}
+          onAnimationStart={() => window.scrollTo({ top: 0 })}>
+          <Suspense fallback={<p className="pt-24 text-center font-display text-2xl text-ink">Loading…</p>}>
           {(() => { const routes = (
           <Routes location={loc}>
             <Route path="/" element={localStorage.getItem(INTRO_KEY) ? <Navigate to="/home" replace /> : <Intro />} />
@@ -150,11 +115,10 @@ function Shell() {
             <Route path="/print-card" element={<PrintCard />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
-          ); return idx >= 0 ? <Folio idx={idx}>{routes}</Folio> : routes })()}
+          ); return routes })()}
           </Suspense>
         </motion.main>
       </AnimatePresence>
-      </div>
       {!fullscreen && loc.pathname !== '/host' && <TabBar />}
       <OfflineBanner />
     </>

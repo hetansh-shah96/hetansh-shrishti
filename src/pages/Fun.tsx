@@ -1,7 +1,7 @@
 import { motion } from 'motion/react'
 import { Link } from 'react-router-dom'
 import { TeamScore } from '../components/TeamScore'
-import { MAGAZINE, pageNo } from '../lib/magazine'
+import { MAGAZINE } from '../lib/magazine'
 import { currentPhase } from '../lib/phase'
 
 // Contents page: every section of the app as a magazine table of contents.
@@ -22,11 +22,11 @@ const BLURB: Record<string, string> = {
 
 export default function Fun() {
   const phase = currentPhase()
-  const pages = MAGAZINE.map((p, i) => ({ ...p, i })).filter(p => p.path !== '/home' && p.path !== '/fun')
+  const pages = MAGAZINE.filter(p => p.path !== '/home' && p.path !== '/fun')
   return (
     <div className="pt-6">
-      <p className="kicker text-rani">In this issue</p>
-      <h1 className="font-display text-[3.4rem] font-bold leading-none tracking-tight">Contents</h1>
+      <p className="kicker text-rani">Everything in the app</p>
+      <h1 className="font-display text-[3rem] font-bold leading-none tracking-tight">More</h1>
       <ol className="mt-6">
         {pages.map((p, k) => (
           <motion.li key={p.path} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: k * 0.03 }}>
@@ -34,7 +34,7 @@ export default function Fun() {
               <span className="flex items-baseline gap-2">
                 <span className="font-display text-[1.35rem] font-bold leading-tight group-hover:text-rani">{p.title}</span>
                 <span className="flex-1 translate-y-[-4px] border-b-2 border-dotted border-ink/35" />
-                <span className="font-display text-[1.35rem] font-bold text-rani">{pageNo(p.i)}</span>
+                <span className="font-display text-[1.35rem] font-bold text-rani">→</span>
               </span>
               <span className="kicker mt-1 block text-muted">{p.section} · {BLURB[p.path]}</span>
             </Link>

@@ -15,6 +15,10 @@ export default function Home() {
   const phase = currentPhase()
   return (
     <div className="space-y-8 pt-5">
+      <div className="grid grid-cols-2 gap-2">
+        <Link to="/rsvp" className="bg-rani px-4 py-4 text-center text-[13px] font-extrabold uppercase tracking-[.14em] text-white">RSVP →</Link>
+        <Link to="/schedule" className="border border-ink px-4 py-4 text-center text-[13px] font-extrabold uppercase tracking-[.14em]">Dates & venue</Link>
+      </div>
       <MagazineBook />
 
       {/* ticker */}
