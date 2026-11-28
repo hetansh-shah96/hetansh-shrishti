@@ -24,6 +24,7 @@ const CheckIn = lazy(() => import('./pages/CheckIn'))
 const Wall = lazy(() => import('./pages/Wall'))
 const Capsule = lazy(() => import('./pages/Capsule'))
 const Bingo = lazy(() => import('./pages/Bingo'))
+const LogoBoard = lazy(() => import('./pages/LogoBoard'))
 const OgCard = lazy(() => import('./pages/Exports').then(m => ({ default: m.OgCard })))
 const PrintCard = lazy(() => import('./pages/Exports').then(m => ({ default: m.PrintCard })))
 import { currentPhase, datePhase } from './lib/phase'
@@ -61,7 +62,7 @@ function TabBar() {
 function Shell() {
   const loc = useLocation()
   const nav = useNavigate()
-  const fullscreen = ['/', '/story', '/characters', '/stickers', '/wall', '/og', '/print-card'].includes(loc.pathname)
+  const fullscreen = ['/', '/story', '/characters', '/stickers', '/wall', '/og', '/print-card', '/logo'].includes(loc.pathname)
   return (
     <>
       <AnimatePresence mode="wait">
@@ -93,6 +94,7 @@ function Shell() {
             <Route path="/wall" element={<Wall />} />
             <Route path="/capsule" element={<Capsule />} />
             <Route path="/bingo" element={<Bingo />} />
+            <Route path="/logo" element={<LogoBoard />} />
             <Route path="/og" element={<OgCard />} />
             <Route path="/print-card" element={<PrintCard />} />
             <Route path="*" element={<Navigate to="/" replace />} />
