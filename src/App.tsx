@@ -1,25 +1,26 @@
 import { AnimatePresence, motion } from 'motion/react'
+import { lazy, Suspense } from 'react'
 import { HashRouter, Navigate, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { ToastProvider } from './components/ui'
 import { StoryPlayer } from './components/Story'
 import Intro, { INTRO_KEY } from './pages/Intro'
 import Home from './pages/Home'
-import Schedule from './pages/Schedule'
-import Rsvp from './pages/Rsvp'
-import Pureblood from './pages/Pureblood'
-import CharacterSheet from './pages/CharacterSheet'
-import Stickers from './pages/Stickers'
-import Host from './pages/Host'
-import Travel from './pages/Travel'
-import FamilyTree from './pages/FamilyTree'
-import Fun from './pages/Fun'
-import Chat from './pages/Chat'
-import Quiz from './pages/Quiz'
-import Photos from './pages/Photos'
-import Hunt from './pages/Hunt'
-import Live from './pages/Live'
-import CheckIn from './pages/CheckIn'
-import Wall from './pages/Wall'
+const Schedule = lazy(() => import('./pages/Schedule'))
+const Rsvp = lazy(() => import('./pages/Rsvp'))
+const Pureblood = lazy(() => import('./pages/Pureblood'))
+const CharacterSheet = lazy(() => import('./pages/CharacterSheet'))
+const Stickers = lazy(() => import('./pages/Stickers'))
+const Host = lazy(() => import('./pages/Host'))
+const Travel = lazy(() => import('./pages/Travel'))
+const FamilyTree = lazy(() => import('./pages/FamilyTree'))
+const Fun = lazy(() => import('./pages/Fun'))
+const Chat = lazy(() => import('./pages/Chat'))
+const Quiz = lazy(() => import('./pages/Quiz'))
+const Photos = lazy(() => import('./pages/Photos'))
+const Hunt = lazy(() => import('./pages/Hunt'))
+const Live = lazy(() => import('./pages/Live'))
+const CheckIn = lazy(() => import('./pages/CheckIn'))
+const Wall = lazy(() => import('./pages/Wall'))
 import { currentPhase } from './lib/phase'
 import { useAnnouncements } from './lib/live'
 
@@ -60,6 +61,7 @@ function Shell() {
         <motion.main key={loc.pathname} className={fullscreen ? '' : 'paper relative z-10 mx-auto min-h-dvh max-w-[560px] px-4 pb-28'}
           initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.25 }}
           onAnimationStart={() => window.scrollTo({ top: 0 })}>
+          <Suspense fallback={<p className="pt-24 text-center font-hand text-2xl text-rani">Loading…</p>}>
           <Routes location={loc}>
             <Route path="/" element={localStorage.getItem(INTRO_KEY) ? <Navigate to="/home" replace /> : <Intro />} />
             <Route path="/story" element={<StoryPlayer onDone={() => nav('/home')} />} />
@@ -84,6 +86,7 @@ function Shell() {
             <Route path="/wall" element={<Wall />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
+          </Suspense>
         </motion.main>
       </AnimatePresence>
       {!fullscreen && loc.pathname !== '/host' && <TabBar />}
