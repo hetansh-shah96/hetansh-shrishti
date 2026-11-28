@@ -9,6 +9,7 @@ import Rsvp from './pages/Rsvp'
 import Pureblood from './pages/Pureblood'
 import CharacterSheet from './pages/CharacterSheet'
 import Stickers from './pages/Stickers'
+import Host from './pages/Host'
 
 const TABS = [
   { to: '/home', icon: '🏠', label: 'Home' },
@@ -54,11 +55,12 @@ function Shell() {
             <Route path="/pureblood" element={<Pureblood />} />
             <Route path="/characters" element={<CharacterSheet />} />
             <Route path="/stickers" element={<Stickers />} />
+            <Route path="/host" element={<Host />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </motion.main>
       </AnimatePresence>
-      {!fullscreen && <TabBar />}
+      {!fullscreen && loc.pathname !== '/host' && <TabBar />}
     </>
   )
 }

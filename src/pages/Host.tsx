@@ -1,0 +1,329 @@
+import { motion, AnimatePresence } from 'motion/react'
+import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
+import { DAYS, HOUSES, SITE_URL, WHATSAPP_TEMPLATE, type House } from '../config'
+import { Btn, Card, Eyebrow, H2, useToast } from '../components/ui'
+import { sb } from '../lib/supabase'
+
+// Private host console (#/host). Access is a long random key; only its hash is in the database.
+
+type DayRsvp = { coming: boolean; count: number }
+type Rsvp = { id: string; name: string; phone: string | null; events: Record<string, DayRsvp>; dietary: string | null; coming_from: string | null; message: string | null; song: string | null; created_at: string; updated_at: string }
+type Family = { id: string; code: string; display_name: string; side: 'groom' | 'bride' | 'both'; events: string[]; max_guests: number; phone: string | null; notes: string | null; created_at: string; opened_at: string | null; archived: boolean; rsvp: Rsvp | null }
+type Dash = { families: Family[]; open_rsvps: Rsvp[]; houses: Record<string, number> }
+type Filter = 'all' | 'unopened' | 'opened' | 'replied' | 'archived'
+
+const KEY = 'hs-host-key'
+const SENT = 'hs-host-sent'
+const input = 'w-full rounded-xl border border-line bg-white px-3 py-2.5 text-[15px] outline-none focus:border-rani'
+const SIDE_LABEL = { groom: 'Hetansh’s side', bride: 'Shrishti’s side', both: 'Both sides' }
+
+const linkFor = (code: string) => `${SITE_URL}#/i/${code}`
+const waNumber = (phone: string | null) => {
+  const d = (phone ?? '').replace(/\D/g, '')
+  if (d.length === 10) return '91' + d
+  if (d.length === 11 && d.startsWith('0')) return '91' + d.slice(1)
+  return d
+}
+const waLink = (f: Family) => `https://wa.me/${waNumber(f.phone)}?text=${encodeURIComponent(WHATSAPP_TEMPLATE.replace('{name}', f.display_name).replace('{link}', linkFor(f.code)))}`
+const status = (f: Family): Exclude<Filter, 'all'> => f.archived ? 'archived' : f.rsvp ? 'replied' : f.opened_at ? 'opened' : 'unopened'
+const STATUS_STYLE = { replied: 'bg-leaf/20 text-[#2f6b3a]', opened: 'bg-marigold/25 text-gold-deep', unopened: 'bg-line text-muted', archived: 'bg-ink/10 text-muted' }
+const STATUS_TEXT = { replied: 'Replied', opened: 'Opened, no reply', unopened: 'Not opened', archived: 'Archived' }
+const fmt = (iso: string | null) => iso ? new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : ''
+
+function loadSent(): Set<string> { try { return new Set(JSON.parse(localStorage.getItem(SENT) ?? '[]')) } catch { return new Set() } }
+
+export default function Host() {
+  const toast = useToast()
+  const [key, setKey] = useState(() => localStorage.getItem(KEY) ?? '')
+  const [authed, setAuthed] = useState(false)
+  const [dash, setDash] = useState<Dash | null>(null)
+  const [busy, setBusy] = useState(false)
+
+  const load = useCallback(async (k = key) => {
+    const { data, error } = await sb.rpc('host_dashboard', { p_key: k })
+    if (error) { setAuthed(false); localStorage.removeItem(KEY); return false }
+    setDash(data as Dash); setAuthed(true); return true
+  }, [key])
+
+  useEffect(() => { if (key) load() }, []) // eslint-disable-line react-hooks/exhaustive-deps
+
+  async function signIn(e: FormEvent) {
+    e.preventDefault(); setBusy(true)
+    const ok = await load(key.trim())
+    setBusy(false)
+    if (ok) { localStorage.setItem(KEY, key.trim()); toast('Welcome back 🙏') } else toast('That key didn’t work. Check HOST_KEY.txt')
+  }
+
+  if (!authed || !dash) return (
+    <div className="pt-16">
+      <Card className="text-center">
+        <div className="text-5xl">🔐</div>
+        <Eyebrow className="mt-3">Hosts only</Eyebrow>
+        <H2>Hetansh & Shrishti’s console</H2>
+        <p className="mt-2 text-sm text-muted">Paste the host key from <b>HOST_KEY.txt</b> in your Wedding folder. This browser will remember it.</p>
+        <form onSubmit={signIn} className="mt-4 space-y-3">
+          <input id="hostkey" type="password" autoComplete="off" className={input} value={key} onChange={e => setKey(e.target.value)} placeholder="Host key" />
+          <Btn type="submit" disabled={busy || !key.trim()} className="w-full">{busy ? 'Checking…' : 'Open console'}</Btn>
+        </form>
+      </Card>
+    </div>
+  )
+  return <Console dash={dash} hostKey={key.trim()} reload={() => load()} signOut={() => { localStorage.removeItem(KEY); setAuthed(false); setKey('') }} />
+}
+
+function Console({ dash, hostKey, reload, signOut }: { dash: Dash; hostKey: string; reload: () => Promise<boolean>; signOut: () => void }) {
+  const toast = useToast()
+  const [filter, setFilter] = useState<Filter>('all')
+  const [q, setQ] = useState('')
+  const [editing, setEditing] = useState<Family | 'new' | null>(null)
+  const [importing, setImporting] = useState(false)
+  const [sent, setSent] = useState(loadSent)
+
+  const live = dash.families.filter(f => !f.archived)
+  const allRsvps = [...live.map(f => f.rsvp).filter((r): r is Rsvp => !!r), ...dash.open_rsvps]
+  const stats = useMemo(() => {
+    const perDay = Object.fromEntries(DAYS.map(d => [d.id, { yes: 0, no: 0, heads: 0 }]))
+    const diet: Record<string, number> = {}, from: Record<string, number> = {}
+    for (const r of allRsvps) {
+      let anyYes = false
+      for (const d of DAYS) {
+        const e = r.events?.[d.id]; if (!e) continue
+        if (e.coming) { perDay[d.id].yes++; perDay[d.id].heads += e.count || 0; anyYes = true } else perDay[d.id].no++
+      }
+      if (anyYes && r.dietary) diet[r.dietary] = (diet[r.dietary] ?? 0) + 1
+      if (anyYes && r.coming_from) from[r.coming_from] = (from[r.coming_from] ?? 0) + 1
+    }
+    return { perDay, diet, from }
+  }, [dash]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const counts = { all: live.length, unopened: 0, opened: 0, replied: 0, archived: 0 } as Record<Filter, number>
+  dash.families.forEach(f => counts[status(f)]++)
+  const shown = dash.families.filter(f => (filter === 'all' ? !f.archived : status(f) === filter) && f.display_name.toLowerCase().includes(q.toLowerCase()))
+
+  const markSent = (id: string) => { const s = new Set(sent).add(id); setSent(s); localStorage.setItem(SENT, JSON.stringify([...s])) }
+  const copy = async (text: string, msg: string) => { try { await navigator.clipboard.writeText(text); toast(msg) } catch { toast('Copy failed, long-press to copy instead') } }
+  const archive = async (f: Family, v: boolean) => {
+    const { error } = await sb.rpc('host_set_archived', { p_key: hostKey, p_id: f.id, p_archived: v })
+    if (error) return toast('Could not update, try again')
+    toast(v ? `Archived ${f.display_name}. Their link no longer works.` : `Restored ${f.display_name}`); reload()
+  }
+  const exportCsv = () => {
+    const esc = (v: unknown) => `"${String(v ?? '').replaceAll('"', '""')}"`
+    const head = ['Family', 'Side', 'Phone', 'Status', 'Link', ...DAYS.flatMap(d => [`${d.date.slice(8)} May coming`, `${d.date.slice(8)} May count`]), 'RSVP name', 'RSVP phone', 'Food', 'From', 'Song', 'Message']
+    const rows = dash.families.map(f => [f.display_name, f.side, f.phone, STATUS_TEXT[status(f)], linkFor(f.code),
+      ...DAYS.flatMap(d => { const e = f.rsvp?.events?.[d.id]; return [e ? (e.coming ? 'yes' : 'no') : '', e?.coming ? e.count : ''] }),
+      f.rsvp?.name, f.rsvp?.phone, f.rsvp?.dietary, f.rsvp?.coming_from, f.rsvp?.song, f.rsvp?.message])
+    dash.open_rsvps.forEach(r => rows.push(['(open link)', '', '', 'Replied', '', ...DAYS.flatMap(d => { const e = r.events?.[d.id]; return [e ? (e.coming ? 'yes' : 'no') : '', e?.coming ? e.count : ''] }), r.name, r.phone, r.dietary, r.coming_from, r.song, r.message]))
+    const csv = [head, ...rows].map(r => r.map(esc).join(',')).join('\n')
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' }))
+    a.download = `wedding-rsvps-${new Date().toISOString().slice(0, 10)}.csv`; a.click()
+  }
+
+  const totalHouses = Object.values(dash.houses).reduce((a, b) => a + b, 0)
+  return (
+    <div className="space-y-5 pt-6">
+      <div className="flex items-start justify-between gap-3">
+        <div><Eyebrow>Host console</Eyebrow><H2>Guest list & RSVPs</H2></div>
+        <div className="flex shrink-0 gap-1.5"><Btn variant="ghost" className="!px-3 !py-2 text-xs" onClick={() => reload().then(() => toast('Refreshed'))}>↻ Refresh</Btn><Btn variant="ghost" className="!px-3 !py-2 text-xs" onClick={signOut}>Sign out</Btn></div>
+      </div>
+
+      {/* overview */}
+      <div className="grid grid-cols-2 gap-3">
+        {DAYS.map(d => (
+          <Card key={d.id} className="!p-4">
+            <p className="text-[11px] font-extrabold uppercase tracking-widest text-rani">{d.date.slice(8)} May{d.tentative ? ' · tentative' : ''}</p>
+            <p className="mt-1 font-display text-4xl font-bold tabular-nums text-maroon">{stats.perDay[d.id].heads}</p>
+            <p className="text-xs font-semibold text-muted">guests coming · {stats.perDay[d.id].yes} families yes, {stats.perDay[d.id].no} no</p>
+          </Card>
+        ))}
+      </div>
+      <Card className="!p-4">
+        <div className="grid grid-cols-4 gap-2 text-center">
+          {([['all', 'Invited'], ['replied', 'Replied'], ['opened', 'Opened'], ['unopened', 'Not opened']] as const).map(([k, l]) => (
+            <div key={k}><p className="font-display text-2xl font-bold tabular-nums">{counts[k]}</p><p className="text-[11px] font-semibold text-muted">{l}</p></div>
+          ))}
+        </div>
+        {counts.all > 0 && (
+          <div className="mt-3 flex h-2.5 overflow-hidden rounded-full bg-line">
+            <div className="bg-leaf" style={{ width: `${(counts.replied / counts.all) * 100}%` }} />
+            <div className="bg-marigold" style={{ width: `${(counts.opened / counts.all) * 100}%` }} />
+          </div>
+        )}
+        {dash.open_rsvps.length > 0 && <p className="mt-2 text-xs text-muted">+ {dash.open_rsvps.length} RSVP(s) from the general link (no personal invite).</p>}
+      </Card>
+      <div className="grid grid-cols-2 gap-3">
+        <Card className="!p-4"><Eyebrow>Food (yes RSVPs)</Eyebrow>
+          <ul className="mt-2 space-y-1 text-sm">{Object.entries(stats.diet).sort((a, b) => b[1] - a[1]).map(([k, v]) => <li key={k} className="flex justify-between"><span>{k}</span><b className="tabular-nums">{v}</b></li>)}
+            {!Object.keys(stats.diet).length && <li className="text-muted">No replies yet</li>}</ul></Card>
+        <Card className="!p-4"><Eyebrow>Travelling from</Eyebrow>
+          <ul className="mt-2 space-y-1 text-sm">{Object.entries(stats.from).sort((a, b) => b[1] - a[1]).map(([k, v]) => <li key={k} className="flex justify-between"><span>{k}</span><b className="tabular-nums">{v}</b></li>)}
+            {!Object.keys(stats.from).length && <li className="text-muted">No replies yet</li>}</ul></Card>
+      </div>
+
+      {/* actions */}
+      <div className="grid grid-cols-3 gap-2">
+        <Btn onClick={() => { setEditing('new'); setImporting(false) }}>＋ Family</Btn>
+        <Btn variant="ghost" onClick={() => { setImporting(v => !v); setEditing(null) }}>Bulk add</Btn>
+        <Btn variant="ghost" onClick={exportCsv}>Export CSV</Btn>
+      </div>
+      <AnimatePresence>
+        {editing && <FamilyForm key="form" hostKey={hostKey} family={editing === 'new' ? null : editing} onDone={saved => { setEditing(null); if (saved) reload() }} />}
+        {importing && <ImportBox key="imp" hostKey={hostKey} onDone={n => { setImporting(false); if (n) { toast(`Added ${n} families`); reload() } }} />}
+      </AnimatePresence>
+
+      {/* families */}
+      <Card>
+        <div className="flex items-center justify-between gap-2"><Eyebrow>Families</Eyebrow><span className="text-xs text-muted">{shown.length} shown</span></div>
+        <input className={`${input} mt-3`} placeholder="Search families" value={q} onChange={e => setQ(e.target.value)} />
+        <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto pb-1">
+          {(['all', 'unopened', 'opened', 'replied', 'archived'] as Filter[]).map(k => (
+            <button key={k} onClick={() => setFilter(k)} className={`shrink-0 rounded-full border px-3 py-1.5 text-xs font-bold ${filter === k ? 'border-rani bg-rani text-white' : 'border-line bg-paper text-ink-soft'}`}>
+              {k === 'all' ? 'All' : STATUS_TEXT[k]} · {counts[k]}
+            </button>
+          ))}
+        </div>
+        <ul className="mt-3 divide-y divide-line">
+          {shown.map(f => {
+            const st = status(f)
+            return (
+              <li key={f.id} className="py-3">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="truncate font-bold">{f.display_name}</p>
+                    <p className="text-xs text-muted">{SIDE_LABEL[f.side]} · up to {f.max_guests} · {f.events.map(e => DAYS.find(d => d.id === e)?.date.slice(8) + ' May').join(', ')}{f.phone ? ` · ${f.phone}` : ''}</p>
+                  </div>
+                  <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10.5px] font-extrabold ${STATUS_STYLE[st]}`}>{STATUS_TEXT[st]}{st === 'opened' ? ` ${fmt(f.opened_at)}` : ''}</span>
+                </div>
+                {f.rsvp && (
+                  <p className="mt-1 text-sm text-ink-soft">
+                    {DAYS.filter(d => f.rsvp!.events?.[d.id]).map(d => { const e = f.rsvp!.events[d.id]; return `${d.date.slice(8)} May: ${e.coming ? `✅ ${e.count}` : '❌'}` }).join(' · ')}
+                    {f.rsvp.dietary ? ` · ${f.rsvp.dietary}` : ''}
+                  </p>
+                )}
+                {f.rsvp?.message && <p className="mt-1 rounded-lg bg-cream px-2 py-1 text-xs italic text-ink-soft">“{f.rsvp.message}”</p>}
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {!f.archived && <>
+                    <a href={waLink(f)} target="_blank" rel="noreferrer" onClick={() => markSent(f.id)}
+                      className={`rounded-full px-3 py-1.5 text-xs font-bold text-white ${sent.has(f.id) ? 'bg-leaf/70' : 'bg-[#25a35a]'}`}>
+                      {sent.has(f.id) ? '✓ WhatsApp again' : 'WhatsApp invite'}
+                    </a>
+                    <button onClick={() => copy(linkFor(f.code), 'Link copied')} className="rounded-full border border-line px-3 py-1.5 text-xs font-bold">Copy link</button>
+                    <button onClick={() => setEditing(f)} className="rounded-full border border-line px-3 py-1.5 text-xs font-bold">Edit</button>
+                  </>}
+                  <button onClick={() => archive(f, !f.archived)} className="rounded-full border border-line px-3 py-1.5 text-xs font-bold text-muted">{f.archived ? 'Restore' : 'Archive'}</button>
+                </div>
+              </li>
+            )
+          })}
+          {!shown.length && <li className="py-6 text-center text-sm text-muted">{dash.families.length ? 'Nobody matches this filter.' : 'No families yet. Tap “＋ Family” or “Bulk add” to start your guest list.'}</li>}
+        </ul>
+      </Card>
+
+      {dash.open_rsvps.length > 0 && (
+        <Card><Eyebrow>RSVPs from the general link</Eyebrow>
+          <ul className="mt-2 divide-y divide-line text-sm">{dash.open_rsvps.map(r => (
+            <li key={r.id} className="py-2"><b>{r.name}</b>{r.phone ? ` · ${r.phone}` : ''}<br />
+              <span className="text-muted">{DAYS.filter(d => r.events?.[d.id]).map(d => { const e = r.events[d.id]; return `${d.date.slice(8)} May: ${e.coming ? `✅ ${e.count}` : '❌'}` }).join(' · ')}</span></li>))}</ul>
+        </Card>
+      )}
+
+      <Card>
+        <Eyebrow>Songs for the pheras & notes</Eyebrow>
+        <ul className="mt-2 space-y-2 text-sm">
+          {allRsvps.filter(r => r.song || r.message).map(r => (
+            <li key={r.id} className="rounded-xl bg-cream p-2.5"><b>{r.name}</b>{r.song && <span className="text-muted"> · 🎶 {r.song}</span>}{r.message && <p className="mt-0.5 italic text-ink-soft">“{r.message}”</p>}</li>
+          ))}
+          {!allRsvps.some(r => r.song || r.message) && <li className="text-muted">Nothing yet.</li>}
+        </ul>
+      </Card>
+
+      <Card>
+        <Eyebrow>Pureblood house cup</Eyebrow>
+        <div className="mt-2 grid grid-cols-4 gap-2 text-center text-sm">
+          {(Object.keys(HOUSES) as House[]).map(h => <div key={h}><div className="text-2xl">{HOUSES[h].emoji}</div><b className="tabular-nums">{dash.houses[h] ?? 0}</b><p className="text-[10px] text-muted">{HOUSES[h].name.replace('House ', '')}</p></div>)}
+        </div>
+        <p className="mt-2 text-center text-xs text-muted">{totalHouses} guests sorted so far</p>
+      </Card>
+    </div>
+  )
+}
+
+function FamilyForm({ hostKey, family, onDone }: { hostKey: string; family: Family | null; onDone: (saved: boolean) => void }) {
+  const toast = useToast()
+  const [f, setF] = useState({ name: family?.display_name ?? '', side: family?.side ?? 'both', events: family?.events ?? DAYS.map(d => d.id), max: family?.max_guests ?? 4, phone: family?.phone ?? '', notes: family?.notes ?? '' })
+  const [busy, setBusy] = useState(false)
+  async function save(e: FormEvent) {
+    e.preventDefault(); setBusy(true)
+    const { error } = await sb.rpc('host_save_family', { p_key: hostKey, p_id: family?.id ?? null, p_display_name: f.name, p_side: f.side, p_events: f.events, p_max_guests: f.max, p_phone: f.phone, p_notes: f.notes })
+    setBusy(false)
+    if (error) return toast(error.message.includes('required') ? 'Add a family name' : 'Could not save, try again')
+    toast(family ? 'Saved' : `Added ${f.name}. Their link is ready.`); onDone(true)
+  }
+  return (
+    <motion.form onSubmit={save} initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}>
+      <Card>
+        <Eyebrow>{family ? 'Edit family' : 'Add a family'}</Eyebrow>
+        <label className="mt-3 block text-xs font-bold" htmlFor="fam-name">How should we greet them?</label>
+        <input id="fam-name" className={`${input} mt-1`} value={f.name} onChange={e => setF({ ...f, name: e.target.value })} placeholder="e.g. Shah Kaka & family" required />
+        <label className="mt-3 block text-xs font-bold" htmlFor="fam-phone">WhatsApp number</label>
+        <input id="fam-phone" inputMode="tel" className={`${input} mt-1`} value={f.phone} onChange={e => setF({ ...f, phone: e.target.value })} placeholder="98xxxxxxxx" />
+        <p className="mt-3 text-xs font-bold">Side</p>
+        <div className="mt-1 flex flex-wrap gap-2">{(['groom', 'bride', 'both'] as const).map(s => (
+          <button type="button" key={s} onClick={() => setF({ ...f, side: s })} className={`rounded-full border px-3 py-1.5 text-xs font-bold ${f.side === s ? 'border-rani bg-rani text-white' : 'border-line'}`}>{SIDE_LABEL[s]}</button>))}</div>
+        <p className="mt-3 text-xs font-bold">Invited to</p>
+        <div className="mt-1 flex flex-wrap gap-2">{DAYS.map(d => {
+          const on = f.events.includes(d.id)
+          return <button type="button" key={d.id} onClick={() => setF({ ...f, events: on ? f.events.filter(x => x !== d.id) : [...f.events, d.id] })}
+            className={`rounded-full border px-3 py-1.5 text-xs font-bold ${on ? 'border-plum bg-plum text-white' : 'border-line'}`}>{d.date.slice(8)} May · {d.title}</button>
+        })}</div>
+        <div className="mt-3 flex items-center justify-between"><span className="text-xs font-bold">Max guests</span>
+          <div className="flex items-center gap-3">
+            <button type="button" aria-label="Fewer" className="size-8 rounded-full border border-line" onClick={() => setF({ ...f, max: Math.max(1, f.max - 1) })}>−</button>
+            <b className="w-6 text-center tabular-nums">{f.max}</b>
+            <button type="button" aria-label="More" className="size-8 rounded-full border border-line" onClick={() => setF({ ...f, max: Math.min(30, f.max + 1) })}>+</button>
+          </div></div>
+        <label className="mt-3 block text-xs font-bold" htmlFor="fam-notes">Private note (only hosts see this)</label>
+        <input id="fam-notes" className={`${input} mt-1`} value={f.notes} onChange={e => setF({ ...f, notes: e.target.value })} placeholder="e.g. Papa’s college friend" />
+        <div className="mt-4 grid grid-cols-2 gap-2"><Btn type="submit" disabled={busy || !f.events.length}>{busy ? 'Saving…' : 'Save'}</Btn><Btn variant="ghost" onClick={() => onDone(false)}>Cancel</Btn></div>
+      </Card>
+    </motion.form>
+  )
+}
+
+function ImportBox({ hostKey, onDone }: { hostKey: string; onDone: (n: number) => void }) {
+  const toast = useToast()
+  const [text, setText] = useState('')
+  const [busy, setBusy] = useState(false)
+  const rows = text.split('\n').map(l => l.split(/\t|,/).map(c => c.trim())).filter(c => c[0]).map(([name, side, phone, max, days]) => ({
+    display_name: name,
+    side: /bride|shrishti/i.test(side ?? '') ? 'bride' : /groom|hetansh/i.test(side ?? '') ? 'groom' : 'both',
+    phone: phone ?? '',
+    max_guests: Number(max) || 4,
+    events: /^(29|wedding)$/i.test(days ?? '') ? ['wedding'] : /^(28|day0|mehendi)$/i.test(days ?? '') ? ['day0'] : ['day0', 'wedding'],
+  }))
+  async function run() {
+    setBusy(true)
+    const { data, error } = await sb.rpc('host_import_families', { p_key: hostKey, p_rows: rows })
+    setBusy(false)
+    if (error) return toast(error.message.includes('Too many') ? 'Max 600 rows at once' : 'Import failed, check the format')
+    onDone(Number(data))
+  }
+  return (
+    <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}>
+      <Card>
+        <Eyebrow>Bulk add from Excel / Google Sheets</Eyebrow>
+        <p className="mt-2 text-sm text-muted">Paste rows with columns: <b>Name, Side, Phone, Max guests, Days</b>. Side = groom / bride / both. Days = 28, 29 or both. Only Name is required.</p>
+        <textarea className={`${input} mt-3 h-36 font-mono text-xs`} value={text} onChange={e => setText(e.target.value)}
+          placeholder={'Shah Kaka & family, groom, 9820000000, 4, both\nMehta Masi, bride, 9819000000, 2, 29'} />
+        {rows.length > 0 && (
+          <div className="mt-2 max-h-40 overflow-auto rounded-xl bg-cream p-2 text-xs">
+            {rows.slice(0, 8).map((r, i) => <p key={i}><b>{r.display_name}</b> · {r.side} · {r.phone || 'no phone'} · {r.max_guests} · {r.events.join('+')}</p>)}
+            {rows.length > 8 && <p className="text-muted">…and {rows.length - 8} more</p>}
+          </div>
+        )}
+        <div className="mt-3 grid grid-cols-2 gap-2"><Btn onClick={run} disabled={busy || !rows.length}>{busy ? 'Adding…' : `Add ${rows.length} families`}</Btn><Btn variant="ghost" onClick={() => onDone(0)}>Cancel</Btn></div>
+      </Card>
+    </motion.div>
+  )
+}

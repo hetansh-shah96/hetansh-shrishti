@@ -145,3 +145,9 @@ export const STORY: { scene: 'shrishti' | 'hetansh' | 'houses' | 'montage' | 'da
   { scene: 'montage', ms: 7200, caption: 'Since then: vada pav to Japanese blue rice, beach sunsets, and every Virat century, together.' },
   { scene: 'date', caption: '' },
 ]
+
+// ── Host console ───────────────────────────────────────────────────────
+export const SITE_URL = 'https://hetansh-shah96.github.io/hetansh-shrishti/'
+// WhatsApp invite text. {name} = family name, {link} = their personal link. Edit freely.
+export const WHATSAPP_TEMPLATE =
+  'Kem cho {name}! 💌\n\nHetansh & Shrishti are getting married on *29 May 2027* in Mumbai, and we would love to have you with us.\n\nYour personal invite (tap to open): {link}\n\nPlease RSVP by 31 March 2027. 🙏'
