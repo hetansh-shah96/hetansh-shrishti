@@ -7,27 +7,27 @@ export function Card({ children, className = '', delay = 0 }: { children: ReactN
   return (
     <motion.section initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }}
       transition={{ type: 'spring', stiffness: 110, damping: 16, delay }}
-      className={`border-t-2 border-ink bg-paper/70 px-4 pb-6 pt-4 ${className}`}>
+      className={`rounded-3xl border border-line bg-paper p-5 shadow-[0_18px_40px_-28px_rgba(59,15,58,.55)] ${className}`}>
       {children}
     </motion.section>
   )
 }
 
 export const Eyebrow = ({ children, className = '' }: { children: ReactNode; className?: string }) =>
-  <p className={`kicker flex items-center gap-2 text-rani ${className}`}><span className="inline-block size-1.5 bg-current" />{children}</p>
+  <p className={`text-[11px] font-bold uppercase tracking-[.24em] text-gold-deep ${className}`}>{children}</p>
 
 export const H2 = ({ children }: { children: ReactNode }) =>
-  <h2 className="font-display text-[2.35rem] font-bold leading-[0.98] tracking-tight text-ink">{children}</h2>
+  <h2 className="font-display text-[1.8rem] font-bold leading-tight text-ink">{children}</h2>
 
 export function Btn({ children, onClick, href, variant = 'primary', className = '', type = 'button', disabled }: {
   children: ReactNode; onClick?: () => void; href?: string; variant?: 'primary' | 'ghost' | 'gold'; className?: string; type?: 'button' | 'submit'; disabled?: boolean
 }) {
   const cls = {
-    primary: 'bg-ink text-cream hover:bg-rani',
-    ghost: 'border border-ink bg-transparent text-ink hover:bg-ink hover:text-cream',
-    gold: 'bg-rani text-white',
+    primary: 'bg-rani text-white shadow-[0_10px_24px_-10px_rgba(212,42,107,.8)]',
+    ghost: 'border border-line bg-paper text-maroon',
+    gold: 'bg-gold text-plum',
   }[variant]
-  const base = `inline-flex items-center justify-center gap-2 px-5 py-3 text-[12px] font-extrabold uppercase tracking-[.16em] transition-colors disabled:opacity-50 ${cls} ${className}`
+  const base = `inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold transition disabled:opacity-50 ${cls} ${className}`
   if (href) return <motion.a whileTap={{ scale: 0.95 }} href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className={base}>{children}</motion.a>
   return <motion.button whileTap={{ scale: 0.95 }} type={type} onClick={onClick} disabled={disabled} className={base}>{children}</motion.button>
 }

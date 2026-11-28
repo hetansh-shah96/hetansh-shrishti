@@ -5,12 +5,12 @@ import { DAYS } from '../config'
 import { downloadIcs, googleCalendarUrl } from '../lib/calendar'
 
 /** "Save to my calendar" button that opens a sheet: Google Calendar per day, or an .ics with both days for Apple/Outlook. */
-export function AddToCalendar({ className = '', label = 'Save to my calendar', dark = false }: { className?: string; label?: string; dark?: boolean }) {
+export function AddToCalendar({ className = '', label = '📅 Save to my calendar', dark = false }: { className?: string; label?: string; dark?: boolean }) {
   const [open, setOpen] = useState(false)
   return (
     <>
       <motion.button type="button" whileTap={{ scale: 0.95 }} onClick={e => { e.stopPropagation(); setOpen(true) }}
-        className={`inline-flex items-center justify-center gap-2 px-5 py-3 text-[12px] font-extrabold uppercase tracking-[.16em] ${dark ? 'border border-cream/40 text-cream' : 'border border-ink text-ink hover:bg-ink hover:text-cream'} ${className}`}>
+        className={`inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold ${dark ? 'border border-white/30 bg-white/10 text-cream' : 'border border-line bg-paper text-maroon'} ${className}`}>
         {label}
       </motion.button>
       {createPortal(
