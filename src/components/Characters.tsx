@@ -10,8 +10,9 @@ const SKIN_S = '#e6b08e'
 const HAIR = '#22140f'
 const BLUSH = '#f08a9b'
 
-export type Pose = 'idle' | 'wave' | 'love'
-type Props = { pose?: Pose; className?: string; outfit?: 'festive' | 'casual'; flip?: boolean }
+export type Pose = 'idle' | 'wave' | 'love' | 'heart' | 'hold'
+export type Outfit = 'festive' | 'casual' | 'cricket'
+type Props = { pose?: Pose; className?: string; outfit?: Outfit; flip?: boolean }
 
 function Eyes({ cx = 100, cy = 92, gap = 21 }: { cx?: number; cy?: number; gap?: number }) {
   return (
@@ -35,7 +36,9 @@ function Arm({ x, y, side, skin, sleeve, pose }: { x: number; y: number; side: 1
   const rest = side * -8
   const wave = side === 1 && pose === 'wave'
   const love = side === 1 && pose === 'love' // reaches toward the partner standing on the right
-  const target = wave ? -150 : love ? -62 : rest
+  const up = side === 1 && pose === 'heart' // K-drama finger heart by the cheek
+  const hold = side === 1 && pose === 'hold' // holding a plate / bowl out front
+  const target = wave ? -150 : love ? -62 : up ? -158 : hold ? -48 : rest
   return (
     <motion.g
       style={{ originX: 0.5, originY: 0 }} // fill-box: top-centre of the arm = shoulder
@@ -51,9 +54,10 @@ function Arm({ x, y, side, skin, sleeve, pose }: { x: number; y: number; side: 1
 
 export function Hetansh({ pose = 'idle', className, outfit = 'festive', flip }: Props) {
   const festive = outfit === 'festive'
-  const kurta = festive ? '#d42a6b' : '#1f2a44' // rani kurta | navy tee
-  const trim = festive ? '#f2c14e' : '#3a4a6e'
-  const pants = festive ? '#fbf6ee' : '#4a6fa5'
+  const cricket = outfit === 'cricket'
+  const kurta = festive ? '#d42a6b' : cricket ? '#1c4fa3' : '#1f2a44' // rani kurta | India #18 jersey | navy tee
+  const trim = festive ? '#f2c14e' : cricket ? '#f28c28' : '#3a4a6e'
+  const pants = festive ? '#fbf6ee' : cricket ? '#16306b' : '#4a6fa5'
   return (
     <svg viewBox="0 0 200 300" className={className} style={flip ? { transform: 'scaleX(-1)' } : undefined} aria-label="Cartoon Hetansh">
       <motion.g animate={{ y: [0, -3, 0] }} transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}>
@@ -64,6 +68,7 @@ export function Hetansh({ pose = 'idle', className, outfit = 'festive', flip }: 
         <path d="M101 282 Q114 274 128 280 L130 291 L101 291 Z" fill={festive ? OUT : '#fffdf9'} stroke={OUT} strokeWidth={festive ? 0 : 2} />
         {/* the white sneakers Shrishti gifted him — little gold accent */}
         {!festive && <path d="M78 286 L92 283 M107 283 L121 286" stroke="#c9a227" strokeWidth={2.4} strokeLinecap="round" />}
+        {!festive && <text x={114} y={289.6} textAnchor="middle" fontFamily="Manrope, sans-serif" fontWeight={800} fontSize={5.5} fill="#3b0f3a">one8</text>}
         {/* arms behind body */}
         <Arm x={64} y={156} side={-1} skin={SKIN_H} sleeve={kurta} pose={pose} />
         <Arm x={136} y={156} side={1} skin={SKIN_H} sleeve={kurta} pose={pose} />
@@ -77,6 +82,10 @@ export function Hetansh({ pose = 'idle', className, outfit = 'festive', flip }: 
             <g key={`${x}${y}`} fill="#f7c6d6"><circle cx={x - 3} cy={y} r={2.4} /><circle cx={x + 3} cy={y} r={2.4} /><circle cx={x} cy={y - 3} r={2.4} /><circle cx={x} cy={y + 3} r={2.4} /><circle cx={x} cy={y} r={1.6} fill={trim} /></g>
           ))}
         </> : <path d="M88 148 L100 162 L112 148" stroke={trim} strokeWidth={3} fill="none" />}
+        {cricket && <>
+          <path d="M66 150 Q72 162 64 172 M134 150 Q128 162 136 172" stroke={trim} strokeWidth={4} fill="none" />
+          <text x={100} y={198} textAnchor="middle" fontFamily="Manrope, sans-serif" fontWeight={800} fontSize={30} fill="#fffdf9">18</text>
+        </>}
         {/* wristwatch */}
         <rect x={58} y={208} width={12} height={7} rx={2} fill="#2b2b3a" transform="rotate(8 64 211)" />
         {/* neck + collar */}
@@ -105,10 +114,11 @@ export function Hetansh({ pose = 'idle', className, outfit = 'festive', flip }: 
 
 export function Shrishti({ pose = 'idle', className, outfit = 'festive', flip }: Props) {
   const festive = outfit === 'festive'
-  const saree = festive ? '#d2232f' : '#fffdf9' // red bandhani | white dress
-  const border = festive ? '#e0b43a' : '#e8d9c4'
-  const blouse = festive ? '#c9a227' : '#fffdf9'
-  const dots = festive ? '#fff3e0' : '#c9a227'
+  const cricket = outfit === 'cricket'
+  const saree = festive ? '#d2232f' : cricket ? '#1c4fa3' : '#fffdf9' // red bandhani | India #18 jersey dress | white dress
+  const border = festive ? '#e0b43a' : cricket ? '#f28c28' : '#e8d9c4'
+  const blouse = festive ? '#c9a227' : cricket ? '#1c4fa3' : '#fffdf9'
+  const dots = festive ? '#fff3e0' : '#f08a9b' // bandhani dots | tiny pink florals
   return (
     <svg viewBox="0 0 200 300" className={className} style={flip ? { transform: 'scaleX(-1)' } : undefined} aria-label="Cartoon Shrishti">
       <motion.g animate={{ y: [0, -3, 0] }} transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}>
@@ -124,12 +134,13 @@ export function Shrishti({ pose = 'idle', className, outfit = 'festive', flip }:
         <path d="M68 150 Q100 140 132 150 L152 286 Q100 296 48 286 Z" fill={saree} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
         <path d="M50 276 Q100 288 150 276" stroke={border} strokeWidth={5} fill="none" />
         {/* pallu across */}
+        {cricket && <text transform={flip ? "translate(200 0) scale(-1 1)" : undefined} x={100} y={214} textAnchor="middle" fontFamily="Manrope, sans-serif" fontWeight={800} fontSize={30} fill="#fffdf9">18</text>}
         {festive && <>
           <path d="M124 148 L134 154 L74 250 L58 240 Z" fill="#b51d28" stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
           <path d="M130 152 L66 246" stroke={border} strokeWidth={4} />
         </>}
         {/* bandhani dots */}
-        {Array.from({ length: 26 }, (_, i) => [62 + ((i * 37) % 78), 168 + ((i * 53) % 104)]).map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r={1.6} fill={dots} />)}
+        {!cricket && Array.from({ length: festive ? 26 : 14 }, (_, i) => [62 + ((i * 37) % 78), 172 + ((i * 41) % 100)]).map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r={festive ? 1.6 : 2.2} fill={dots} />)}
         {/* neck + necklace */}
         <rect x={91} y={128} width={18} height={18} fill={SKIN_S} stroke={OUT} strokeWidth={SW} />
         <path d="M86 146 Q100 160 114 146" stroke="#c9a227" strokeWidth={3} fill="none" />
