@@ -1,4 +1,4 @@
-import { PHASES, type PhaseId } from '../config'
+import { OPEN_ALL, PHASES, type PhaseId } from '../config'
 
 const PREVIEW_KEY = 'hs-preview'
 if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('preview')) {
@@ -6,8 +6,15 @@ if (typeof window !== 'undefined' && new URLSearchParams(window.location.search)
 }
 export const isPreview = () => localStorage.getItem(PREVIEW_KEY) === '1'
 
+/** Phase by calendar date only (used to pick the wedding-week layout). */
+export function datePhase(now = new Date()): PhaseId {
+  let p: PhaseId = 1
+  for (const ph of PHASES) if (now >= new Date(ph.unlock + 'T00:00:00+05:30')) p = ph.id
+  return p
+}
+
 export function currentPhase(now = new Date()): PhaseId {
-  if (isPreview()) return 4
+  if (OPEN_ALL || isPreview()) return 4
   let p: PhaseId = 1
   for (const ph of PHASES) if (now >= new Date(ph.unlock + 'T00:00:00+05:30')) p = ph.id
   return p

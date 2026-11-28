@@ -22,6 +22,9 @@ export const SUPABASE = {
 // ── Phased release ─────────────────────────────────────────────────────
 // Each phase unlocks on its date. Add ?preview to the URL to see everything early.
 export type PhaseId = 1 | 2 | 3 | 4
+// Master switch: true = every feature open to guests right now (phase dates are ignored).
+// Set to false to go back to the dated, phased release below.
+export const OPEN_ALL = true
 export const PHASES: { id: PhaseId; name: string; unlock: string; blurb: string; emoji: string }[] = [
   { id: 1, name: 'Save the Date', unlock: '2026-12-01', emoji: '💌', blurb: 'Our story, dates, venue, RSVP & the Pilvai Pureblood test' },
   { id: 2, name: 'The Invite', unlock: '2027-02-15', emoji: '🪔', blurb: 'Full itinerary, rituals explained, dress codes, travel desk & family tree' },

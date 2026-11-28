@@ -26,12 +26,14 @@ const Capsule = lazy(() => import('./pages/Capsule'))
 const Bingo = lazy(() => import('./pages/Bingo'))
 const OgCard = lazy(() => import('./pages/Exports').then(m => ({ default: m.OgCard })))
 const PrintCard = lazy(() => import('./pages/Exports').then(m => ({ default: m.PrintCard })))
-import { currentPhase } from './lib/phase'
+import { currentPhase, datePhase } from './lib/phase'
+import { OPEN_ALL } from './config'
 import { useAnnouncements } from './lib/live'
 
 type Tab = { to: string; icon: string; label: string; badge?: boolean }
 // Tabs change as phases unlock (max 5).
 function tabsFor(phase: number): Tab[] {
+  if (OPEN_ALL && datePhase() < 4) return [{ to: '/home', icon: '🏠', label: 'Home' }, { to: '/schedule', icon: '🗓️', label: 'Schedule' }, { to: '/rsvp', icon: '💌', label: 'RSVP' }, { to: '/chat', icon: '💬', label: 'Chat', badge: true }, { to: '/fun', icon: '🎉', label: 'Fun' }]
   if (phase >= 4) return [{ to: '/home', icon: '🏠', label: 'Home' }, { to: '/live', icon: '📡', label: 'Live' }, { to: '/photos', icon: '📸', label: 'Photos' }, { to: '/chat', icon: '💬', label: 'Chat', badge: true }, { to: '/fun', icon: '🎉', label: 'Fun' }]
   if (phase >= 3) return [{ to: '/home', icon: '🏠', label: 'Home' }, { to: '/schedule', icon: '🗓️', label: 'Schedule' }, { to: '/chat', icon: '💬', label: 'Chat', badge: true }, { to: '/travel', icon: '🚕', label: 'Travel' }, { to: '/fun', icon: '🎉', label: 'Fun' }]
   return [{ to: '/home', icon: '🏠', label: 'Home' }, { to: '/schedule', icon: '🗓️', label: 'Schedule' }, { to: '/rsvp', icon: '💌', label: 'RSVP' }, { to: '/travel', icon: '🚕', label: 'Travel' }, { to: '/fun', icon: '🎉', label: 'Fun' }]
