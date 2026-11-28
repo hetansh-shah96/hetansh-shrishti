@@ -9,6 +9,8 @@ import yacht from '../assets/yacht.jpeg'
 import cafe from '../assets/cafe.jpeg'
 import bandhani from '../assets/bandhani.jpeg'
 import selfie from '../assets/selfie.jpeg'
+import logoDark from '../assets/logo-dark.png'
+import logoGold from '../assets/logo-gold.png'
 
 // The wedding as a real flipbook magazine: drag a corner (or swipe) and the page curls.
 // Built on page-flip (StPageFlip). One page on phones, two-page spreads on wider screens.
@@ -29,10 +31,11 @@ function BackCover() {
   const c = useCountdown()
   return (
     <div className="flex h-full flex-col items-center justify-center p-6 text-center">
+      <img src={logoGold} alt="HS" className="mb-2 w-32" />
       <Kicker light>Until we say “I do”</Kicker>
       <p className="mt-2 font-display text-[5.5rem] font-bold leading-none text-cream">{c.days}</p>
       <p className="kicker text-cream/60">days · {c.hours} hrs · {c.mins} min</p>
-      <div className="mt-6 w-48"><Couple /></div>
+      <div className="mt-3 w-40"><Couple /></div>
       <p className="mt-4 font-display text-3xl font-bold">See you on</p>
       <p className="font-display text-4xl font-bold text-rani">29 · 05 · 2027</p>
     </div>
@@ -83,9 +86,7 @@ export function MagazineBook() {
             <div className="flex justify-between kicker text-cream/85"><span>Issue 01</span><span>May 2027 · Mumbai</span></div>
             <p className="mt-1 font-display text-[4.4rem] font-bold leading-[.85] tracking-tight">THE<br />SHAHS</p>
           </div>
-          <div className="absolute right-4 top-[40%] grid size-20 rotate-12 place-items-center rounded-full bg-rani text-center text-white shadow-lg">
-            <span className="font-display text-lg font-bold leading-none">29.05<br /><span className="text-xs">2027</span></span>
-          </div>
+          <img src={logoDark} alt="HS 29.05.2027" className="absolute right-3 top-[38%] size-24 rotate-[10deg] rounded-full border-2 border-[#d6b662] shadow-xl" />
           <div className="absolute inset-x-0 bottom-0 p-5 text-cream">
             <p className="font-display text-[2.6rem] font-bold leading-[.92]">{COUPLE.groom}<br /><span className="italic font-normal text-rani">&amp;</span> {COUPLE.bride}</p>
             <p className="mt-1 font-hand text-2xl">are getting married</p>

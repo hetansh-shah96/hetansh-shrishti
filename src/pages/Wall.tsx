@@ -4,6 +4,7 @@ import { COUPLE, TEAMS, SITE_URL } from '../config'
 import { Couple } from '../components/Characters'
 import { Sparkles } from '../components/Decor'
 import { photoUrl } from '../lib/guest'
+import logoGold from '../assets/logo-gold.png'
 import { sb } from '../lib/supabase'
 
 // Projector wall (#/wall): open on the venue laptop after signing in to the host console once.
@@ -64,6 +65,7 @@ export default function Wall() {
       {/* side panel */}
       <div className="relative flex min-w-0 flex-col gap-5">
         <div className="text-center">
+          <img src={logoGold} alt="" className="mx-auto mb-2 w-28" />
           <h1 className="font-display text-5xl font-bold leading-none">{COUPLE.groom} <span className="gold-text italic font-normal">&amp;</span> {COUPLE.bride}</h1>
           <p className="mt-2 font-hand text-3xl text-blush">29 · 05 · 2027</p>
         </div>
