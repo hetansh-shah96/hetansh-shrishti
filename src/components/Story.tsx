@@ -27,7 +27,7 @@ export function SaveTheDate({ onEnter }: { onEnter?: () => void }) {
     <div className="night absolute inset-0 overflow-hidden p-4 text-cream">
       <Sparkles count={18} />
       <div className="relative flex h-full flex-col items-center rounded-[28px] border-2 border-gold/60 px-4 pb-4 pt-6 text-center">
-        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-[11px] font-semibold tracking-[.25em] text-gold">|| {COUPLE.invocation.toUpperCase()} ||</motion.p>
+        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-[11px] font-semibold tracking-[.25em] text-gold">WITH LOVE FROM THE SHAHS</motion.p>
         <motion.h2 initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.3 }} className="mt-4 font-hand text-4xl font-bold text-blush">Save the Date</motion.h2>
         <motion.h1 initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.6, type: 'spring' }}
           className="mt-1 font-display text-5xl font-bold leading-none">

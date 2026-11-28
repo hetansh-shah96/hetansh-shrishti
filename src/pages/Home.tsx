@@ -43,7 +43,7 @@ export default function Home() {
       <Petals count={10} />
       {/* hero */}
       <header className="relative pt-6 text-center">
-        <Eyebrow>|| {COUPLE.invocation} ||</Eyebrow>
+        <Eyebrow>28 – 29 May 2027 · Mumbai</Eyebrow>
         <motion.h1 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ type: 'spring' }}
           className="mt-4 font-display text-[clamp(3rem,15vw,4.6rem)] font-bold leading-[.92] tracking-tight text-ink">
           {COUPLE.groom}<br /><span className="gold-text italic font-normal">&amp;</span> {COUPLE.bride}

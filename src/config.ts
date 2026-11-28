@@ -8,7 +8,7 @@ export const COUPLE = {
   bride: 'Shrishti',
   surname: 'Shah',
   hashtag: '', // TODO: pick a hashtag (ideas in WEDDING_APP_PLAN.md). Empty = hidden.
-  invocation: 'Shri Krishna Sharanam Mamah', // Vaishnav (Pushtimarg) invocation shown on the invite
+  invocation: 'Shri Krishna Sharanam Mamah', // not displayed (removed at Hetansh's request)
   roots: 'Gujarati Vaishnavs from Pilvai',
 }
 
