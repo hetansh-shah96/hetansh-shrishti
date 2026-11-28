@@ -12,7 +12,7 @@ const pop = (delay = 0.25) => ({
 })
 
 /** Character with an optional prop placed at (x%, y%) of its own box, plus optional scarf. */
-function Char({ who, pose = 'idle', outfit = 'casual', flip, prop, at, scarf, className = '' }: {
+export function Char({ who, pose = 'idle', outfit = 'casual', flip, prop, at, scarf, className = '' }: {
   who: 'h' | 's'; pose?: Pose; outfit?: Outfit; flip?: boolean; prop?: ReactNode; at?: [number, number]; scarf?: [string, string]; className?: string
 }) {
   const C = who === 'h' ? Hetansh : Shrishti

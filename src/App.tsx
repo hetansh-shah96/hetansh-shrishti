@@ -8,6 +8,7 @@ import Schedule from './pages/Schedule'
 import Rsvp from './pages/Rsvp'
 import Pureblood from './pages/Pureblood'
 import CharacterSheet from './pages/CharacterSheet'
+import Stickers from './pages/Stickers'
 
 const TABS = [
   { to: '/home', icon: '🏠', label: 'Home' },
@@ -35,7 +36,7 @@ function TabBar() {
 function Shell() {
   const loc = useLocation()
   const nav = useNavigate()
-  const fullscreen = ['/', '/story', '/characters'].includes(loc.pathname)
+  const fullscreen = ['/', '/story', '/characters', '/stickers'].includes(loc.pathname)
   return (
     <>
       <AnimatePresence mode="wait">
@@ -52,6 +53,7 @@ function Shell() {
             <Route path="/i/:code/rsvp" element={<Rsvp />} />
             <Route path="/pureblood" element={<Pureblood />} />
             <Route path="/characters" element={<CharacterSheet />} />
+            <Route path="/stickers" element={<Stickers />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </motion.main>
