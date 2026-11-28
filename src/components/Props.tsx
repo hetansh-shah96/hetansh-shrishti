@@ -118,3 +118,22 @@ export function Placard({ text, className = '' }: { text: string; className?: st
       animate={{ rotate: [-6, 6, -6] }} transition={{ duration: 1.2, repeat: Infinity }}>{text}</motion.div>
   )
 }
+
+/** Shrishti's favourite: Japanese blue rice (butterfly-pea blue), with chopsticks. */
+export function BlueRiceBowl({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 70 60" className={className} aria-label="Bowl of Japanese blue rice">
+      {[24, 36, 48].map((x, i) => (
+        <motion.path key={x} d={`M${x} 16 q-5 -7 0 -14`} stroke="#c9b9a8" strokeWidth={2} fill="none" strokeLinecap="round"
+          animate={{ opacity: [0, 1, 0], y: [0, -4, -8] }} transition={{ duration: 2, repeat: Infinity, delay: i * 0.5 }} />
+      ))}
+      <path d="M50 0 L32 28 M58 3 L38 29" stroke="#b98c5a" strokeWidth={3} strokeLinecap="round" />
+      <path d="M8 26 Q12 8 35 10 Q58 8 62 26 Z" fill="#5b8def" stroke="#3b0f3a" strokeWidth={2} />
+      {[[18, 20], [26, 15], [34, 19], [42, 14], [50, 20], [30, 24], [44, 24], [22, 24]].map(([x, y]) => <ellipse key={`${x}${y}`} cx={x} cy={y} rx={2.6} ry={1.4} fill="#a9c4ff" />)}
+      <circle cx={47} cy={18} r={3.4} fill="#f08a9b" stroke="#3b0f3a" strokeWidth={1.2} />
+      <path d="M6 26 H64 Q62 54 35 56 Q8 54 6 26 Z" fill="#fffdf9" stroke="#3b0f3a" strokeWidth={2.4} strokeLinejoin="round" />
+      <path d="M12 36 Q35 44 58 36" stroke="#5b8def" strokeWidth={2.4} fill="none" />
+      <circle cx={35} cy={46} r={3} fill="#d42a6b" />
+    </svg>
+  )
+}

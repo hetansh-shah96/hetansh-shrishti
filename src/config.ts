@@ -137,11 +137,11 @@ export const PUREBLOOD_QUIZ: { q: string; kind: 'blood' | 'house'; options: { la
 ]
 
 // ── Our story (the animated save-the-date) ─────────────────────────────
-// Draft captions — Hetansh will keep adding real moments. `scene` picks the illustration.
-export const STORY: { scene: 'him' | 'her' | 'pilvai' | 'sea' | 'date'; caption: string }[] = [
-  { scene: 'him', caption: 'Once upon a time in Mumbai, there was a boy who automated everything…' },
-  { scene: 'her', caption: '…and a girl who balanced every number, to the last paisa.' },
-  { scene: 'pilvai', caption: 'Then the families compared notes. Same surname. Same roots. “Arre, Pilvai!”' },
-  { scene: 'sea', caption: 'A few sunsets on the Arabian Sea later, one question had one answer.' },
+// `scene` picks the illustration, `ms` how long it stays before auto-advancing.
+export const STORY: { scene: 'shrishti' | 'hetansh' | 'houses' | 'montage' | 'date'; caption: string; ms?: number }[] = [
+  { scene: 'shrishti', ms: 6200, caption: 'Meet Shrishti: K-drama marathoner, Shinchan’s biggest fan, and best friend to every dog on the street.' },
+  { scene: 'hetansh', ms: 6000, caption: 'Meet Hetansh: automates everything, reads everything, and owns one very special pair of white sneakers.' },
+  { scene: 'houses', ms: 6400, caption: 'A Hufflepuff and a Slytherin? The elders checked the records: both Pilvai Purebloods. Approved.' },
+  { scene: 'montage', ms: 7200, caption: 'Since then: vada pav to Japanese blue rice, beach sunsets, and every Virat century, together.' },
   { scene: 'date', caption: '' },
 ]
