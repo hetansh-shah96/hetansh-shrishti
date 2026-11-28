@@ -119,11 +119,12 @@ export function MagazineBook() {
             <Kicker>Feature</Kicker>
             <p className="font-display text-[2.3rem] font-bold leading-[.95]">Two Shahs,<br /><span className="italic font-normal">one story</span></p>
             <div className="mt-4 grid flex-1 grid-cols-5 grid-rows-2 gap-1.5">
-              <img src={yacht} alt="" className="col-span-3 row-span-2 h-full w-full object-cover" />
-              <img src={cafe} alt="" className="col-span-2 h-full w-full object-cover object-top" />
-              <img src={bandhani} alt="" className="col-span-2 h-full w-full object-cover object-top" />
+              <img src={yacht} alt="" className="bloom col-span-3 row-span-2 h-full w-full object-cover" />
+              <img src={cafe} alt="" className="bloom col-span-2 h-full w-full object-cover object-top" />
+              <img src={bandhani} alt="" className="bloom col-span-2 h-full w-full object-cover object-top" />
             </div>
-            <p className="mt-3 text-[13.5px] leading-snug"><span className="float-left mr-1.5 font-display text-5xl font-bold leading-[.8] text-rani">S</span>he binge-watches K-dramas and quotes Shinchan. He reads everything and automates the rest. Both are Pilvai purebloods, and somewhere between vada pav, Japanese blue rice and a Virat century, it simply worked.</p>
+            <p className="mt-1 text-[11px] italic text-muted">Tap a photo to bring it to colour</p>
+            <p className="mt-2 text-[13.5px] leading-snug"><span className="float-left mr-1.5 font-display text-5xl font-bold leading-[.8] text-rani">S</span>he binge-watches K-dramas and quotes Shinchan. He reads everything and automates the rest. Both are Pilvai purebloods, and somewhere between vada pav, Japanese blue rice and a Virat century, it simply worked.</p>
           </div>
         </Page>
 
@@ -206,7 +207,7 @@ export function MagazineBook() {
               <Kicker>Kindly reply</Kicker>
               <p className="font-display text-[3rem] font-bold leading-none">R.S.V.P.</p>
               <p className="mt-2 text-[14px]">by 31 March 2027</p>
-              <img src={selfie} alt="" className="mx-auto mt-4 aspect-square w-28 rotate-3 object-cover outline outline-4 outline-white drop-shadow" />
+              <img src={selfie} alt="" className="bloom mx-auto mt-4 aspect-square w-28 rotate-3 object-cover outline outline-4 outline-white drop-shadow" />
               <div className="mt-5 flex flex-col items-center gap-2"><Go href="#/rsvp">Fill the reply card</Go><a href="#/capsule" className="text-[12px] font-bold underline">or write us a letter</a></div>
             </div>
           </div>
