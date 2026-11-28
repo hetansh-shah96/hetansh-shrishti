@@ -1,0 +1,191 @@
+import QRCode from 'qrcode'
+import { useEffect, useState, type FormEvent } from 'react'
+import { ALBUMS, DAYS, SITE_URL, STATUS_PRESETS } from '../config'
+import { photoUrl } from '../lib/guest'
+import { fetchStatus, usePoll, type Announcement } from '../lib/live'
+import { sb } from '../lib/supabase'
+import { Btn, Card, Eyebrow, useToast } from './ui'
+
+type Fam = { id: string; display_name: string; archived: boolean; rsvp: { events: Record<string, { coming: boolean; count: number }> } | null }
+const input = 'w-full rounded-xl border border-line bg-white px-3 py-2.5 text-[15px] outline-none focus:border-rani'
+
+/** Wedding-week controls for the host console. */
+export function HostLive({ hostKey, families }: { hostKey: string; families: Fam[] }) {
+  return (
+    <>
+      <Announce hostKey={hostKey} />
+      <StatusControl hostKey={hostKey} />
+      <Checkins hostKey={hostKey} families={families} />
+      <PhotoModeration hostKey={hostKey} />
+      <ChatModeration hostKey={hostKey} />
+      <Card className="night text-center text-cream">
+        <Eyebrow className="text-gold">Projector wall</Eyebrow>
+        <p className="mt-1 text-sm text-white/75">Open on the venue laptop (this browser is already signed in). Double-click for full screen.</p>
+        <Btn variant="gold" href="#/wall" className="mt-3">Open the wall 📽️</Btn>
+      </Card>
+    </>
+  )
+}
+
+function Announce({ hostKey }: { hostKey: string }) {
+  const toast = useToast()
+  const [title, setTitle] = useState(''), [body, setBody] = useState(''), [pinned, setPinned] = useState(false)
+  const [nonce, setNonce] = useState(0)
+  const list = usePoll(async () => ((await sb.rpc('announcements_list')).data ?? []) as Announcement[], 60000, [nonce])
+  async function post(e: FormEvent) {
+    e.preventDefault()
+    const { error } = await sb.rpc('host_announce', { p_key: hostKey, p_title: title, p_body: body, p_pinned: pinned })
+    if (error) return toast('Could not post, add a title')
+    setTitle(''); setBody(''); setPinned(false); setNonce(n => n + 1); toast('Posted 📣 Guests see it within a minute')
+  }
+  const set = async (id: string, p: { pinned?: boolean; hidden?: boolean }) => {
+    await sb.rpc('host_announcement_set', { p_key: hostKey, p_id: id, p_pinned: p.pinned ?? null, p_hidden: p.hidden ?? null }); setNonce(n => n + 1)
+  }
+  return (
+    <Card>
+      <Eyebrow>📣 Announcements</Eyebrow>
+      <form onSubmit={post} className="mt-3 space-y-2">
+        <input id="ann-title" className={input} value={title} onChange={e => setTitle(e.target.value)} placeholder="e.g. Baraat leaves in 15 minutes!" maxLength={140} />
+        <textarea id="ann-body" className={`${input} h-20`} value={body} onChange={e => setBody(e.target.value)} placeholder="Details (optional)" maxLength={2000} />
+        <div className="flex items-center justify-between"><label className="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" className="size-4 accent-rani" checked={pinned} onChange={e => setPinned(e.target.checked)} /> Pin to top</label>
+          <Btn type="submit" disabled={!title.trim()}>Post</Btn></div>
+      </form>
+      <ul className="mt-3 divide-y divide-line text-sm">
+        {(list ?? []).slice(0, 8).map(a => (
+          <li key={a.id} className="flex items-start justify-between gap-2 py-2">
+            <span className="min-w-0"><b>{a.pinned ? '📌 ' : ''}{a.title}</b><br /><span className="text-xs text-muted">{new Date(a.created_at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}</span></span>
+            <span className="flex shrink-0 gap-1">
+              <button className="rounded-full border border-line px-2 py-1 text-xs font-bold" onClick={() => set(a.id, { pinned: !a.pinned })}>{a.pinned ? 'Unpin' : 'Pin'}</button>
+              <button className="rounded-full border border-line px-2 py-1 text-xs font-bold text-muted" onClick={() => set(a.id, { hidden: true })}>Hide</button>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </Card>
+  )
+}
+
+function StatusControl({ hostKey }: { hostKey: string }) {
+  const toast = useToast()
+  const [nonce, setNonce] = useState(0)
+  const status = usePoll(fetchStatus, 30000, [nonce])
+  const [text, setText] = useState(''), [sub, setSub] = useState('')
+  const save = async (t: string, s: string) => {
+    const { error } = await sb.rpc('host_set_status', { p_key: hostKey, p_text: t, p_sub: s })
+    if (error) return toast('Could not update')
+    setNonce(n => n + 1); toast(`Now showing: ${t}`)
+  }
+  return (
+    <Card>
+      <Eyebrow>📡 Happening now (ritual tracker)</Eyebrow>
+      <p className="mt-1 text-sm">Currently: <b>{status?.text ?? 'nothing set'}</b>{status?.sub ? ` · ${status.sub}` : ''}</p>
+      <div className="mt-3 flex flex-wrap gap-1.5">
+        {STATUS_PRESETS.map(([t, s]) => <button key={t} onClick={() => save(t, s)} className="rounded-full border border-line bg-paper px-3 py-1.5 text-xs font-bold">{t}</button>)}
+      </div>
+      <div className="mt-3 grid grid-cols-[1fr_auto] gap-2">
+        <div className="space-y-2"><input id="st-text" className={input} value={text} onChange={e => setText(e.target.value)} placeholder="Custom: e.g. Couple dance!" />
+          <input id="st-sub" className={input} value={sub} onChange={e => setSub(e.target.value)} placeholder="Small line under it (optional)" /></div>
+        <Btn onClick={() => text.trim() && save(text, sub)} className="self-start">Set</Btn>
+      </div>
+    </Card>
+  )
+}
+
+function Checkins({ hostKey, families }: { hostKey: string; families: Fam[] }) {
+  const toast = useToast()
+  const [day, setDay] = useState<string>(DAYS[DAYS.length - 1].id)
+  const [nonce, setNonce] = useState(0)
+  const [qr, setQr] = useState<string>('')
+  const data = usePoll(async () => (await sb.rpc('host_checkins', { p_key: hostKey })).data as { codes: Record<string, string>; rows: { family_id: string; event_id: string; people: number }[] }, 15000, [nonce])
+  const link = data ? `${SITE_URL}#/checkin/${day}/${data.codes?.[day]}` : ''
+  useEffect(() => { if (link) QRCode.toDataURL(link, { width: 480, margin: 2, color: { dark: '#3b0f3a', light: '#fffdf9' } }).then(setQr) }, [link])
+  const arrived = new Map((data?.rows ?? []).filter(r => r.event_id === day).map(r => [r.family_id, r.people]))
+  const expected = families.filter(f => !f.archived && f.rsvp?.events?.[day]?.coming)
+  const heads = [...arrived.values()].reduce((a, b) => a + b, 0)
+  const expHeads = expected.reduce((a, f) => a + (f.rsvp!.events[day].count || 0), 0)
+  const mark = async (f: Fam, v: boolean) => {
+    const { error } = await sb.rpc('host_checkin_set', { p_key: hostKey, p_family: f.id, p_event: day, p_people: f.rsvp?.events?.[day]?.count ?? 1, p_arrived: v })
+    if (error) return toast('Could not update'); setNonce(n => n + 1)
+  }
+  return (
+    <Card>
+      <Eyebrow>📍 Check-in & arrivals</Eyebrow>
+      <div className="mt-2 flex gap-2">{DAYS.map(d => <button key={d.id} onClick={() => setDay(d.id)} className={`rounded-full border px-3 py-1.5 text-xs font-bold ${day === d.id ? 'border-rani bg-rani text-white' : 'border-line'}`}>{Number(d.date.slice(8))} May</button>)}</div>
+      <p className="mt-3 font-display text-3xl font-bold tabular-nums text-maroon">{heads}<span className="text-base text-muted"> / {expHeads} guests arrived</span></p>
+      <p className="text-xs text-muted">{arrived.size} of {expected.length} families who said yes</p>
+      {qr && (
+        <details className="mt-3 rounded-2xl bg-cream p-3">
+          <summary className="cursor-pointer text-sm font-bold">Entrance QR code for {Number(DAYS.find(d => d.id === day)!.date.slice(8))} May</summary>
+          <img src={qr} alt="Check-in QR code" className="mx-auto mt-3 w-56 rounded-xl" />
+          <p className="mt-2 break-all text-center text-[11px] text-muted">{link}</p>
+          <p className="mt-1 text-center text-xs text-muted">Long-press the image to save, then print it for the entrance.</p>
+        </details>
+      )}
+      <ul className="mt-3 max-h-80 divide-y divide-line overflow-auto text-sm">
+        {expected.map(f => {
+          const a = arrived.get(f.id)
+          return (
+            <li key={f.id} className="flex items-center justify-between gap-2 py-2">
+              <span className="min-w-0 truncate">{a ? '✅' : '⏳'} <b>{f.display_name}</b> <span className="text-muted">· {a ?? f.rsvp!.events[day].count} ppl</span></span>
+              <button onClick={() => mark(f, !a)} className="shrink-0 rounded-full border border-line px-2.5 py-1 text-xs font-bold">{a ? 'Undo' : 'Mark arrived'}</button>
+            </li>
+          )
+        })}
+        {!expected.length && <li className="py-3 text-center text-muted">No yes-RSVPs for this day yet.</li>}
+      </ul>
+    </Card>
+  )
+}
+
+type HPhoto = { id: string; path: string; album: string; caption: string | null; status: 'visible' | 'removed' | 'hidden'; name: string | null; family: string | null; created_at: string }
+function PhotoModeration({ hostKey }: { hostKey: string }) {
+  const [nonce, setNonce] = useState(0)
+  const [show, setShow] = useState<'visible' | 'removed' | 'hidden'>('visible')
+  const photos = usePoll(async () => ((await sb.rpc('host_photos', { p_key: hostKey })).data ?? []) as HPhoto[], 30000, [nonce])
+  const set = async (p: HPhoto, status: string | null, album: string | null) => { await sb.rpc('host_photo_set', { p_key: hostKey, p_id: p.id, p_status: status, p_album: album }); setNonce(n => n + 1) }
+  const list = (photos ?? []).filter(p => p.status === show)
+  const count = (s: string) => (photos ?? []).filter(p => p.status === s).length
+  return (
+    <Card>
+      <Eyebrow>🖼️ Photo moderation</Eyebrow>
+      <div className="mt-2 flex gap-2">{(['visible', 'removed', 'hidden'] as const).map(s => (
+        <button key={s} onClick={() => setShow(s)} className={`rounded-full border px-3 py-1.5 text-xs font-bold ${show === s ? 'border-rani bg-rani text-white' : 'border-line'}`}>
+          {s === 'visible' ? 'Live' : s === 'removed' ? 'Removed by guest' : 'Hidden by you'} · {count(s)}</button>))}</div>
+      <div className="mt-3 grid max-h-[28rem] grid-cols-2 gap-2 overflow-auto">
+        {list.map(p => (
+          <div key={p.id} className="overflow-hidden rounded-xl border border-line bg-cream">
+            <img src={photoUrl(p.path)} alt="" loading="lazy" className="aspect-square w-full object-cover" />
+            <div className="space-y-1 p-1.5 text-[11px]">
+              <p className="truncate"><b>{p.name ?? '—'}</b> · {p.family}</p>
+              <select aria-label="Album" value={p.album} onChange={e => set(p, null, e.target.value)} className="w-full rounded-md border border-line bg-white px-1 py-1">{ALBUMS.map(a => <option key={a}>{a}</option>)}</select>
+              {p.status === 'visible' ? <button onClick={() => set(p, 'hidden', null)} className="w-full rounded-md border border-line py-1 font-bold">Hide</button>
+                : <button onClick={() => set(p, 'visible', null)} className="w-full rounded-md border border-line py-1 font-bold">Restore</button>}
+            </div>
+          </div>
+        ))}
+      </div>
+      {photos && !list.length && <p className="py-3 text-center text-sm text-muted">Nothing here.</p>}
+    </Card>
+  )
+}
+
+type HMsg = { id: string; channel: string; body: string; hidden: boolean; created_at: string; name: string; family: string }
+function ChatModeration({ hostKey }: { hostKey: string }) {
+  const [nonce, setNonce] = useState(0)
+  const msgs = usePoll(async () => ((await sb.rpc('host_chat_recent', { p_key: hostKey })).data ?? []) as HMsg[], 30000, [nonce])
+  const toggle = async (m: HMsg) => { await sb.rpc('host_chat_hide', { p_key: hostKey, p_id: m.id, p_hidden: !m.hidden }); setNonce(n => n + 1) }
+  return (
+    <Card>
+      <Eyebrow>💬 Recent chat</Eyebrow>
+      <ul className="mt-2 max-h-72 divide-y divide-line overflow-auto text-sm">
+        {(msgs ?? []).map(m => (
+          <li key={m.id} className={`flex items-start justify-between gap-2 py-2 ${m.hidden ? 'opacity-50' : ''}`}>
+            <span className="min-w-0"><b>{m.name}</b> <span className="text-xs text-muted">#{m.channel}</span><br /><span className="break-words">{m.body}</span></span>
+            <button onClick={() => toggle(m)} className="shrink-0 rounded-full border border-line px-2 py-1 text-xs font-bold">{m.hidden ? 'Show' : 'Hide'}</button>
+          </li>
+        ))}
+        {msgs && !msgs.length && <li className="py-3 text-center text-muted">No messages yet.</li>}
+      </ul>
+    </Card>
+  )
+}

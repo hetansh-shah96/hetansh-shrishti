@@ -195,3 +195,54 @@ export const FAMILY_TREE: Record<'groom' | 'bride', { label: string; people: Per
     { id: 'b-me', name: 'Shrishti', term: 'Kanya', meaning: 'the bride', gen: 2, me: true, note: 'Hufflepuff, K-drama queen, dog lover.' },
   ] },
 }
+
+// ── Phase 3: chat, quiz, teams ─────────────────────────────────────────
+export const TEAMS = {
+  groom: { name: 'Team Hetansh', emoji: '🐍', color: '#1f6b45' },
+  bride: { name: 'Team Shrishti', emoji: '🦡', color: '#d4a20f' },
+} as const
+export type Team = keyof typeof TEAMS
+
+export const CHANNELS = [
+  { id: 'general', name: 'General', emoji: '💬', about: 'Say hi to everyone' },
+  { id: 'travel', name: 'Travel', emoji: '🚕', about: 'Cab shares, flights, trains' },
+  { id: 'sangeet', name: 'Sangeet', emoji: '💃', about: 'Dance practice & songs' },
+  { id: 'help', name: 'Help', emoji: '🙋', about: 'Questions for the organisers' },
+] as const
+
+// "How well do you know us?" TODO(Hetansh & Shrishti): set the real answers (answer = index of the correct option).
+export const COUPLE_QUIZ: { q: string; options: string[]; answer: number; reveal?: string }[] = [
+  { q: 'What is Shrishti’s all-time favourite dish?', options: ['Pav bhaji', 'Japanese blue rice', 'Dhokla', 'Pasta'], answer: 1 },
+  { q: 'Which Harry Potter house is Hetansh?', options: ['Gryffindor', 'Hufflepuff', 'Ravenclaw', 'Slytherin'], answer: 3 },
+  { q: 'Which Harry Potter house is Shrishti?', options: ['Gryffindor', 'Hufflepuff', 'Ravenclaw', 'Slytherin'], answer: 1 },
+  { q: 'Whose jersey number do they both love?', options: ['7', '10', '18', '45'], answer: 2, reveal: 'King Kohli, always.' },
+  { q: 'What gift from Shrishti does Hetansh wear all the time?', options: ['A watch', 'White one8 sneakers', 'A bracelet', 'A cap'], answer: 1 },
+  { q: 'Which cartoon is Shrishti’s favourite?', options: ['Doraemon', 'Shinchan', 'Tom & Jerry', 'Pokémon'], answer: 1 },
+  { q: 'Where would you most likely find them on a weekend?', options: ['A new restaurant', 'The beach', 'Watching cricket', 'All of the above'], answer: 3 },
+  { q: 'Where are both families originally from?', options: ['Pilvai', 'Surat', 'Rajkot', 'Kutch'], answer: 0, reveal: 'Certified Pilvai Purebloods.' },
+  { q: 'Who is more likely to be reading a book right now?', options: ['Hetansh', 'Shrishti'], answer: 0 },
+  { q: 'Who is more likely to be watching a K-drama right now?', options: ['Hetansh', 'Shrishti'], answer: 1 },
+]
+
+// ── Phase 4: photos, hunt, wall ────────────────────────────────────────
+export const ALBUMS = ['Mehendi', 'Sangeet', 'Pithi', 'Wedding', 'Candid', 'Scavenger Hunt'] as const
+export const HUNT_TASKS = [
+  { id: 'selfie-couple', task: 'A selfie with the bride or groom', pts: 30, emoji: '🤳' },
+  { id: 'dance', task: 'Someone mid-dance-move', pts: 20, emoji: '💃' },
+  { id: 'mehendi', task: 'The best mehendi design you can find', pts: 15, emoji: '🌿' },
+  { id: 'eldest', task: 'You with the eldest guest you can find', pts: 20, emoji: '👵' },
+  { id: 'emotional', task: 'Someone getting emotional', pts: 25, emoji: '😭' },
+  { id: 'nose', task: 'Ponkhvu: the moment someone tries to catch the groom’s nose', pts: 40, emoji: '👃' },
+  { id: 'food', task: 'Your favourite dish of the day', pts: 10, emoji: '🍛' },
+  { id: 'new-friend', task: 'You with someone from the other team you just met', pts: 25, emoji: '🤝' },
+  { id: 'one8', task: 'Hetansh’s white sneakers', pts: 15, emoji: '👟' },
+  { id: 'jersey18', task: 'Anyone wearing #18 or cricket gear', pts: 30, emoji: '🏏' },
+]
+export const REACTIONS = ['❤️', '😍', '🎉', '👏', '😂', '😭', '🔥', '💃', '🙏'] as const
+export const LIVESTREAM_URL = '' // TODO: YouTube/Zoom link for relatives abroad
+// Suggested live-status presets for the host console (ritual tracker)
+export const STATUS_PRESETS = [
+  ['Jaan has left 🥁', 'The baraat is on its way to Flag’s'], ['Ponkhvu 👃', 'Groom being welcomed at the entrance'],
+  ['Hast Melap 🤝', 'Hands joined, the moment of marriage'], ['Mangal Fera 1 of 4 🔥', 'Dharma'], ['Mangal Fera 2 of 4 🔥', 'Artha'],
+  ['Mangal Fera 3 of 4 🔥', 'Kama'], ['Mangal Fera 4 of 4 🔥', 'Moksha'], ['Lunch is served 🍛', 'Head to the dining hall'],
+] as const

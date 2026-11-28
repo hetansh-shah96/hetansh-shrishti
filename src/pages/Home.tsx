@@ -6,6 +6,8 @@ import { Couple } from '../components/Characters'
 import { Countdown, Petals, Sparkles } from '../components/Decor'
 import { Btn, Card, Eyebrow, H2, LockedTile } from '../components/ui'
 import { AddToCalendar } from '../components/AddToCalendar'
+import { TeamScore } from '../components/TeamScore'
+import { fetchStatus, useAnnouncements, usePoll } from '../lib/live'
 import { currentPhase, fmtDate } from '../lib/phase'
 import engagement from '../assets/engagement.jpeg'
 import bandhani from '../assets/bandhani.jpeg'
@@ -28,12 +30,12 @@ const FEATURES = [
   { phase: 2, emoji: '🪔', title: 'Rituals', to: '/schedule' },
   { phase: 2, emoji: '🚕', title: 'Travel desk', to: '/travel' },
   { phase: 2, emoji: '🌳', title: 'Family tree', to: '/family' },
-  { phase: 3, emoji: '💬', title: 'Chat' },
-  { phase: 3, emoji: '🎯', title: 'Couple quiz' },
+  { phase: 3, emoji: '💬', title: 'Chat', to: '/chat' },
+  { phase: 3, emoji: '🎯', title: 'Couple quiz', to: '/quiz' },
   { phase: 3, emoji: '🎶', title: 'Sangeet playlist' },
-  { phase: 4, emoji: '📸', title: 'Live albums' },
-  { phase: 4, emoji: '📍', title: 'Check-in' },
-  { phase: 4, emoji: '📣', title: 'Live updates' },
+  { phase: 4, emoji: '📸', title: 'Live albums', to: '/photos' },
+  { phase: 4, emoji: '📍', title: 'Scavenger hunt', to: '/hunt' },
+  { phase: 4, emoji: '📣', title: 'Live updates', to: '/live' },
 ] as const
 
 export default function Home() {
@@ -70,6 +72,8 @@ export default function Home() {
         <div className="mt-9"><Countdown /></div>
         <p className="mt-2 text-xs font-semibold text-muted">until we say “I do” on 29 May 2027</p>
       </header>
+
+      <LiveBanners phase={phase} />
 
       {/* polaroid strip */}
       <section aria-label="Our moments" className="-mx-4">
@@ -176,5 +180,32 @@ function Faq() {
         ))}
       </div>
     </Card>
+  )
+}
+
+/** Phase 3+: latest announcement + team battle. Phase 4: "happening now" ticker. */
+function LiveBanners({ phase }: { phase: number }) {
+  const { list, unread } = useAnnouncements()
+  const status = usePoll(fetchStatus, phase >= 4 ? 15000 : 600000)
+  if (phase < 3) return null
+  const latest = list?.[0]
+  return (
+    <div className="space-y-3">
+      {phase >= 4 && status?.text && (
+        <Link to="/live" className="night flex items-center gap-3 rounded-3xl p-4 text-cream">
+          <motion.span className="size-2.5 shrink-0 rounded-full bg-rani" animate={{ opacity: [1, 0.3, 1] }} transition={{ duration: 1.2, repeat: Infinity }} />
+          <span className="min-w-0 flex-1"><span className="block text-[10px] font-extrabold uppercase tracking-widest text-gold">Happening now</span>
+            <span className="block truncate font-display text-xl font-bold">{status.text}</span></span>
+          <span className="text-gold">›</span>
+        </Link>
+      )}
+      {latest && (
+        <Link to="/chat" className="block rounded-3xl border border-gold/60 bg-paper p-4">
+          <span className="text-[10px] font-extrabold uppercase tracking-widest text-gold-deep">📣 Latest update{unread > 0 ? ` · ${unread} new` : ''}</span>
+          <span className="mt-0.5 block font-bold">{latest.title}</span>
+        </Link>
+      )}
+      <TeamScore compact />
+    </div>
   )
 }

@@ -1,6 +1,7 @@
 import { motion } from 'motion/react'
 import { Link } from 'react-router-dom'
 import { Eyebrow, H2 } from '../components/ui'
+import { TeamScore } from '../components/TeamScore'
 import { currentPhase, fmtDate, phaseInfo } from '../lib/phase'
 import type { PhaseId } from '../config'
 
@@ -8,9 +9,12 @@ const ITEMS: { to?: string; emoji: string; title: string; blurb: string; phase: 
   { to: '/pureblood', emoji: '🧪', title: 'Pilvai Pureblood test', blurb: 'Find your blood status and snack house', phase: 1 },
   { to: '/family', emoji: '🌳', title: 'Family tree', blurb: 'Who’s who across both Shah families', phase: 2 },
   { to: '/story', emoji: '🎬', title: 'Our story', blurb: 'Replay the save-the-date', phase: 1 },
-  { emoji: '🎯', title: 'How well do you know us?', blurb: 'The couple quiz, with a leaderboard', phase: 3 },
-  { emoji: '📸', title: 'Photo scavenger hunt', blurb: 'Snap the moments, win points for your side', phase: 3 },
-  { emoji: '🏏', title: 'Team Hetansh vs Team Shrishti', blurb: 'Every game scores for your side', phase: 3 },
+  { to: '/quiz', emoji: '🎯', title: 'How well do you know us?', blurb: 'The couple quiz, with a leaderboard', phase: 3 },
+  { to: '/chat', emoji: '💬', title: 'Chat & updates', blurb: 'Group chat and announcements', phase: 3 },
+  { to: '/travel', emoji: '🚕', title: 'Travel desk', blurb: 'Arrivals board & cab buddies', phase: 2 },
+  { to: '/hunt', emoji: '📸', title: 'Photo scavenger hunt', blurb: 'Snap the moments, win points for your side', phase: 4 },
+  { to: '/photos', emoji: '🖼️', title: 'Live photo albums', blurb: 'Everyone’s photos from every event', phase: 4 },
+  { to: '/live', emoji: '📡', title: 'Live on the day', blurb: 'Ritual tracker, emoji to the big screen, livestream', phase: 4 },
 ]
 
 export default function Fun() {
@@ -18,6 +22,7 @@ export default function Fun() {
   return (
     <div className="space-y-5 pt-6">
       <div><Eyebrow>Games & extras</Eyebrow><H2>The fun stuff</H2></div>
+      {phase >= 3 && <TeamScore />}
       <div className="grid gap-3">
         {ITEMS.map((it, i) => {
           const open = it.phase <= phase && it.to

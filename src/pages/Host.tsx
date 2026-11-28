@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react
 import { DAYS, HOUSES, SITE_URL, WHATSAPP_TEMPLATE, type House } from '../config'
 import { Btn, Card, Eyebrow, H2, useToast } from '../components/ui'
 import { sb } from '../lib/supabase'
+import { HostLive } from '../components/HostLive'
 
 // Private host console (#/host). Access is a long random key; only its hash is in the database.
 
@@ -229,6 +230,8 @@ function Console({ dash, hostKey, reload, signOut }: { dash: Dash; hostKey: stri
       )}
 
       <TravelHost hostKey={hostKey} />
+
+      <HostLive hostKey={hostKey} families={dash.families} />
 
       <Card>
         <Eyebrow>Songs for the pheras & notes</Eyebrow>
