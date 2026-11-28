@@ -53,8 +53,8 @@ export type VenueId = keyof typeof VENUES
 
 // Day-level view (Phase 1). Event-level detail unlocks in Phase 2.
 export const DAYS = [
-  { id: 'day0', date: '2027-05-28', label: 'Friday, 28 May 2027', title: 'Mehendi & Raas-Garba Night', venue: 'hall' as VenueId, tentative: true,
-    teaser: 'Henna, dandiya and a Gujarati dance-off. Bring your best garba steps.' },
+  { id: 'day0', date: '2027-05-28', label: 'Friday, 28 May 2027', title: 'Mehendi & Sangeet Night', venue: 'hall' as VenueId, tentative: true,
+    teaser: 'Henna, music, dancing and family performances. Details coming soon.' },
   { id: 'wedding', date: '2027-05-29', label: 'Saturday, 29 May 2027', title: 'The Wedding', venue: 'flags' as VenueId, tentative: false,
     teaser: 'Jaan, Hast Melap, Mangal Fera & a big Gujarati feast.' },
 ]
@@ -65,7 +65,7 @@ export const EVENTS = [
     dress: 'Traditional pastels', swatches: ['#f6d8c8', '#c9e4d6', '#f2e3a5'] },
   { id: 'mehendi', day: 'day0', title: 'Mehendi', time: 'Afternoon · TBC', venue: 'hall' as VenueId,
     dress: 'Greens & yellows', swatches: ['#6a9a5b', '#f2c14e', '#fff3c4'] },
-  { id: 'garba', day: 'day0', title: 'Raas-Garba & Sangeet', time: 'Evening · TBC', venue: 'hall' as VenueId,
+  { id: 'garba', day: 'day0', title: 'Sangeet (garba TBC)', time: 'Evening · TBC', venue: 'hall' as VenueId,
     dress: 'Chaniya choli / kediyu — mirror-work welcome', swatches: ['#d42a6b', '#f2a93b', '#3b0f3a'] },
   { id: 'pithi', day: 'wedding', title: 'Pithi', time: 'Early morning · TBC', venue: 'hall' as VenueId, family: true,
     dress: 'Yellow — clothes you don’t mind ruining', swatches: ['#f2c14e', '#fff3c4'] },

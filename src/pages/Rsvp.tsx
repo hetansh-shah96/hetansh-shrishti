@@ -135,8 +135,8 @@ export default function Rsvp() {
                     className={`rounded-full border px-3 py-1.5 text-xs font-bold ${f.coming_from === d ? 'border-plum bg-plum text-white' : 'border-line bg-paper'}`}>{d}</button>
                 ))}
               </div>
-              <label className={label} htmlFor="song">One song that must play at the garba 🎶</label>
-              <input id="song" maxLength={200} className={input} value={f.song} onChange={e => setF({ ...f, song: e.target.value })} placeholder="Chogada? Dholida? Surprise us" />
+              <label className={label} htmlFor="song">A song you’d love to hear during our pheras 🎶</label>
+              <input id="song" maxLength={200} className={input} value={f.song} onChange={e => setF({ ...f, song: e.target.value })} placeholder="Something soulful… or surprise us" />
               <label className={label} htmlFor="msg">A note for Hetansh & Shrishti</label>
               <textarea id="msg" maxLength={1000} rows={3} className={input} value={f.message} onChange={e => setF({ ...f, message: e.target.value })} placeholder="Wishes, advice, embarrassing stories…" />
 
