@@ -54,3 +54,17 @@ export function LockedTile({ emoji, title, when }: { emoji: string; title: strin
     </motion.button>
   )
 }
+
+/** Full-page placeholder for a feature that unlocks in a later phase. */
+export function LockedPage({ emoji, title, when, teaser }: { emoji: string; title: string; when: string; teaser: string }) {
+  return (
+    <div className="pt-16 text-center">
+      <motion.div className="mx-auto grid size-28 place-items-center rounded-full bg-paper text-6xl shadow-[0_18px_40px_-20px_rgba(59,15,58,.5)]"
+        animate={{ rotate: [-4, 4, -4] }} transition={{ duration: 3, repeat: Infinity }}>{emoji}</motion.div>
+      <p className="mt-6 text-[11px] font-bold uppercase tracking-[.24em] text-gold-deep">Unlocks {when}</p>
+      <h2 className="mt-2 font-display text-3xl font-bold">{title}</h2>
+      <p className="mx-auto mt-2 max-w-xs text-sm text-muted">{teaser}</p>
+      <p className="mt-6 text-2xl">🔒</p>
+    </div>
+  )
+}

@@ -151,3 +151,47 @@ export const SITE_URL = 'https://hetansh-shah96.github.io/hetansh-shrishti/'
 // WhatsApp invite text. {name} = family name, {link} = their personal link. Edit freely.
 export const WHATSAPP_TEMPLATE =
   'Kem cho {name}! 💌\n\nHetansh & Shrishti are getting married on *29 May 2027* in Mumbai, and we would love to have you with us.\n\nYour personal invite (tap to open): {link}\n\nPlease RSVP by 31 March 2027. 🙏'
+
+// ── Phase 2: travel desk ───────────────────────────────────────────────
+// Approximate guidance for outstation guests. Please sanity-check before Feb.
+export const TRAVEL_TIPS = [
+  { icon: '✈️', title: 'Flying in', text: 'Mumbai airport (BOM): T1 domestic, T2 international + most domestic. Malad West is ~45–75 min by cab depending on traffic. Navi Mumbai airport is much farther (allow 2+ hours).' },
+  { icon: '🚆', title: 'By train from Gujarat', text: 'Get off at Borivali, the closest big station (~20 min to Malad). Malad local station on the Western line is ~10 min from the venue by auto.' },
+  { icon: '🚗', title: 'Driving', text: 'Venue is on New Link Road, Malad West, at Evershine Mall. Parking details coming soon.' },
+  { icon: '🌡️', title: 'Late-May Mumbai', text: 'Hot and humid, around 33°C. Light fabrics, sunglasses and a water bottle. Pre-monsoon showers are possible.' },
+]
+
+// ── Phase 2: family tree ───────────────────────────────────────────────
+// TODO(Hetansh): replace names; add/remove people freely. gen: 0 grandparents · 1 parents' generation · 2 our generation.
+// `pair` puts two people side by side as a couple. `photo` = file in src/assets (optional).
+export type Person = { id: string; name: string; term: string; meaning: string; gen: 0 | 1 | 2; pair?: string; note?: string; me?: boolean }
+export const FAMILY_TREE: Record<'groom' | 'bride', { label: string; people: Person[] }> = {
+  groom: { label: 'Hetansh’s family', people: [
+    { id: 'g-dada', name: 'Dada', term: 'Dada', meaning: 'father’s father', gen: 0, pair: 'g-dadi' },
+    { id: 'g-dadi', name: 'Dadi', term: 'Dadi', meaning: 'father’s mother', gen: 0 },
+    { id: 'g-nana', name: 'Nana', term: 'Nana', meaning: 'mother’s father', gen: 0, pair: 'g-nani' },
+    { id: 'g-nani', name: 'Nani', term: 'Nani', meaning: 'mother’s mother', gen: 0 },
+    { id: 'g-papa', name: 'Papa', term: 'Pappa', meaning: 'father', gen: 1, pair: 'g-mummy' },
+    { id: 'g-mummy', name: 'Mummy', term: 'Mummy', meaning: 'mother', gen: 1 },
+    { id: 'g-kaka', name: 'Kaka', term: 'Kaka', meaning: 'father’s brother', gen: 1, pair: 'g-kaki' },
+    { id: 'g-kaki', name: 'Kaki', term: 'Kaki', meaning: 'kaka’s wife', gen: 1 },
+    { id: 'g-mama', name: 'Mama', term: 'Mama', meaning: 'mother’s brother', gen: 1, pair: 'g-mami' },
+    { id: 'g-mami', name: 'Mami', term: 'Mami', meaning: 'mama’s wife', gen: 1 },
+    { id: 'g-me', name: 'Hetansh', term: 'Var-raja', meaning: 'the groom', gen: 2, me: true, note: 'Slytherin, bookworm, Virat fan.' },
+    { id: 'g-cousins', name: 'Cousins', term: 'Pitrai / Mosai bhai-ben', meaning: 'cousins', gen: 2 },
+  ] },
+  bride: { label: 'Shrishti’s family', people: [
+    { id: 'b-dada', name: 'Dada', term: 'Dada', meaning: 'father’s father', gen: 0, pair: 'b-dadi' },
+    { id: 'b-dadi', name: 'Dadi', term: 'Dadi', meaning: 'father’s mother', gen: 0 },
+    { id: 'b-nana', name: 'Nana', term: 'Nana', meaning: 'mother’s father', gen: 0, pair: 'b-nani' },
+    { id: 'b-nani', name: 'Nani', term: 'Nani', meaning: 'mother’s mother', gen: 0 },
+    { id: 'b-papa', name: 'Papa', term: 'Pappa', meaning: 'father', gen: 1, pair: 'b-mummy' },
+    { id: 'b-mummy', name: 'Mummy', term: 'Mummy', meaning: 'mother', gen: 1 },
+    { id: 'b-foi', name: 'Foi', term: 'Foi', meaning: 'father’s sister', gen: 1, pair: 'b-fuva' },
+    { id: 'b-fuva', name: 'Fuva', term: 'Fuva', meaning: 'foi’s husband', gen: 1 },
+    { id: 'b-masi', name: 'Masi', term: 'Masi', meaning: 'mother’s sister', gen: 1, pair: 'b-masa' },
+    { id: 'b-masa', name: 'Masa', term: 'Masa', meaning: 'masi’s husband', gen: 1 },
+    { id: 'b-sister', name: 'Shruti', term: 'Ben', meaning: 'sister', gen: 2, note: 'Engaged to Parth.' },
+    { id: 'b-me', name: 'Shrishti', term: 'Kanya', meaning: 'the bride', gen: 2, me: true, note: 'Hufflepuff, K-drama queen, dog lover.' },
+  ] },
+}

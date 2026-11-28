@@ -10,12 +10,16 @@ import Pureblood from './pages/Pureblood'
 import CharacterSheet from './pages/CharacterSheet'
 import Stickers from './pages/Stickers'
 import Host from './pages/Host'
+import Travel from './pages/Travel'
+import FamilyTree from './pages/FamilyTree'
+import Fun from './pages/Fun'
 
 const TABS = [
   { to: '/home', icon: '🏠', label: 'Home' },
   { to: '/schedule', icon: '🗓️', label: 'Schedule' },
   { to: '/rsvp', icon: '💌', label: 'RSVP' },
-  { to: '/pureblood', icon: '🧪', label: 'Pureblood' },
+  { to: '/travel', icon: '🚕', label: 'Travel' },
+  { to: '/fun', icon: '🎉', label: 'Fun' },
 ]
 
 function TabBar() {
@@ -56,6 +60,9 @@ function Shell() {
             <Route path="/characters" element={<CharacterSheet />} />
             <Route path="/stickers" element={<Stickers />} />
             <Route path="/host" element={<Host />} />
+            <Route path="/travel" element={<Travel />} />
+            <Route path="/family" element={<FamilyTree />} />
+            <Route path="/fun" element={<Fun />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </motion.main>

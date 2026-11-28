@@ -51,7 +51,7 @@ export default function Host() {
     e.preventDefault(); setBusy(true)
     const ok = await load(key.trim())
     setBusy(false)
-    if (ok) { localStorage.setItem(KEY, key.trim()); toast('Welcome back 🙏') } else toast('That key didn’t work. Check HOST_KEY.txt')
+    if (ok) { localStorage.setItem(KEY, key.trim()); toast('Welcome back 🙏') } else toast('That key didn’t work. Check Private/HOST_KEY.txt')
   }
 
   if (!authed || !dash) return (
@@ -60,7 +60,7 @@ export default function Host() {
         <div className="text-5xl">🔐</div>
         <Eyebrow className="mt-3">Hosts only</Eyebrow>
         <H2>Hetansh & Shrishti’s console</H2>
-        <p className="mt-2 text-sm text-muted">Paste the host key from <b>HOST_KEY.txt</b> in your Wedding folder. This browser will remember it.</p>
+        <p className="mt-2 text-sm text-muted">Paste the host key from <b>Wedding › Private › HOST_KEY.txt</b>. This browser will remember it.</p>
         <form onSubmit={signIn} className="mt-4 space-y-3">
           <input id="hostkey" type="password" autoComplete="off" className={input} value={key} onChange={e => setKey(e.target.value)} placeholder="Host key" />
           <Btn type="submit" disabled={busy || !key.trim()} className="w-full">{busy ? 'Checking…' : 'Open console'}</Btn>
@@ -228,6 +228,8 @@ function Console({ dash, hostKey, reload, signOut }: { dash: Dash; hostKey: stri
         </Card>
       )}
 
+      <TravelHost hostKey={hostKey} />
+
       <Card>
         <Eyebrow>Songs for the pheras & notes</Eyebrow>
         <ul className="mt-2 space-y-2 text-sm">
@@ -325,5 +327,42 @@ function ImportBox({ hostKey, onDone }: { hostKey: string; onDone: (n: number) =
         <div className="mt-3 grid grid-cols-2 gap-2"><Btn onClick={run} disabled={busy || !rows.length}>{busy ? 'Adding…' : `Add ${rows.length} families`}</Btn><Btn variant="ghost" onClick={() => onDone(0)}>Cancel</Btn></div>
       </Card>
     </motion.div>
+  )
+}
+
+type HostTravel = { id: string; traveller: string; people: number; from_city: string | null; mode: string; ref: string | null; arrive_date: string; arrive_time: string | null; depart_date: string | null; staying_at: string | null; need_pickup: boolean; share_cab: boolean; family: string; family_phone: string | null }
+const MODE_ICON: Record<string, string> = { flight: '✈️', train: '🚆', car: '🚗', bus: '🚌', local: '🏠' }
+
+function TravelHost({ hostKey }: { hostKey: string }) {
+  const [rows, setRows] = useState<HostTravel[] | null>(null)
+  const [pickupsOnly, setPickupsOnly] = useState(false)
+  useEffect(() => { sb.rpc('host_travel', { p_key: hostKey }).then(({ data }) => setRows((data ?? []) as HostTravel[])) }, [hostKey])
+  if (!rows) return null
+  const shown = rows.filter(r => !pickupsOnly || r.need_pickup)
+  const pickups = rows.filter(r => r.need_pickup)
+  const people = rows.reduce((a, r) => a + r.people, 0)
+  const byDay: Record<string, HostTravel[]> = {}
+  shown.forEach(r => (byDay[r.arrive_date] ||= []).push(r))
+  return (
+    <Card>
+      <div className="flex items-baseline justify-between"><Eyebrow>Travel desk</Eyebrow><span className="text-xs text-muted">{rows.length} plans · {people} people · {pickups.length} pickups</span></div>
+      <div className="mt-3 flex gap-2">
+        {[false, true].map(v => <button key={String(v)} onClick={() => setPickupsOnly(v)} className={`rounded-full border px-3 py-1.5 text-xs font-bold ${pickupsOnly === v ? 'border-rani bg-rani text-white' : 'border-line'}`}>{v ? `Pickups · ${pickups.length}` : `All arrivals · ${rows.length}`}</button>)}
+      </div>
+      {!shown.length && <p className="mt-3 text-center text-sm text-muted">No travel plans yet. They’ll appear here once Phase 2 unlocks.</p>}
+      <div className="mt-3 space-y-3">
+        {Object.entries(byDay).sort(([a], [b]) => a.localeCompare(b)).map(([day, list]) => (
+          <div key={day}>
+            <p className="text-xs font-extrabold uppercase tracking-widest text-rani">{new Date(day + 'T00:00:00+05:30').toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })}</p>
+            <ul className="mt-1 divide-y divide-line text-sm">{list.map(r => (
+              <li key={r.id} className="py-2">
+                <b>{r.arrive_time || '—'}</b> {MODE_ICON[r.mode]} <b>{r.traveller}</b>{r.people > 1 ? ` +${r.people - 1}` : ''} <span className="text-muted">({r.family})</span>
+                {r.need_pickup && <span className="ml-1 rounded-full bg-rani/15 px-2 py-0.5 text-[10.5px] font-extrabold text-rani">PICKUP</span>}
+                <p className="text-xs text-muted">{[r.from_city && `from ${r.from_city}`, r.ref, r.staying_at && `stay: ${r.staying_at}`, r.depart_date && `leaves ${fmt(r.depart_date)}`, r.family_phone && `📞 ${r.family_phone}`].filter(Boolean).join(' · ')}</p>
+              </li>))}</ul>
+          </div>
+        ))}
+      </div>
+    </Card>
   )
 }
