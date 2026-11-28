@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react
 import { DAYS, HOUSES, SITE_URL, WHATSAPP_REMINDER, WHATSAPP_TEMPLATE, type House } from '../config'
 import { Btn, Card, Eyebrow, H2, useToast } from '../components/ui'
 import { sb } from '../lib/supabase'
-import { HostLive } from '../components/HostLive'
+import { Checkins, HostLive, StatusControl } from '../components/HostLive'
 
 // Private host console (#/host). Access is a long random key; only its hash is in the database.
 
@@ -38,12 +38,15 @@ export default function Host() {
   const [key, setKey] = useState(() => localStorage.getItem(KEY) ?? '')
   const [authed, setAuthed] = useState(false)
   const [dash, setDash] = useState<Dash | null>(null)
+  const [role, setRole] = useState<'host' | 'coordinator' | null>(null)
   const [busy, setBusy] = useState(false)
 
   const load = useCallback(async (k = key) => {
-    const { data, error } = await sb.rpc('host_dashboard', { p_key: k })
-    if (error) { setAuthed(false); localStorage.removeItem(KEY); return false }
-    setDash(data as Dash); setAuthed(true); return true
+    const { data: r } = await sb.rpc('staff_role', { p_key: k })
+    if (r === 'coordinator') { setRole('coordinator'); setAuthed(true); return true }
+    const { data, error } = r === 'host' ? await sb.rpc('host_dashboard', { p_key: k }) : { data: null, error: true }
+    if (error) { setAuthed(false); setRole(null); localStorage.removeItem(KEY); return false }
+    setRole('host'); setDash(data as Dash); setAuthed(true); return true
   }, [key])
 
   useEffect(() => { if (key) load() }, []) // eslint-disable-line react-hooks/exhaustive-deps
@@ -55,12 +58,14 @@ export default function Host() {
     if (ok) { localStorage.setItem(KEY, key.trim()); toast('Welcome back 🙏') } else toast('That key didn’t work. Check Private/HOST_KEY.txt')
   }
 
+  const out = () => { localStorage.removeItem(KEY); setAuthed(false); setRole(null); setKey('') }
+  if (authed && role === 'coordinator') return <CoordinatorConsole hostKey={key.trim()} signOut={out} />
   if (!authed || !dash) return (
     <div className="pt-16">
       <Card className="text-center">
         <div className="text-5xl">🔐</div>
         <Eyebrow className="mt-3">Hosts only</Eyebrow>
-        <H2>Hetansh & Shrishti’s console</H2>
+        <H2>Hosts & coordinators</H2>
         <p className="mt-2 text-sm text-muted">Paste the host key from <b>Wedding › Private › HOST_KEY.txt</b>. This browser will remember it.</p>
         <form onSubmit={signIn} className="mt-4 space-y-3">
           <input id="hostkey" type="password" autoComplete="off" className={input} value={key} onChange={e => setKey(e.target.value)} placeholder="Host key" />
@@ -386,5 +391,23 @@ function CapsuleHost({ hostKey }: { hostKey: string }) {
         <ul className="mt-3 space-y-2">{d.letters.map((l, i) => <li key={i} className="rounded-xl bg-cream p-3"><p className="text-xs font-bold text-gold-deep">{l.author}</p><p className="mt-1 whitespace-pre-line font-hand text-xl leading-snug">{l.body}</p></li>)}</ul>
       ) : <p className="mt-1 text-sm text-muted">Sealed by the database until 29 May 2028 ({days} days). Not even this console can read them before then. 🔒</p>}
     </Card>
+  )
+}
+
+/** Limited console for wedding-day helpers: check-in, pickups, ritual tracker. */
+function CoordinatorConsole({ hostKey, signOut }: { hostKey: string; signOut: () => void }) {
+  const [fams, setFams] = useState<Family[] | null>(null)
+  const load = useCallback(() => sb.rpc('staff_families', { p_key: hostKey }).then(({ data, error }) => { if (error) signOut(); else setFams(data as Family[]) }), [hostKey, signOut])
+  useEffect(() => { load() }, [load])
+  return (
+    <div className="space-y-5 pt-6">
+      <div className="flex items-start justify-between gap-3">
+        <div><Eyebrow>Coordinator console</Eyebrow><H2>Thank you for helping! 🙌</H2></div>
+        <div className="flex shrink-0 gap-1.5"><Btn variant="ghost" className="!px-3 !py-2 text-xs" onClick={() => load()}>↻ Refresh</Btn><Btn variant="ghost" className="!px-3 !py-2 text-xs" onClick={signOut}>Sign out</Btn></div>
+      </div>
+      {fams ? <Checkins hostKey={hostKey} families={fams} /> : <p className="text-center text-sm text-muted">Loading…</p>}
+      <StatusControl hostKey={hostKey} allowPush={false} />
+      <TravelHost hostKey={hostKey} />
+    </div>
   )
 }

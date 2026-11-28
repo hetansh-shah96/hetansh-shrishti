@@ -14,6 +14,7 @@ const input = 'w-full rounded-xl border border-line bg-white px-3 py-2.5 text-[1
 export function HostLive({ hostKey, families }: { hostKey: string; families: Fam[] }) {
   return (
     <>
+      <Coordinators hostKey={hostKey} />
       <Announce hostKey={hostKey} />
       <StatusControl hostKey={hostKey} />
       <Checkins hostKey={hostKey} families={families} />
@@ -75,7 +76,7 @@ function Announce({ hostKey }: { hostKey: string }) {
   )
 }
 
-function StatusControl({ hostKey }: { hostKey: string }) {
+export function StatusControl({ hostKey, allowPush = true }: { hostKey: string; allowPush?: boolean }) {
   const toast = useToast()
   const [nonce, setNonce] = useState(0)
   const status = usePoll(fetchStatus, 30000, [nonce])
@@ -91,7 +92,7 @@ function StatusControl({ hostKey }: { hostKey: string }) {
     <Card>
       <Eyebrow>📡 Happening now (ritual tracker)</Eyebrow>
       <p className="mt-1 text-sm">Currently: <b>{status?.text ?? 'nothing set'}</b>{status?.sub ? ` · ${status.sub}` : ''}</p>
-      <label className="mt-2 flex items-center gap-2 text-sm font-semibold"><input type="checkbox" className="size-4 accent-rani" checked={push} onChange={e => setPush(e.target.checked)} /> 🔔 Also send each change to phones</label>
+      {allowPush && <label className="mt-2 flex items-center gap-2 text-sm font-semibold"><input type="checkbox" className="size-4 accent-rani" checked={push} onChange={e => setPush(e.target.checked)} /> 🔔 Also send each change to phones</label>}
       <div className="mt-3 flex flex-wrap gap-1.5">
         {STATUS_PRESETS.map(([t, s]) => <button key={t} onClick={() => save(t, s)} className="rounded-full border border-line bg-paper px-3 py-1.5 text-xs font-bold">{t}</button>)}
       </div>
@@ -104,7 +105,7 @@ function StatusControl({ hostKey }: { hostKey: string }) {
   )
 }
 
-function Checkins({ hostKey, families }: { hostKey: string; families: Fam[] }) {
+export function Checkins({ hostKey, families }: { hostKey: string; families: Fam[] }) {
   const toast = useToast()
   const [day, setDay] = useState<string>(DAYS[DAYS.length - 1].id)
   const [nonce, setNonce] = useState(0)
@@ -198,6 +199,52 @@ function ChatModeration({ hostKey }: { hostKey: string }) {
           </li>
         ))}
         {msgs && !msgs.length && <li className="py-3 text-center text-muted">No messages yet.</li>}
+      </ul>
+    </Card>
+  )
+}
+
+type Coord = { id: number; label: string; role: 'coordinator' | 'revoked'; created_at: string }
+function Coordinators({ hostKey }: { hostKey: string }) {
+  const toast = useToast()
+  const [nonce, setNonce] = useState(0)
+  const [name, setName] = useState('')
+  const [fresh, setFresh] = useState<{ name: string; key: string } | null>(null)
+  const list = usePoll(async () => ((await sb.rpc('host_list_coordinators', { p_key: hostKey })).data ?? []) as Coord[], 120000, [nonce])
+  async function create(e: FormEvent) {
+    e.preventDefault()
+    const { data, error } = await sb.rpc('host_create_coordinator', { p_key: hostKey, p_label: name })
+    if (error) return toast('Could not create, add a name')
+    setFresh({ name, key: data as string }); setName(''); setNonce(n => n + 1)
+  }
+  const revoke = async (c: Coord) => { await sb.rpc('host_revoke_coordinator', { p_key: hostKey, p_id: c.id }); setNonce(n => n + 1); toast(`${c.label}’s key no longer works`) }
+  const share = fresh ? `Hi ${fresh.name}! You’re a wedding-day coordinator 🙌\nOpen: ${SITE_URL}#/host\nYour key: ${fresh.key}\n(Please don’t share it.)` : ''
+  return (
+    <Card>
+      <Eyebrow>🧑‍🤝‍🧑 Coordinators</Eyebrow>
+      <p className="mt-1 text-sm text-muted">Helpers get a limited console: check-in, pickups and the ritual tracker. No guest list, RSVPs, phone alerts or moderation.</p>
+      <form onSubmit={create} className="mt-3 flex gap-2">
+        <input id="coord-name" className={`${input} min-w-0 flex-1`} value={name} onChange={e => setName(e.target.value)} placeholder="Helper’s name, e.g. Dipti" maxLength={60} />
+        <Btn type="submit" disabled={!name.trim()}>Create key</Btn>
+      </form>
+      {fresh && (
+        <div className="mt-3 rounded-2xl border border-gold bg-cream p-3 text-sm">
+          <p className="font-bold">Key for {fresh.name} (shown only once):</p>
+          <p className="mt-1 select-all break-all rounded-lg bg-white px-2 py-1.5 font-mono text-xs">{fresh.key}</p>
+          <div className="mt-2 flex gap-2">
+            <a className="rounded-full bg-[#25a35a] px-3 py-1.5 text-xs font-bold text-white" target="_blank" rel="noreferrer" href={`https://wa.me/?text=${encodeURIComponent(share)}`}>Send on WhatsApp</a>
+            <button className="rounded-full border border-line px-3 py-1.5 text-xs font-bold" onClick={() => setFresh(null)}>Done</button>
+          </div>
+        </div>
+      )}
+      <ul className="mt-3 divide-y divide-line text-sm">
+        {(list ?? []).map(c => (
+          <li key={c.id} className={`flex items-center justify-between py-2 ${c.role === 'revoked' ? 'opacity-50' : ''}`}>
+            <span><b>{c.label}</b> <span className="text-xs text-muted">· {c.role === 'revoked' ? 'revoked' : 'active'}</span></span>
+            {c.role === 'coordinator' && <button onClick={() => revoke(c)} className="rounded-full border border-line px-2.5 py-1 text-xs font-bold">Revoke</button>}
+          </li>
+        ))}
+        {list && !list.length && <li className="py-2 text-muted">No coordinators yet.</li>}
       </ul>
     </Card>
   )
