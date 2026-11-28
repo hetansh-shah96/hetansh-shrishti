@@ -4,6 +4,7 @@ import { ALBUMS, DAYS, SITE_URL, STATUS_PRESETS } from '../config'
 import { photoUrl } from '../lib/guest'
 import { fetchStatus, usePoll, type Announcement } from '../lib/live'
 import { sb } from '../lib/supabase'
+import { sendPush } from '../lib/push'
 import { Btn, Card, Eyebrow, useToast } from './ui'
 
 type Fam = { id: string; display_name: string; archived: boolean; rsvp: { events: Record<string, { coming: boolean; count: number }> } | null }
@@ -29,14 +30,17 @@ export function HostLive({ hostKey, families }: { hostKey: string; families: Fam
 
 function Announce({ hostKey }: { hostKey: string }) {
   const toast = useToast()
-  const [title, setTitle] = useState(''), [body, setBody] = useState(''), [pinned, setPinned] = useState(false)
+  const [title, setTitle] = useState(''), [body, setBody] = useState(''), [pinned, setPinned] = useState(false), [push, setPush] = useState(true)
   const [nonce, setNonce] = useState(0)
+  const stats = usePoll(async () => (await sb.rpc('host_push_stats', { p_key: hostKey })).data as { active: number; recent: { title: string; sent: number; failed: number; created_at: string }[] }, 60000, [nonce])
   const list = usePoll(async () => ((await sb.rpc('announcements_list')).data ?? []) as Announcement[], 60000, [nonce])
   async function post(e: FormEvent) {
     e.preventDefault()
     const { error } = await sb.rpc('host_announce', { p_key: hostKey, p_title: title, p_body: body, p_pinned: pinned })
     if (error) return toast('Could not post, add a title')
-    setTitle(''); setBody(''); setPinned(false); setNonce(n => n + 1); toast('Posted 📣 Guests see it within a minute')
+    let pushed = ''
+    if (push) { try { const r = await sendPush(hostKey, title, body); pushed = ` · 🔔 sent to ${r.sent} phone${r.sent === 1 ? '' : 's'}` } catch { pushed = ' · 🔔 push failed' } }
+    setTitle(''); setBody(''); setPinned(false); setNonce(n => n + 1); toast('Posted 📣' + pushed)
   }
   const set = async (id: string, p: { pinned?: boolean; hidden?: boolean }) => {
     await sb.rpc('host_announcement_set', { p_key: hostKey, p_id: id, p_pinned: p.pinned ?? null, p_hidden: p.hidden ?? null }); setNonce(n => n + 1)
@@ -47,9 +51,15 @@ function Announce({ hostKey }: { hostKey: string }) {
       <form onSubmit={post} className="mt-3 space-y-2">
         <input id="ann-title" className={input} value={title} onChange={e => setTitle(e.target.value)} placeholder="e.g. Baraat leaves in 15 minutes!" maxLength={140} />
         <textarea id="ann-body" className={`${input} h-20`} value={body} onChange={e => setBody(e.target.value)} placeholder="Details (optional)" maxLength={2000} />
-        <div className="flex items-center justify-between"><label className="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" className="size-4 accent-rani" checked={pinned} onChange={e => setPinned(e.target.checked)} /> Pin to top</label>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="space-y-1">
+            <label className="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" className="size-4 accent-rani" checked={pinned} onChange={e => setPinned(e.target.checked)} /> Pin to top</label>
+            <label className="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" className="size-4 accent-rani" checked={push} onChange={e => setPush(e.target.checked)} /> 🔔 Also send to phones ({stats?.active ?? '…'} subscribed)</label>
+          </div>
           <Btn type="submit" disabled={!title.trim()}>Post</Btn></div>
       </form>
+      {!!stats?.recent?.length && <p className="mt-2 text-xs text-muted">Last push: “{stats.recent[0].title}” → {stats.recent[0].sent} delivered{stats.recent[0].failed ? `, ${stats.recent[0].failed} failed` : ''}</p>}
+      <button type="button" className="mt-2 text-xs font-bold text-rani underline" onClick={async () => { try { const r = await sendPush(hostKey, 'Test alert from Hetansh & Shrishti 🔔', 'If you see this, alerts work!'); toast(`Test sent to ${r.sent} phone(s)`); setNonce(n => n + 1) } catch { toast('Test push failed') } }}>Send a test alert to all subscribed phones</button>
       <ul className="mt-3 divide-y divide-line text-sm">
         {(list ?? []).slice(0, 8).map(a => (
           <li key={a.id} className="flex items-start justify-between gap-2 py-2">
@@ -69,16 +79,19 @@ function StatusControl({ hostKey }: { hostKey: string }) {
   const toast = useToast()
   const [nonce, setNonce] = useState(0)
   const status = usePoll(fetchStatus, 30000, [nonce])
-  const [text, setText] = useState(''), [sub, setSub] = useState('')
+  const [text, setText] = useState(''), [sub, setSub] = useState(''), [push, setPush] = useState(false)
   const save = async (t: string, s: string) => {
     const { error } = await sb.rpc('host_set_status', { p_key: hostKey, p_text: t, p_sub: s })
     if (error) return toast('Could not update')
-    setNonce(n => n + 1); toast(`Now showing: ${t}`)
+    let pushed = ''
+    if (push) { try { const r = await sendPush(hostKey, t, s, './#/live'); pushed = ` · 🔔 ${r.sent} phones` } catch { pushed = ' · push failed' } }
+    setNonce(n => n + 1); toast(`Now showing: ${t}${pushed}`)
   }
   return (
     <Card>
       <Eyebrow>📡 Happening now (ritual tracker)</Eyebrow>
       <p className="mt-1 text-sm">Currently: <b>{status?.text ?? 'nothing set'}</b>{status?.sub ? ` · ${status.sub}` : ''}</p>
+      <label className="mt-2 flex items-center gap-2 text-sm font-semibold"><input type="checkbox" className="size-4 accent-rani" checked={push} onChange={e => setPush(e.target.checked)} /> 🔔 Also send each change to phones</label>
       <div className="mt-3 flex flex-wrap gap-1.5">
         {STATUS_PRESETS.map(([t, s]) => <button key={t} onClick={() => save(t, s)} className="rounded-full border border-line bg-paper px-3 py-1.5 text-xs font-bold">{t}</button>)}
       </div>

@@ -18,6 +18,7 @@ export default defineConfig({
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
+        importScripts: ['push-sw.js'], // push + notification click handlers
         runtimeCaching: [
           { // Google Fonts (CSS + font files)
             urlPattern: /^https:\/\/fonts\.(googleapis|gstatic)\.com\/.*/i,

@@ -4,7 +4,8 @@ import { CHANNELS, TEAMS, type Team } from '../config'
 import { JoinGate } from '../components/JoinGate'
 import { Card, Eyebrow, LockedPage, useToast } from '../components/ui'
 import { guestToken, type Guest } from '../lib/guest'
-import { askNotifications, useAnnouncements, usePoll } from '../lib/live'
+import { useAnnouncements, usePoll } from '../lib/live'
+import { PushToggle } from '../components/PushToggle'
 import { fmtDate, isUnlocked, phaseInfo } from '../lib/phase'
 import { sb } from '../lib/supabase'
 
@@ -24,7 +25,6 @@ function ChatRoom({ guest }: { guest: Guest }) {
   const { list: news, unread, markSeen } = useAnnouncements()
   const msgs = usePoll(async () => channel === 'news' ? [] : ((await sb.rpc('chat_list', { p_token: guestToken(), p_channel: channel })).data ?? []) as Msg[], 5000, [channel, nonce])
   const bottom = useRef<HTMLDivElement>(null)
-  const [perm, setPerm] = useState(() => ('Notification' in window ? Notification.permission : 'unsupported'))
 
   useEffect(() => { if (channel === 'news') markSeen() }, [channel, news]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { bottom.current?.scrollIntoView({ behavior: 'smooth' }) }, [msgs?.length])
@@ -43,7 +43,7 @@ function ChatRoom({ guest }: { guest: Guest }) {
     <div className="pt-5">
       <div className="flex items-center justify-between">
         <div><Eyebrow>Chat</Eyebrow><p className="text-sm text-muted">Hi {guest.name} {TEAMS[guest.team].emoji}</p></div>
-        {perm === 'default' && <button onClick={async () => setPerm(await askNotifications() as NotificationPermission)} className="rounded-full border border-line bg-paper px-3 py-1.5 text-xs font-bold">🔔 Turn on alerts</button>}
+        <PushToggle compact />
       </div>
       <div className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-2">
         {[{ id: 'news', name: 'Updates', emoji: '📣' } as const, ...CHANNELS].map(c => (

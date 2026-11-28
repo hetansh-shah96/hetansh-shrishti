@@ -42,7 +42,7 @@ export function useAnnouncements() {
   const unread = (list ?? []).filter(a => new Date(a.created_at).getTime() > seen).length
   const lastNotified = useRef(seen)
   useEffect(() => {
-    if (!list?.length || !('Notification' in window) || Notification.permission !== 'granted') return
+    if (!list?.length || !('Notification' in window) || Notification.permission !== 'granted' || localStorage.getItem('hs-push-on') === '1') return
     const fresh = list.filter(a => new Date(a.created_at).getTime() > lastNotified.current)
     if (fresh.length && lastNotified.current) fresh.slice(0, 2).forEach(a => new Notification(a.title, { body: a.body ?? '', icon: 'favicon.svg' }))
     lastNotified.current = Math.max(lastNotified.current, ...list.map(a => new Date(a.created_at).getTime()))

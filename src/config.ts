@@ -246,3 +246,7 @@ export const STATUS_PRESETS = [
   ['Hast Melap 🤝', 'Hands joined, the moment of marriage'], ['Mangal Fera 1 of 4 🔥', 'Dharma'], ['Mangal Fera 2 of 4 🔥', 'Artha'],
   ['Mangal Fera 3 of 4 🔥', 'Kama'], ['Mangal Fera 4 of 4 🔥', 'Moksha'], ['Lunch is served 🍛', 'Head to the dining hall'],
 ] as const
+
+// ── Push notifications ─────────────────────────────────────────────────
+// Public half of the VAPID key pair (safe to ship). Private half: Supabase app_secrets / Wedding\Private\PUSH_KEYS.txt
+export const PUSH_PUBLIC_KEY = 'BIG7q1ANS7u-ZvSZyCWNRQ25zswVA__U62Z0aao7R-Tf4qLPM-o6WLCncXvZp1TpWArim6sDUuIl71YmGeeSoxc'

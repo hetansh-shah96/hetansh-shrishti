@@ -6,6 +6,7 @@ import { DAYS } from '../config'
 import { Hetansh, Shrishti } from '../components/Characters'
 import { Btn, Card, Eyebrow, H2, useToast } from '../components/ui'
 import { AddToCalendar } from '../components/AddToCalendar'
+import { PushToggle } from '../components/PushToggle'
 import { getInvite, sb, type Invite } from '../lib/supabase'
 
 const DIETS = ['Regular veg', 'Jain', 'No onion-garlic', 'Swaminarayan', 'Other (tell us below)']
@@ -80,6 +81,7 @@ export default function Rsvp() {
               <h3 className="mt-2 font-display text-3xl font-bold">{anyYes ? 'Yay! See you there' : 'We’ll miss you'}</h3>
               <p className="mt-1 text-white/75">{anyYes ? 'Your seat at the feast is reserved. Keep an eye on this app for updates.' : 'Thank you for letting us know. Your blessings mean the world.'}</p>
               {anyYes && <AddToCalendar dark className="mt-4 w-full" label="📅 Save the dates to my calendar" />}
+              {anyYes && <div className="mt-3 text-left"><PushToggle dark /></div>}
               <div className="mt-3 flex justify-center gap-2">
                 <Btn variant="gold" href="#/pureblood">Take the Pureblood test 🧪</Btn>
                 <Btn variant="ghost" onClick={() => setDone(false)}>Edit</Btn>

@@ -7,6 +7,7 @@ import { Countdown, Petals, Sparkles } from '../components/Decor'
 import { Btn, Card, Eyebrow, H2, LockedTile } from '../components/ui'
 import { AddToCalendar } from '../components/AddToCalendar'
 import { TeamScore } from '../components/TeamScore'
+import { PushToggle } from '../components/PushToggle'
 import { fetchStatus, useAnnouncements, usePoll } from '../lib/live'
 import { currentPhase, fmtDate } from '../lib/phase'
 import engagement from '../assets/engagement.jpeg'
@@ -112,6 +113,8 @@ export default function Home() {
           <Btn variant="ghost" href={VENUES.flags.maps}>📍 Directions</Btn>
         </div>
       </Card>
+
+      <PushToggle />
 
       {/* pureblood teaser */}
       <Card className="night relative overflow-hidden text-cream">
