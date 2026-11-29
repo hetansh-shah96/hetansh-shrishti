@@ -43,21 +43,21 @@ export const VENUES = {
     notes: ['Pillarless, centrally air-conditioned ballroom', 'Pure vegetarian catering', 'Parking: details coming soon'],
   },
   hall: {
-    name: 'Our building hall',
-    short: 'Building hall',
-    address: 'Address coming soon', // TODO
+    name: 'Hall, Kalpataru Towers',
+    short: 'Kalpataru Towers',
+    address: 'Hall, Kalpataru Towers, Akurli Road, Mumbai',
     phone: '',
-    maps: '',
-    embed: '',
-    notes: ['Celebrations on 28 May are tentative — we will confirm here.'],
+    maps: 'https://www.google.com/maps/search/?api=1&query=Kalpataru+Towers+Akurli+Road+Mumbai',
+    embed: 'https://maps.google.com/maps?q=Kalpataru+Towers+Akurli+Road+Mumbai&z=15&output=embed',
+    notes: ['Mameru, Mehendi & DJ Night on 28 May are here.'],
   },
 } as const
 export type VenueId = keyof typeof VENUES
 
 // Day-level view (Phase 1). Event-level detail unlocks in Phase 2.
 export const DAYS = [
-  { id: 'day0', date: '2027-05-28', label: 'Friday, 28 May 2027', title: 'Mehendi & DJ Night', venue: 'hall' as VenueId, tentative: true,
-    teaser: 'Henna in the afternoon, then a DJ night to dance it all off. Details coming soon.' },
+  { id: 'day0', date: '2027-05-28', label: 'Friday, 28 May 2027', title: 'Mameru, Mehendi & DJ Night', venue: 'hall' as VenueId, tentative: true,
+    teaser: 'Hetansh’s Mameru, henna in the afternoon, then a DJ night to dance it all off. Details coming soon.' },
   { id: 'wedding', date: '2027-05-29', label: 'Saturday, 29 May 2027', title: 'The Wedding', venue: 'flags' as VenueId, tentative: false,
     teaser: 'Jaan, Hast Melap, Mangal Fera & a big Gujarati feast.' },
 ]
@@ -66,6 +66,8 @@ export const DAYS = [
 export const EVENTS = [
   { id: 'mandap', day: 'day0', title: 'Mandap Muhurat & Ganesh Sthapana', time: 'Morning · TBC', venue: 'hall' as VenueId, family: true,
     dress: 'Traditional pastels', swatches: ['#f6d8c8', '#c9e4d6', '#f2e3a5'] },
+  { id: 'mameru', day: 'day0', title: 'Mameru (Hetansh’s side)', time: 'TBC', venue: 'hall' as VenueId, family: true,
+    dress: 'Traditional', swatches: ['#7a1631', '#c9a227', '#f6d8c8'] },
   { id: 'mehendi', day: 'day0', title: 'Mehendi', time: 'Afternoon · TBC', venue: 'hall' as VenueId,
     dress: 'Greens & yellows', swatches: ['#6a9a5b', '#f2c14e', '#fff3c4'] },
   { id: 'garba', day: 'day0', title: 'DJ Night', time: 'Evening · TBC', venue: 'hall' as VenueId,
