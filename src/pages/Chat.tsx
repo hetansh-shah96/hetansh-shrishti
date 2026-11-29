@@ -13,7 +13,7 @@ type Msg = { id: string; body: string; created_at: string; name: string; team: T
 const time = (iso: string) => new Date(iso).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })
 
 export default function Chat() {
-  if (!isUnlocked(3)) return <LockedPage emoji="💬" title="Chat & announcements" when={fmtDate(phaseInfo(3).unlock)} teaser="Group chat for travel, sangeet practice and questions, plus live updates from us." />
+  if (!isUnlocked(3)) return <LockedPage emoji="💬" title="Chat & announcements" when={fmtDate(phaseInfo(3).unlock)} teaser="Group chat for travel, DJ night plans and questions, plus live updates from us." />
   return <JoinGate why="Chat">{g => <ChatRoom guest={g} />}</JoinGate>
 }
 

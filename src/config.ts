@@ -28,7 +28,7 @@ export const OPEN_ALL = true
 export const PHASES: { id: PhaseId; name: string; unlock: string; blurb: string; emoji: string }[] = [
   { id: 1, name: 'Save the Date', unlock: '2026-12-01', emoji: '💌', blurb: 'Our story, dates, venue, RSVP & the Pilvai Pureblood test' },
   { id: 2, name: 'The Invite', unlock: '2027-02-15', emoji: '🪔', blurb: 'Full itinerary, rituals explained, dress codes, travel desk & family tree' },
-  { id: 3, name: 'Countdown', unlock: '2027-04-15', emoji: '💃', blurb: 'Chat, games, couple quiz, sangeet playlist & Team Hetansh vs Team Shrishti' },
+  { id: 3, name: 'Countdown', unlock: '2027-04-15', emoji: '💃', blurb: 'Chat, games, couple quiz, DJ night song requests & Team Hetansh vs Team Shrishti' },
   { id: 4, name: 'Wedding Week', unlock: '2027-05-22', emoji: '📸', blurb: 'Live photo albums, check-in, live announcements & the projector wall' },
 ]
 
@@ -56,8 +56,8 @@ export type VenueId = keyof typeof VENUES
 
 // Day-level view (Phase 1). Event-level detail unlocks in Phase 2.
 export const DAYS = [
-  { id: 'day0', date: '2027-05-28', label: 'Friday, 28 May 2027', title: 'Mehendi & Sangeet Night', venue: 'hall' as VenueId, tentative: true,
-    teaser: 'Henna, music, dancing and family performances. Details coming soon.' },
+  { id: 'day0', date: '2027-05-28', label: 'Friday, 28 May 2027', title: 'Mehendi & DJ Night', venue: 'hall' as VenueId, tentative: true,
+    teaser: 'Henna in the afternoon, then a DJ night to dance it all off. Details coming soon.' },
   { id: 'wedding', date: '2027-05-29', label: 'Saturday, 29 May 2027', title: 'The Wedding', venue: 'flags' as VenueId, tentative: false,
     teaser: 'Jaan, Hast Melap, Mangal Fera & a big Gujarati feast.' },
 ]
@@ -68,8 +68,8 @@ export const EVENTS = [
     dress: 'Traditional pastels', swatches: ['#f6d8c8', '#c9e4d6', '#f2e3a5'] },
   { id: 'mehendi', day: 'day0', title: 'Mehendi', time: 'Afternoon · TBC', venue: 'hall' as VenueId,
     dress: 'Greens & yellows', swatches: ['#6a9a5b', '#f2c14e', '#fff3c4'] },
-  { id: 'garba', day: 'day0', title: 'Sangeet (garba TBC)', time: 'Evening · TBC', venue: 'hall' as VenueId,
-    dress: 'Chaniya choli / kediyu — mirror-work welcome', swatches: ['#d42a6b', '#f2a93b', '#3b0f3a'] },
+  { id: 'garba', day: 'day0', title: 'DJ Night', time: 'Evening · TBC', venue: 'hall' as VenueId,
+    dress: 'Party wear: bling welcome', swatches: ['#d42a6b', '#f2a93b', '#3b0f3a'] },
   { id: 'pithi', day: 'wedding', title: 'Pithi', time: 'Early morning · TBC', venue: 'hall' as VenueId, family: true,
     dress: 'Yellow — clothes you don’t mind ruining', swatches: ['#f2c14e', '#fff3c4'] },
   { id: 'jaan', day: 'wedding', title: 'Jaan (Baraat) & Ponkhvu', time: 'Late morning · TBC', venue: 'flags' as VenueId,
@@ -85,7 +85,7 @@ export const RITUALS = [
   { name: 'Mandap Muhurat', text: 'A puja at the first pillar of the mandap, asking for blessings before the celebrations begin.' },
   { name: 'Ganesh Sthapana', text: 'Lord Ganesh is invited first, to clear every obstacle from the path ahead.' },
   { name: 'Pithi', text: 'The Gujarati haldi — a turmeric & sandalwood paste for that wedding glow (and a lot of mess).' },
-  { name: 'Mameru', text: 'Shrishti’s mama (maternal uncle) showers her with the panetar saree, chudo & gifts.' },
+  { name: 'Mameru', text: 'On both sides, the mama (maternal uncle) showers his bhanej or bhanji with gifts and blessings: for Shrishti, that includes the panetar saree and chudo.' },
   { name: 'Jaan', text: 'The groom’s procession. Expect dhol, dancing and absolutely no punctuality.' },
   { name: 'Ponkhvu', text: 'The bride’s mother welcomes the groom — and playfully tries to catch his nose. He must stay humble!' },
   { name: 'Hast Melap', text: 'Their hands are joined and tied together — the actual moment of marriage.' },
@@ -208,7 +208,7 @@ export type Team = keyof typeof TEAMS
 export const CHANNELS = [
   { id: 'general', name: 'General', emoji: '💬', about: 'Say hi to everyone' },
   { id: 'travel', name: 'Travel', emoji: '🚕', about: 'Cab shares, flights, trains' },
-  { id: 'sangeet', name: 'Sangeet', emoji: '💃', about: 'Dance practice & songs' },
+  { id: 'sangeet', name: 'DJ Night', emoji: '🎧', about: 'Song requests & dance plans' }, // id kept for the database
   { id: 'help', name: 'Help', emoji: '🙋', about: 'Questions for the organisers' },
 ] as const
 
@@ -232,7 +232,7 @@ export const COUPLE_QUIZ: { q: string; options: string[]; answer: number; reveal
 ]
 
 // ── Phase 4: photos, hunt, wall ────────────────────────────────────────
-export const ALBUMS = ['Mehendi', 'Sangeet', 'Pithi', 'Wedding', 'Candid', 'Scavenger Hunt'] as const
+export const ALBUMS = ['Mehendi', 'DJ Night', 'Pithi', 'Wedding', 'Candid', 'Scavenger Hunt'] as const
 export const HUNT_TASKS = [
   { id: 'selfie-couple', task: 'A selfie with the bride or groom', pts: 30, emoji: '🤳' },
   { id: 'dance', task: 'Someone mid-dance-move', pts: 20, emoji: '💃' },

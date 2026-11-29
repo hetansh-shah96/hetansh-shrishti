@@ -73,7 +73,7 @@ export default function Intro({ next = '/home' }: { next?: string }) {
                   className="w-full rounded-full bg-rani px-6 py-3 text-sm font-extrabold text-white shadow-[0_10px_24px_-10px_rgba(212,42,107,.8)]">
                   Watch our story ✨
                 </motion.button>
-                <button onClick={done} className="text-xs font-semibold text-muted underline underline-offset-4">Skip to the details</button>
+                <button onClick={done} className="px-4 py-2.5 text-xs font-semibold text-muted underline underline-offset-4">Skip to the details</button>
               </motion.div>
             </div>
           )}
@@ -102,7 +102,7 @@ export default function Intro({ next = '/home' }: { next?: string }) {
             <motion.p className="mt-14 font-hand text-2xl text-blush" animate={{ opacity: [0.5, 1, 0.5] }} transition={{ duration: 2, repeat: Infinity }}>
               tap the seal to unroll ✨
             </motion.p>
-            <button onClick={done} className="mt-8 text-xs font-semibold text-white/50 underline underline-offset-4">Skip to the details</button>
+            <button onClick={done} className="mt-6 px-4 py-3 text-sm font-semibold text-white/60 underline underline-offset-4">Skip to the details</button>
           </motion.div>
         )}
       </AnimatePresence>

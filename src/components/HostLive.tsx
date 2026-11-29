@@ -60,14 +60,14 @@ function Announce({ hostKey }: { hostKey: string }) {
           <Btn type="submit" disabled={!title.trim()}>Post</Btn></div>
       </form>
       {!!stats?.recent?.length && <p className="mt-2 text-xs text-muted">Last push: “{stats.recent[0].title}” → {stats.recent[0].sent} delivered{stats.recent[0].failed ? `, ${stats.recent[0].failed} failed` : ''}</p>}
-      <button type="button" className="mt-2 text-xs font-bold text-rani underline" onClick={async () => { try { const r = await sendPush(hostKey, 'Test alert from Hetansh & Shrishti 🔔', 'If you see this, alerts work!'); toast(`Test sent to ${r.sent} phone(s)`); setNonce(n => n + 1) } catch { toast('Test push failed') } }}>Send a test alert to all subscribed phones</button>
+      <button type="button" className="mt-2 py-2 text-xs font-bold text-rani underline" onClick={async () => { try { const r = await sendPush(hostKey, 'Test alert from Hetansh & Shrishti 🔔', 'If you see this, alerts work!'); toast(`Test sent to ${r.sent} phone(s)`); setNonce(n => n + 1) } catch { toast('Test push failed') } }}>Send a test alert to all subscribed phones</button>
       <ul className="mt-3 divide-y divide-line text-sm">
         {(list ?? []).slice(0, 8).map(a => (
           <li key={a.id} className="flex items-start justify-between gap-2 py-2">
             <span className="min-w-0"><b>{a.pinned ? '📌 ' : ''}{a.title}</b><br /><span className="text-xs text-muted">{new Date(a.created_at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}</span></span>
             <span className="flex shrink-0 gap-1">
-              <button className="rounded-full border border-line px-2 py-1 text-xs font-bold" onClick={() => set(a.id, { pinned: !a.pinned })}>{a.pinned ? 'Unpin' : 'Pin'}</button>
-              <button className="rounded-full border border-line px-2 py-1 text-xs font-bold text-muted" onClick={() => set(a.id, { hidden: true })}>Hide</button>
+              <button className="rounded-full border border-line px-3 py-1.5 text-xs font-bold" onClick={() => set(a.id, { pinned: !a.pinned })}>{a.pinned ? 'Unpin' : 'Pin'}</button>
+              <button className="rounded-full border border-line px-3 py-1.5 text-xs font-bold text-muted" onClick={() => set(a.id, { hidden: true })}>Hide</button>
             </span>
           </li>
         ))}
@@ -141,7 +141,7 @@ export function Checkins({ hostKey, families }: { hostKey: string; families: Fam
           return (
             <li key={f.id} className="flex items-center justify-between gap-2 py-2">
               <span className="min-w-0 truncate">{a ? '✅' : '⏳'} <b>{f.display_name}</b> <span className="text-muted">· {a ?? f.rsvp!.events[day].count} ppl</span></span>
-              <button onClick={() => mark(f, !a)} className="shrink-0 rounded-full border border-line px-2.5 py-1 text-xs font-bold">{a ? 'Undo' : 'Mark arrived'}</button>
+              <button onClick={() => mark(f, !a)} className="shrink-0 rounded-full border border-line px-3 py-1.5 text-xs font-bold">{a ? 'Undo' : 'Mark arrived'}</button>
             </li>
           )
         })}
@@ -195,7 +195,7 @@ function ChatModeration({ hostKey }: { hostKey: string }) {
         {(msgs ?? []).map(m => (
           <li key={m.id} className={`flex items-start justify-between gap-2 py-2 ${m.hidden ? 'opacity-50' : ''}`}>
             <span className="min-w-0"><b>{m.name}</b> <span className="text-xs text-muted">#{m.channel}</span><br /><span className="break-words">{m.body}</span></span>
-            <button onClick={() => toggle(m)} className="shrink-0 rounded-full border border-line px-2 py-1 text-xs font-bold">{m.hidden ? 'Show' : 'Hide'}</button>
+            <button onClick={() => toggle(m)} className="shrink-0 rounded-full border border-line px-3 py-1.5 text-xs font-bold">{m.hidden ? 'Show' : 'Hide'}</button>
           </li>
         ))}
         {msgs && !msgs.length && <li className="py-3 text-center text-muted">No messages yet.</li>}
@@ -241,7 +241,7 @@ function Coordinators({ hostKey }: { hostKey: string }) {
         {(list ?? []).map(c => (
           <li key={c.id} className={`flex items-center justify-between py-2 ${c.role === 'revoked' ? 'opacity-50' : ''}`}>
             <span><b>{c.label}</b> <span className="text-xs text-muted">· {c.role === 'revoked' ? 'revoked' : 'active'}</span></span>
-            {c.role === 'coordinator' && <button onClick={() => revoke(c)} className="rounded-full border border-line px-2.5 py-1 text-xs font-bold">Revoke</button>}
+            {c.role === 'coordinator' && <button onClick={() => revoke(c)} className="rounded-full border border-line px-3 py-1.5 text-xs font-bold">Revoke</button>}
           </li>
         ))}
         {list && !list.length && <li className="py-2 text-muted">No coordinators yet.</li>}

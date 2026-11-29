@@ -123,7 +123,7 @@ function TravelDesk() {
                 <p className="text-xs font-extrabold uppercase tracking-widest text-rani">{dayLabel(day)}</p>
                 <ul className="mt-1.5 space-y-1.5">
                   {rows.map((b, i) => (
-                    <motion.li key={b.id} initial={{ opacity: 0, x: -10 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.03 }}
+                    <motion.li key={b.id} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.03 }}
                       className={`flex items-center gap-3 rounded-xl px-3 py-2 ${b.mine ? 'bg-blush/60' : 'bg-cream'}`}>
                       <span className="w-12 shrink-0 font-display text-lg font-bold tabular-nums text-maroon">{b.arrive_time || '—'}</span>
                       <span className="text-xl">{icon(b.mode)}</span>

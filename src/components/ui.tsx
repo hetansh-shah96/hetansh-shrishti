@@ -5,7 +5,7 @@ import { Toast } from './Decor'
 
 export function Card({ children, className = '', delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   return (
-    <motion.section initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }}
+    <motion.section initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
       transition={{ type: 'spring', stiffness: 110, damping: 16, delay }}
       className={`rounded-3xl border border-line bg-paper p-5 shadow-[0_18px_40px_-28px_rgba(59,15,58,.55)] ${className}`}>
       {children}

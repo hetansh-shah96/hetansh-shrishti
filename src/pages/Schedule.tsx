@@ -34,7 +34,7 @@ export default function Schedule() {
             {full ? (
               <ol className="relative mt-4 space-y-3 border-l-2 border-gold/50 pl-4">
                 {events.map(e => (
-                  <motion.li key={e.id} initial={{ opacity: 0, x: -10 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative">
+                  <motion.li key={e.id} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} className="relative">
                     <span className="absolute -left-[23px] top-1 size-3 rounded-full border-2 border-paper bg-gold" />
                     <p className="text-xs font-bold text-rani">{e.time}</p>
                     <p className="font-bold">{e.title} {'family' in e && e.family && <span className="text-[10px] font-bold text-muted">(family)</span>}</p>

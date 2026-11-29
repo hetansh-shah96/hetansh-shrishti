@@ -26,7 +26,7 @@ export function TeamScore({ compact = false }: { compact?: boolean }) {
     <div className="rounded-3xl border border-line bg-paper p-4 shadow-[0_18px_40px_-28px_rgba(59,15,58,.55)]">
       <div className="flex justify-center gap-1">
         {(['teams', 'players'] as const).map(v => (
-          <button key={v} onClick={() => setView(v)} className={`rounded-full px-3 py-1 text-[11px] font-extrabold uppercase tracking-[.16em] ${view === v ? 'bg-ink text-cream' : 'text-gold-deep'}`}>
+          <button key={v} onClick={() => setView(v)} className={`rounded-full px-4 py-2 text-[11px] font-extrabold uppercase tracking-[.16em] ${view === v ? 'bg-ink text-cream' : 'text-gold-deep'}`}>
             {v === 'teams' ? 'Team battle' : 'Top players'}
           </button>
         ))}

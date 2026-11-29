@@ -106,7 +106,7 @@ export function StoryPlayer({ onDone }: { onDone: () => void }) {
           ))}
         </div>
         {i < last && (
-          <button onClick={onDone} className="absolute right-3 top-6 z-30 rounded-full bg-black/30 px-3 py-1 text-xs font-bold text-white backdrop-blur">Skip ›</button>
+          <button onClick={onDone} className="absolute right-3 top-6 z-30 rounded-full bg-black/30 px-4 py-2 text-sm font-bold text-white backdrop-blur">Skip ›</button>
         )}
       </div>
     </div>

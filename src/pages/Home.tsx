@@ -52,7 +52,7 @@ export default function Home() {
         <Eyebrow>Everything in the app</Eyebrow>
         <div className="mt-3 grid grid-cols-3 gap-2">
           {MENU.map((m, i) => (
-            <motion.div key={m.to} className="h-full" initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.03 }}>
+            <motion.div key={m.to} className="h-full" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.03 }}>
               <Link to={m.to} className="flex h-full flex-col items-center justify-center rounded-2xl border border-line bg-cream px-2 py-3 text-center active:scale-95">
                 <span className="block text-2xl">{m.emoji}</span>
                 <span className="mt-1 block text-[12px] font-bold">{m.title}</span>
@@ -67,7 +67,7 @@ export default function Home() {
       <Faq />
 
       <footer className="pb-2 text-center">
-        <Link to="/story" className="font-hand text-xl text-rani underline decoration-gold underline-offset-4">replay our story ↻</Link>
+        <Link to="/story" className="inline-block py-2 font-hand text-xl text-rani underline decoration-gold underline-offset-4">replay our story ↻</Link>
         <p className="mt-2 text-xs text-muted">Made with love (and a little automation) by the groom.</p>
       </footer>
     </div>
