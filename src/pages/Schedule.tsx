@@ -89,7 +89,7 @@ export default function Schedule() {
           </div>
         ) : (
           <div className="mt-3 grid grid-cols-3 gap-2">
-            {['Pithi', 'Ponkhvu', 'Mangal Fera'].map(t => <LockedTile key={t} emoji="🪔" title={t} when={fmtDate(phaseInfo(2).unlock)} />)}
+            {['Jaan', 'Ponkhvu', 'Mangal Fera'].map(t => <LockedTile key={t} emoji="🪔" title={t} when={fmtDate(phaseInfo(2).unlock)} />)}
           </div>
         )}
       </Card>

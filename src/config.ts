@@ -12,7 +12,7 @@ export const COUPLE = {
   roots: 'Gujarati Vaishnavs from Pilvai',
 }
 
-export const WEDDING_DATE = '2027-05-29T11:00:00+05:30' // TODO: actual muhurat time
+export const WEDDING_DATE = '2027-05-29T16:00:00+05:30' // Jaan ~4 PM; exact muhurat TBC
 
 export const SUPABASE = {
   url: 'https://srkmziulmhmalfuujens.supabase.co',
@@ -40,7 +40,7 @@ export const VENUES = {
     phone: '08062463418',
     maps: "https://www.google.com/maps/search/?api=1&query=Flag's+Banquet+Evershine+Mall+Malad+West+Mumbai",
     embed: 'https://maps.google.com/maps?q=Evershine+Mall+Malad+West+Mumbai&z=15&output=embed',
-    notes: ['Pillarless, centrally air-conditioned ballroom', 'Pure vegetarian catering', 'Parking: details coming soon'],
+    notes: ['Wedding evening: hall from 5 PM, wrapping up by 11 PM', 'Pillarless, centrally air-conditioned ballroom', 'Pure vegetarian catering', 'Parking: details coming soon'],
   },
   hall: {
     name: 'Hall, Kalpataru Towers',
@@ -59,7 +59,7 @@ export const DAYS = [
   { id: 'day0', date: '2027-05-28', label: 'Friday, 28 May 2027', title: 'Mameru, Mehendi & DJ Night', venue: 'hall' as VenueId, tentative: true,
     teaser: 'Hetansh’s Mameru, henna in the afternoon, then a DJ night to dance it all off. Details coming soon.' },
   { id: 'wedding', date: '2027-05-29', label: 'Saturday, 29 May 2027', title: 'The Wedding', venue: 'flags' as VenueId, tentative: false,
-    teaser: 'Jaan, Hast Melap, Mangal Fera & a big Gujarati feast.' },
+    teaser: 'An evening wedding: Jaan around 4 PM, Hast Melap & Mangal Fera, then dinner. Wraps up by 11 PM.' },
 ]
 
 // Full itinerary — revealed in Phase 2. TODO: real times.
@@ -72,13 +72,11 @@ export const EVENTS = [
     dress: 'Greens & yellows', swatches: ['#6a9a5b', '#f2c14e', '#fff3c4'] },
   { id: 'garba', day: 'day0', title: 'DJ Night', time: 'Evening · TBC', venue: 'hall' as VenueId,
     dress: 'Party wear: bling welcome', swatches: ['#d42a6b', '#f2a93b', '#3b0f3a'] },
-  { id: 'pithi', day: 'wedding', title: 'Pithi', time: 'Early morning · TBC', venue: 'hall' as VenueId, family: true,
-    dress: 'Yellow — clothes you don’t mind ruining', swatches: ['#f2c14e', '#fff3c4'] },
-  { id: 'jaan', day: 'wedding', title: 'Jaan (Baraat) & Ponkhvu', time: 'Late morning · TBC', venue: 'flags' as VenueId,
+  { id: 'jaan', day: 'wedding', title: 'Jaan (Baraat) & Ponkhvu', time: 'Around 4 PM', venue: 'flags' as VenueId,
     dress: 'Traditional — reds, pinks & gold', swatches: ['#7a1631', '#d42a6b', '#c9a227'] },
-  { id: 'fera', day: 'wedding', title: 'Hast Melap & Mangal Fera', time: 'Muhurat · TBC', venue: 'flags' as VenueId,
+  { id: 'fera', day: 'wedding', title: 'Hast Melap & Mangal Fera', time: 'Evening · muhurat TBC', venue: 'flags' as VenueId,
     dress: 'Traditional — reds, pinks & gold', swatches: ['#7a1631', '#d42a6b', '#c9a227'] },
-  { id: 'lunch', day: 'wedding', title: 'Lunch & Blessings', time: 'Afternoon · TBC', venue: 'flags' as VenueId,
+  { id: 'dinner', day: 'wedding', title: 'Dinner & Blessings', time: 'Night · wraps up by 11 PM', venue: 'flags' as VenueId,
     dress: '—', swatches: [] },
 ]
 
@@ -86,7 +84,6 @@ export const EVENTS = [
 export const RITUALS = [
   { name: 'Mandap Muhurat', text: 'A puja at the first pillar of the mandap, asking for blessings before the celebrations begin.' },
   { name: 'Ganesh Sthapana', text: 'Lord Ganesh is invited first, to clear every obstacle from the path ahead.' },
-  { name: 'Pithi', text: 'The Gujarati haldi — a turmeric & sandalwood paste for that wedding glow (and a lot of mess).' },
   { name: 'Mameru', text: 'On both sides, the mama (maternal uncle) showers his bhanej or bhanji with gifts and blessings: for Shrishti, that includes the panetar saree and chudo.' },
   { name: 'Jaan', text: 'The groom’s procession. Expect dhol, dancing and absolutely no punctuality.' },
   { name: 'Ponkhvu', text: 'The bride’s mother welcomes the groom — and playfully tries to catch his nose. He must stay humble!' },
@@ -234,7 +231,7 @@ export const COUPLE_QUIZ: { q: string; options: string[]; answer: number; reveal
 ]
 
 // ── Phase 4: photos, hunt, wall ────────────────────────────────────────
-export const ALBUMS = ['Mehendi', 'DJ Night', 'Pithi', 'Wedding', 'Candid', 'Scavenger Hunt'] as const
+export const ALBUMS = ['Mameru', 'Mehendi', 'DJ Night', 'Wedding', 'Candid', 'Scavenger Hunt'] as const
 export const HUNT_TASKS = [
   { id: 'selfie-couple', task: 'A selfie with the bride or groom', pts: 30, emoji: '🤳' },
   { id: 'dance', task: 'Someone mid-dance-move', pts: 20, emoji: '💃' },
@@ -253,7 +250,7 @@ export const LIVESTREAM_URL = '' // TODO: YouTube/Zoom link for relatives abroad
 export const STATUS_PRESETS = [
   ['Jaan has left 🥁', 'The baraat is on its way to Flag’s'], ['Ponkhvu 👃', 'Groom being welcomed at the entrance'],
   ['Hast Melap 🤝', 'Hands joined, the moment of marriage'], ['Mangal Fera 1 of 4 🔥', 'Dharma'], ['Mangal Fera 2 of 4 🔥', 'Artha'],
-  ['Mangal Fera 3 of 4 🔥', 'Kama'], ['Mangal Fera 4 of 4 🔥', 'Moksha'], ['Lunch is served 🍛', 'Head to the dining hall'],
+  ['Mangal Fera 3 of 4 🔥', 'Kama'], ['Mangal Fera 4 of 4 🔥', 'Moksha'], ['Dinner is served 🍛', 'Head to the dining hall'],
 ] as const
 
 // ── Push notifications ─────────────────────────────────────────────────
