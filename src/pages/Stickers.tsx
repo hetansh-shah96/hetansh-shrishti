@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { Couple } from '../components/Characters'
-import { Bat, BlueRiceBowl, Book, FingerHeart, Placard, Puppy, VadaPav } from '../components/Props'
+import { Bat, BlueRiceBowl, Book, FingerHeart, Pizza, Placard, Puppy } from '../components/Props'
 import { Char } from '../components/StoryScenes'
 
 // Hidden page (#/stickers) used to export transparent PNGs. Each sticker is a [data-sticker] box.
@@ -20,7 +20,7 @@ export default function Stickers() {
       <S id="hetansh-festive-wave"><Char who="h" outfit="festive" pose="wave" /></S>
       <S id="hetansh-casual-wave"><Char who="h" pose="wave" /></S>
       <S id="hetansh-reading"><Char who="h" pose="hold" prop={<Book className="w-24" />} at={[90, 62]} /></S>
-      <S id="hetansh-vada-pav"><Char who="h" pose="hold" prop={<VadaPav className="w-24" />} at={[92, 64]} /></S>
+      <S id="hetansh-pizza"><Char who="h" pose="hold" prop={<Pizza className="w-24" />} at={[92, 64]} /></S>
       <S id="hetansh-slytherin-scarf"><Char who="h" pose="wave" scarf={green} /></S>
       <S id="hetansh-cricket-18"><Char who="h" outfit="cricket" pose="hold" prop={<Bat className="w-12 -rotate-[35deg]" />} at={[94, 50]} /></S>
 

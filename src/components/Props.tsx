@@ -50,16 +50,13 @@ export function RamenBowl({ className = '' }: { className?: string }) {
   )
 }
 
-export function VadaPav({ className = '' }: { className?: string }) {
+export function Pizza({ className = '' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 70 50" className={className} aria-label="Vada pav">
-      <ellipse cx={35} cy={42} rx={32} ry={6} fill="#fffdf9" stroke={OUT} strokeWidth={2.2} />
-      <path d="M10 34 Q10 26 35 26 Q60 26 60 34 Z" fill="#e3a35c" stroke={OUT} strokeWidth={2.2} />
-      <ellipse cx={35} cy={26} rx={23} ry={6} fill="#c9842f" stroke={OUT} strokeWidth={2} />
-      <path d="M14 24 L56 24" stroke="#6a9a5b" strokeWidth={3} strokeLinecap="round" />
-      <path d="M12 22 Q12 6 35 6 Q58 6 58 22 Z" fill="#e3a35c" stroke={OUT} strokeWidth={2.2} />
-      {[24, 34, 44].map(x => <circle key={x} cx={x} cy={12} r={1.2} fill="#fffdf9" />)}
-      <path d="M58 30 l8 -2 l-2 6 Z" fill="#6a9a5b" />
+    <svg viewBox="0 0 70 60" className={className} aria-label="Slice of pizza">
+      <path d="M8 10 Q35 -2 62 10 L35 56 Z" fill="#f6c76a" stroke="#3b0f3a" strokeWidth={2.4} strokeLinejoin="round" />
+      <path d="M8 10 Q35 -2 62 10 L58 17 Q35 6 12 17 Z" fill="#d9903a" stroke="#3b0f3a" strokeWidth={2} strokeLinejoin="round" />
+      {[[26, 24], [42, 23], [34, 36], [30, 46]].map(([x, y]) => <circle key={`${x}${y}`} cx={x} cy={y} r={4.2} fill="#c0392b" stroke="#3b0f3a" strokeWidth={1.2} />)}
+      {[[37, 30], [24, 33], [44, 30]].map(([x, y]) => <path key={`${x}${y}`} d={`M${x} ${y} l3 -2 l1 3 Z`} fill="#4f8a3f" />)}
     </svg>
   )
 }

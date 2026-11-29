@@ -66,9 +66,6 @@ export function Hetansh({ pose = 'idle', className, outfit = 'festive', flip }: 
         <path d={festive ? 'M101 238 L104 282 L121 282 L120 236 Z' : 'M100 214 L103 282 L124 282 L130 206 Z'} fill={pants} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
         <path d="M72 280 Q86 274 99 282 L99 291 L70 291 Z" fill={festive ? OUT : '#fffdf9'} stroke={OUT} strokeWidth={festive ? 0 : 2} />
         <path d="M101 282 Q114 274 128 280 L130 291 L101 291 Z" fill={festive ? OUT : '#fffdf9'} stroke={OUT} strokeWidth={festive ? 0 : 2} />
-        {/* the white sneakers Shrishti gifted him — little gold accent */}
-        {!festive && <path d="M78 286 L92 283 M107 283 L121 286" stroke="#c9a227" strokeWidth={2.4} strokeLinecap="round" />}
-        {!festive && <text x={114} y={289.6} textAnchor="middle" fontFamily="Manrope, sans-serif" fontWeight={800} fontSize={5.5} fill="#3b0f3a">one8</text>}
         {/* arms behind body */}
         <Arm x={64} y={156} side={-1} skin={SKIN_H} sleeve={kurta} pose={pose} />
         <Arm x={136} y={156} side={1} skin={SKIN_H} sleeve={kurta} pose={pose} />

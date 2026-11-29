@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Couple, Hetansh, Shrishti, type Outfit, type Pose } from '../components/Characters'
 import { Sparkles, WaxSeal } from '../components/Decor'
-import { Bat, BlueRiceBowl, Book, FingerHeart, Laptop, Placard, Puppy, Scarf, VadaPav } from '../components/Props'
+import { Bat, BlueRiceBowl, Book, FingerHeart, Laptop, Placard, Pizza, Puppy, Scarf } from '../components/Props'
 
 // Hidden page (#/characters) used to export the character sheet as an image.
 
@@ -55,12 +55,12 @@ export default function CharacterSheet() {
           </div>
         </Panel>
 
-        <Panel title="Foodie mode" sub="his vada pav, her Japanese blue rice" bg="bg-[linear-gradient(#fbe3ec_0_72%,#e7b9c8_72%)]">
+        <Panel title="Foodie mode" sub="his pizza, her Japanese blue rice" bg="bg-[linear-gradient(#fbe3ec_0_72%,#e7b9c8_72%)]">
           {['🍜', '🥟', '🌮', '🍕', '🍢', '🍦', '🧆', '🍱'].map((e, i) => (
             <span key={e} className="absolute text-3xl" style={{ left: `${6 + (i % 8) * 11.5}%`, top: `${22 + (i % 2) * 6}%`, transform: `rotate(${(i % 3 - 1) * 14}deg)` }}>{e}</span>
           ))}
           <div className="absolute bottom-8 left-1/2 flex -translate-x-1/2 items-end gap-16">
-            <Char who="h" pose="hold" prop={<VadaPav className="w-20" />} at={[92, 64]} />
+            <Char who="h" pose="hold" prop={<Pizza className="w-20" />} at={[92, 64]} />
             <Char who="s" pose="hold" flip prop={<BlueRiceBowl className="w-20" />} at={[8, 62]} />
           </div>
         </Panel>
@@ -108,7 +108,7 @@ export default function CharacterSheet() {
         <Panel title="The details" sub="tell us what to fix!" bg="bg-paper col-span-2">
           <div className="absolute inset-x-6 bottom-6 top-28 grid grid-cols-2 gap-4">
             {[
-              { who: 'h' as const, notes: ['Swept-up hair', 'Full trimmed beard', 'Big happy smile', 'Wristwatch, always', 'White one8 sneakers she gifted 👟', 'Book lover 📖', 'Slytherin 🐍', 'Virat fan 🏏'] },
+              { who: 'h' as const, notes: ['Swept-up hair', 'Full trimmed beard', 'Big happy smile', 'Wristwatch, always', 'Chess & books ♟️', 'F1 & Federer 🏎️🎾', 'Explorer, scuba ×2 🤿', 'Slytherin 🐍'] },
               { who: 's' as const, notes: ['Long straight hair', 'Gold studs, no bindi', 'Soft smile', 'Red bandhani for the wedding', 'K-drama queen 💗', 'Japanese blue rice 🍚', 'Dog lover 🐶', 'Hufflepuff 🦡', 'Shinchan fan', 'Virat fan 🏏'] },
             ].map(c => (
               <div key={c.who} className="rounded-2xl bg-cream p-3">

@@ -1,8 +1,7 @@
 import { motion } from 'motion/react'
 import type { ReactNode } from 'react'
 import { Hetansh, Shrishti, type Outfit, type Pose } from './Characters'
-import { Sparkles } from './Decor'
-import { Bat, BlueRiceBowl, Book, FingerHeart, Laptop, Placard, Puppy, Scarf, VadaPav } from './Props'
+import { Bat, BlueRiceBowl, Book, FingerHeart, Laptop, Placard, Pizza, Puppy, Scarf } from './Props'
 
 // Scenes for the save-the-date story. Captions live in config.ts (STORY).
 
@@ -51,7 +50,7 @@ export function SceneShrishti() {
   )
 }
 
-/** 2 · Meet Hetansh — books, automation, the white sneakers. */
+/** 2 · Meet Hetansh — chess, F1, Federer, adventure, books. */
 export function SceneHetansh() {
   const spines = ['#7a1631', '#1f6b45', '#f2a93b', '#3d5a99', '#d42a6b', '#6a9a5b', '#c9a227', '#5a1752']
   return (
@@ -64,20 +63,16 @@ export function SceneHetansh() {
           </div>
         ))}
       </div>
-      {['⚙️', '⚡', '{ }', '🤖'].map((g, i) => (
-        <motion.span key={g} className="absolute font-mono text-2xl font-bold text-plum-2" style={{ right: `${8 + (i % 2) * 14}%`, top: `${30 + i * 7}%` }}
-          animate={{ y: [0, -10, 0], rotate: g === '⚙️' ? 360 : 0 }} transition={{ duration: g === '⚙️' ? 4 : 2 + i * 0.3, repeat: Infinity, ease: 'linear' }}>{g}</motion.span>
+      {['♟️', '🏎️', '🎾', '🤿', '🧭'].map((g, i) => (
+        <motion.span key={g} className="absolute text-3xl" style={{ right: `${6 + (i % 2) * 15}%`, top: `${28 + i * 7}%` }}
+          animate={{ y: [0, -10, 0], rotate: [0, i % 2 ? 8 : -8, 0] }} transition={{ duration: 2 + i * 0.3, repeat: Infinity, ease: 'easeInOut' }}>{g}</motion.span>
       ))}
       <motion.div {...pop()} className="absolute bottom-[5%] left-[26%] w-[52%]">
         <Char who="h" pose="hold" prop={<Book className="w-20" />} at={[90, 62]} />
-        {/* sneakers sparkle */}
-        <motion.div className="absolute -bottom-2 left-[30%] h-12 w-[40%]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.4 }}>
-          <Sparkles count={6} color="#c9a227" seed={4} />
-        </motion.div>
       </motion.div>
       <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 2.6 }}
         className="absolute bottom-[9%] right-[4%] rotate-6 rounded-lg bg-paper px-2 py-1 font-hand text-lg font-bold text-maroon shadow">
-        gifted by her 👟
+        scuba ×2 🤿
       </motion.div>
     </div>
   )
@@ -120,7 +115,7 @@ export function SceneMontage() {
       <motion.div className={`${strip} top-[27%] h-[24%] bg-[#fbe3ec]`} initial={{ x: '-100%' }} animate={{ x: 0 }} transition={{ delay: 0.3, type: 'spring', stiffness: 80 }}>
         {['🍜', '🥟', '🌮', '🍦'].map((e, i) => <span key={e} className="absolute text-2xl" style={{ left: `${44 + i * 12}%`, top: `${10 + (i % 2) * 18}%` }}>{e}</span>)}
         <div className="absolute bottom-0 left-[4%] flex w-[56%] items-end gap-4">
-          <Char who="h" pose="hold" prop={<VadaPav className="w-12" />} at={[92, 64]} className="w-1/2" />
+          <Char who="h" pose="hold" prop={<Pizza className="w-12" />} at={[92, 64]} className="w-1/2" />
           <Char who="s" pose="hold" flip prop={<BlueRiceBowl className="w-12" />} at={[8, 62]} className="w-1/2" />
         </div>
         <span className={`${label} right-3 bottom-2`}>food dates</span>

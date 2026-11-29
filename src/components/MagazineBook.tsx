@@ -124,7 +124,7 @@ export function MagazineBook() {
               <img src={bandhani} alt="" className="bloom col-span-2 h-full w-full object-cover object-top" />
             </div>
             <p className="mt-1 text-[11px] italic text-muted">Tap a photo to bring it to colour</p>
-            <p className="mt-2 text-[13.5px] leading-snug"><span className="float-left mr-1.5 font-display text-5xl font-bold leading-[.8] text-rani">S</span>he binge-watches K-dramas and quotes Shinchan. He reads everything and automates the rest. Both are Pilvai purebloods, and somewhere between vada pav, Japanese blue rice and a Virat century, it simply worked.</p>
+            <p className="mt-2 text-[13.5px] leading-snug"><span className="float-left mr-1.5 font-display text-5xl font-bold leading-[.8] text-rani">S</span>he binge-watches K-dramas and quotes Shinchan. He plays chess, never misses an F1 race and has backed Federer forever. One loves a cosy night in, the other will try any adventure once. Both are Pilvai purebloods, and somewhere between pizza, Japanese blue rice, long drives and a Virat century, it simply worked.</p>
           </div>
         </Page>
 
@@ -134,7 +134,7 @@ export function MagazineBook() {
             <Kicker>Profile</Kicker>
             <p className="font-display text-[2.1rem] font-bold leading-none">The two of us,<br />in brief</p>
             <dl className="mt-4 space-y-2.5 text-[13.5px]">
-              {[['Comfort watch', 'Hers: Shinchan, any K-drama. His: a good book.'], ['House', 'Hufflepuff × Slytherin. It works.'], ['Favourite dish', 'Japanese blue rice (hers). Vada pav (his).'], ['Jersey', '#18, always.'], ['Roots', 'Gujarati Vaishnavs. Both Pilvai.'], ['His prized shoes', 'White one8s. A gift from her.']].map(([q, a]) => (
+              {[['Comfort watch', 'Hers: Shinchan, any K-drama. His: an F1 race or a good book.'], ['Favourite food', 'Hers: Japanese blue rice. His: Lebanese food, pizza, and a sandwich for comfort.'], ['Sports', 'Virat & #18 for both. Federer & F1 for him.'], ['His kind of fun', 'Chess, long drives, new places, adventure sports. Scuba twice.'], ['House', 'Hufflepuff × Slytherin. It works.'], ['Roots', 'Gujarati Vaishnavs. Both Pilvai.']].map(([q, a]) => (
                 <div key={q} className="border-b border-ink/15 pb-2"><dt className="kicker text-rani">{q}</dt><dd className="mt-0.5 font-display text-[15px] font-bold leading-snug">{a}</dd></div>
               ))}
             </dl>

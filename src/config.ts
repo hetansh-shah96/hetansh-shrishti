@@ -143,9 +143,9 @@ export const PUREBLOOD_QUIZ: { q: string; kind: 'blood' | 'house'; options: { la
 // `scene` picks the illustration, `ms` how long it stays before auto-advancing.
 export const STORY: { scene: 'shrishti' | 'hetansh' | 'houses' | 'montage' | 'date'; caption: string; ms?: number }[] = [
   { scene: 'shrishti', ms: 6200, caption: 'Meet Shrishti: K-drama marathoner, Shinchan’s biggest fan, and best friend to every dog on the street.' },
-  { scene: 'hetansh', ms: 6000, caption: 'Meet Hetansh: automates everything, reads everything, and owns one very special pair of white sneakers.' },
+  { scene: 'hetansh', ms: 6000, caption: 'Meet Hetansh: chess player, F1 fanatic, Federer loyalist, and always up for the next adventure.' },
   { scene: 'houses', ms: 6400, caption: 'A Hufflepuff and a Slytherin? The elders checked the records: both Pilvai Purebloods. Approved.' },
-  { scene: 'montage', ms: 7200, caption: 'Since then: vada pav to Japanese blue rice, beach sunsets, and every Virat century, together.' },
+  { scene: 'montage', ms: 7200, caption: 'Since then: pizza to Japanese blue rice, beach sunsets, long drives, and every Virat century, together.' },
   { scene: 'date', caption: '' },
 ]
 
@@ -219,7 +219,12 @@ export const COUPLE_QUIZ: { q: string; options: string[]; answer: number; reveal
   { q: 'Which Harry Potter house is Hetansh?', options: ['Gryffindor', 'Hufflepuff', 'Ravenclaw', 'Slytherin'], answer: 3 },
   { q: 'Which Harry Potter house is Shrishti?', options: ['Gryffindor', 'Hufflepuff', 'Ravenclaw', 'Slytherin'], answer: 1 },
   { q: 'Whose jersey number do they both love?', options: ['7', '10', '18', '45'], answer: 2, reveal: 'King Kohli, always.' },
-  { q: 'What gift from Shrishti does Hetansh wear all the time?', options: ['A watch', 'White one8 sneakers', 'A bracelet', 'A cap'], answer: 1 },
+  { q: 'Which race will Hetansh never miss?', options: ['MotoGP', 'Formula 1', 'Marathons', 'IPL auctions'], answer: 1 },
+  { q: 'Hetansh’s tennis GOAT, forever?', options: ['Nadal', 'Djokovic', 'Federer', 'Alcaraz'], answer: 2, reveal: 'RF, always.' },
+  { q: 'How many times has Hetansh gone scuba diving?', options: ['Never', 'Once', 'Twice', 'Ten times'], answer: 2 },
+  { q: 'Which cuisine does Hetansh love most?', options: ['Lebanese', 'Italian', 'Chinese', 'Mexican'], answer: 0 },
+  { q: 'Hetansh’s go-to comfort food?', options: ['Sandwich', 'Maggi', 'Khichdi', 'Pav bhaji'], answer: 0 },
+  { q: 'Which board game would Hetansh challenge you to?', options: ['Ludo', 'Carrom', 'Chess', 'Monopoly'], answer: 2 },
   { q: 'Which cartoon is Shrishti’s favourite?', options: ['Doraemon', 'Shinchan', 'Tom & Jerry', 'Pokémon'], answer: 1 },
   { q: 'Where would you most likely find them on a weekend?', options: ['A new restaurant', 'The beach', 'Watching cricket', 'All of the above'], answer: 3 },
   { q: 'Where are both families originally from?', options: ['Pilvai', 'Surat', 'Rajkot', 'Kutch'], answer: 0, reveal: 'Certified Pilvai Purebloods.' },
@@ -238,7 +243,7 @@ export const HUNT_TASKS = [
   { id: 'nose', task: 'Ponkhvu: the moment someone tries to catch the groom’s nose', pts: 40, emoji: '👃' },
   { id: 'food', task: 'Your favourite dish of the day', pts: 10, emoji: '🍛' },
   { id: 'new-friend', task: 'You with someone from the other team you just met', pts: 25, emoji: '🤝' },
-  { id: 'one8', task: 'Hetansh’s white sneakers', pts: 15, emoji: '👟' },
+  { id: 'first-time', task: 'Someone trying something for the very first time', pts: 15, emoji: '🧭' },
   { id: 'jersey18', task: 'Anyone wearing #18 or cricket gear', pts: 30, emoji: '🏏' },
 ]
 export const REACTIONS = ['❤️', '😍', '🎉', '👏', '😂', '😭', '🔥', '💃', '🙏'] as const
@@ -263,7 +268,7 @@ export const BINGO_MOMENTS = [
   'Dhol starts and an uncle jumps in', 'Someone cries at the pheras', 'Groom’s nose caught at Ponkhvu',
   'A kid falls asleep on chairs', 'Someone asks “beta, when is your turn?”', 'Photographer says “one more!”',
   'Jutta chupai negotiations begin', 'Someone dances to Dholida', 'An aunty fixes someone’s dupatta',
-  'Second helping of dessert', 'A selfie with the couple', 'Someone spots Hetansh’s white sneakers',
+  'Second helping of dessert', 'A selfie with the couple', 'Someone talks F1 or Federer with the groom',
   'Garba circle forms out of nowhere', 'Couple feed each other kansar', 'A WhatsApp forward about the wedding',
   'Someone says “in our time…”', 'The bride laughs mid-ritual', 'Group photo with 20+ people',
   'Someone wears #18', 'Kid steals the spotlight on stage',
