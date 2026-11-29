@@ -90,7 +90,6 @@ export const RITUALS = [
   { name: 'Ponkhvu', text: 'The bride’s mother welcomes the groom — and playfully tries to catch his nose. He must stay humble!' },
   { name: 'Hast Melap', text: 'Their hands are joined and tied together — the actual moment of marriage.' },
   { name: 'Mangal Fera', text: 'Four rounds of the sacred fire for Dharma, Artha, Kama & Moksha.' },
-  { name: 'Saptapadi', text: 'Seven steps, seven promises.' },
   { name: 'Kansar', text: 'They feed each other kansar, a sweet — the first meal as a married couple.' },
   { name: 'Aeki Beki', text: 'A ring is hidden in a bowl of water & milk. Whoever finds it first rules the house. Place your bets.' },
 ]

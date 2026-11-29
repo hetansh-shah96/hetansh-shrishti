@@ -32,7 +32,7 @@ function BackCover() {
   return (
     <div className="flex h-full flex-col items-center justify-center p-6 text-center">
       <img src={logoGold} alt="HS" className="mb-2 w-32" />
-      <Kicker light>Until we say “I do”</Kicker>
+      <Kicker light>Until our pheras</Kicker>
       <p className="mt-2 font-display text-[5.5rem] font-bold leading-none text-cream">{c.days}</p>
       <p className="kicker text-cream/60">days · {c.hours} hrs · {c.mins} min</p>
       <div className="mt-3 w-40"><Couple /></div>
