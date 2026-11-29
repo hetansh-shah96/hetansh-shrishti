@@ -55,7 +55,7 @@ function Arm({ x, y, side, skin, sleeve, pose }: { x: number; y: number; side: 1
 export function Hetansh({ pose = 'idle', className, outfit = 'festive', flip }: Props) {
   const festive = outfit === 'festive'
   const cricket = outfit === 'cricket'
-  const kurta = festive ? '#d42a6b' : cricket ? '#1c4fa3' : '#1f2a44' // rani kurta | India #18 jersey | navy tee
+  const kurta = festive ? '#1d2f6a' : cricket ? '#1c4fa3' : '#1f2a44' // deep navy kurta | India #18 jersey | navy tee
   const trim = festive ? '#f2c14e' : cricket ? '#f28c28' : '#3a4a6e'
   const pants = festive ? '#fbf6ee' : cricket ? '#16306b' : '#4a6fa5'
   return (
@@ -76,7 +76,7 @@ export function Hetansh({ pose = 'idle', className, outfit = 'festive', flip }: 
           {[160, 172, 184].map(y => <circle key={y} cx={100} cy={y} r={2.2} fill={trim} />)}
           <path d="M58 236 Q100 246 142 236" stroke={trim} strokeWidth={3} fill="none" />
           {[[76, 200], [124, 206], [84, 224], [116, 226], [100, 214], [80, 172], [122, 178]].map(([x, y]) => (
-            <g key={`${x}${y}`} fill="#f7c6d6"><circle cx={x - 3} cy={y} r={2.4} /><circle cx={x + 3} cy={y} r={2.4} /><circle cx={x} cy={y - 3} r={2.4} /><circle cx={x} cy={y + 3} r={2.4} /><circle cx={x} cy={y} r={1.6} fill={trim} /></g>
+            <g key={`${x}${y}`} fill="#e9d49a"><circle cx={x - 3} cy={y} r={2.4} /><circle cx={x + 3} cy={y} r={2.4} /><circle cx={x} cy={y - 3} r={2.4} /><circle cx={x} cy={y + 3} r={2.4} /><circle cx={x} cy={y} r={1.6} fill={trim} /></g>
           ))}
         </> : <path d="M88 148 L100 162 L112 148" stroke={trim} strokeWidth={3} fill="none" />}
         {cricket && <>
