@@ -8,17 +8,17 @@ import { Card } from '../components/ui'
 import { fetchStatus, useAnnouncements, usePoll } from '../lib/live'
 import { currentPhase, datePhase, dayOfOpen } from '../lib/phase'
 import { Icon } from '../components/Icon'
-import { feature } from '../lib/features'
+import { FEATURES } from '../lib/features'
 import { inviteCode } from '../lib/guest'
 import { getInvite, type Invite } from '../lib/supabase'
 
-// Home = the guest's own status, the magazine front door, then a few next steps. Everything else lives in More.
-const NEXT_EARLY = ['/travel', '/quiz', '/capsule']
-const NEXT_WEEK = ['/live', '/photos', '/bingo', '/hunt']
+// Home = the guest's own status, the magazine front door, then every feature as a tile.
+// Home keeps the tile grid of everything (RSVP has its own card at the top).
+const tiles = FEATURES.filter(f => f.to !== '/rsvp')
 
 export default function Home() {
   const phase = currentPhase()
-  const next = (dayOfOpen() ? NEXT_WEEK : NEXT_EARLY).map(feature)
+  const liveNow = dayOfOpen()
   return (
     <div className="space-y-6 pt-5">
       <MyInvite />
@@ -26,19 +26,18 @@ export default function Home() {
       <MagazineBook />
 
       <section>
-        <h3 className="mb-2 px-1 text-sm font-bold text-maroon">Next up</h3>
-        <ul className="overflow-hidden rounded-3xl border border-line bg-paper">
-          {next.map(f => (
-            <li key={f.to} className="border-t border-line first:border-t-0">
-              <Link to={f.to} className="flex min-h-16 items-center gap-4 px-4 py-3 active:bg-cream">
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-blush/60 text-maroon"><Icon name={f.icon} className="size-[22px]" /></span>
-                <span className="min-w-0 flex-1"><span className="block font-bold">{f.title}</span><span className="block text-sm text-muted">{f.blurb}</span></span>
-                <Icon name="arrow" className="size-5 shrink-0 text-rani" />
+        <h3 className="mb-2 px-1 text-sm font-bold text-maroon">Everything in the app</h3>
+        <div className="grid grid-cols-3 gap-2">
+          {tiles.map((f, i) => (
+            <motion.div key={f.to} className="h-full" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.025, duration: 0.2 }}>
+              <Link to={f.to} className="relative flex h-full min-h-24 flex-col items-center justify-center gap-1.5 rounded-2xl border border-line bg-paper px-1.5 py-3 text-center active:scale-95 active:bg-cream">
+                <span className="grid size-10 place-items-center rounded-xl bg-blush/60 text-maroon"><Icon name={f.icon} className="size-[22px]" /></span>
+                <span className="text-[13px] font-bold leading-tight">{f.short ?? f.title}</span>
+                {f.group === 'day' && !liveNow && <span className="text-xs font-semibold text-muted">from 28 May</span>}
               </Link>
-            </li>
+            </motion.div>
           ))}
-          <li className="border-t border-line"><Link to="/fun" className="flex min-h-12 items-center justify-center px-4 py-3 text-sm font-bold text-rani">See everything in the app</Link></li>
-        </ul>
+        </div>
       </section>
 
       <LiveBanners phase={phase} />

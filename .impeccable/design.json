@@ -1,0 +1,478 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T07:34:13.877392+00:00",
+  "title": "Design System: Hetansh & Shrishti",
+  "extensions": {
+    "colorMeta": {
+      "rani": {
+        "role": "primary",
+        "displayName": "Rani Pink",
+        "canonical": "#c9265f",
+        "tonalRamp": [
+          "#351722",
+          "#5e2137",
+          "#8b274a",
+          "#bc295d",
+          "#d65280",
+          "#db94ad",
+          "#e8cad4",
+          "#f6eef1"
+        ]
+      },
+      "maroon": {
+        "role": "secondary",
+        "displayName": "Kumkum Maroon",
+        "canonical": "#7a1631",
+        "tonalRamp": [
+          "#36171f",
+          "#5f2131",
+          "#8c2642",
+          "#be2850",
+          "#d75175",
+          "#dc93a7",
+          "#e8c9d2",
+          "#f6eef0"
+        ]
+      },
+      "plum": {
+        "role": "secondary",
+        "displayName": "Night Plum",
+        "canonical": "#3b0f3a",
+        "tonalRamp": [
+          "#331933",
+          "#5a2559",
+          "#852e83",
+          "#b333b0",
+          "#cd5acb",
+          "#d798d5",
+          "#e6cce5",
+          "#f6eff6"
+        ]
+      },
+      "plum-2": {
+        "role": "secondary",
+        "displayName": "Plum Two",
+        "canonical": "#5a1752",
+        "tonalRamp": [
+          "#331930",
+          "#5a2554",
+          "#852e7a",
+          "#b333a3",
+          "#cd5ac0",
+          "#d798cf",
+          "#e6cce3",
+          "#f6eff5"
+        ]
+      },
+      "gold": {
+        "role": "tertiary",
+        "displayName": "Foil Gold",
+        "canonical": "#c9a227",
+        "tonalRamp": [
+          "#352e17",
+          "#5e4f22",
+          "#8b7328",
+          "#bc992a",
+          "#d5b653",
+          "#dbca94",
+          "#e8e1ca",
+          "#f6f4ee"
+        ]
+      },
+      "gold-deep": {
+        "role": "tertiary",
+        "displayName": "Antique Gold",
+        "canonical": "#8a6a1f",
+        "tonalRamp": [
+          "#342c18",
+          "#5c4b23",
+          "#886c2b",
+          "#b78e2e",
+          "#d1ad57",
+          "#d9c596",
+          "#e7decb",
+          "#f6f4ef"
+        ]
+      },
+      "marigold": {
+        "role": "tertiary",
+        "displayName": "Marigold",
+        "canonical": "#f2a93b",
+        "tonalRamp": [
+          "#3a2a13",
+          "#674819",
+          "#996619",
+          "#d18614",
+          "#e9a53f",
+          "#e6c18a",
+          "#ecddc5",
+          "#f7f3ed"
+        ]
+      },
+      "leaf": {
+        "role": "tertiary",
+        "displayName": "Leaf",
+        "canonical": "#6a9a5b",
+        "tonalRamp": [
+          "#232c21",
+          "#3a4b34",
+          "#4f6c46",
+          "#648e57",
+          "#87ad7b",
+          "#b1c5aa",
+          "#d6ded3",
+          "#f1f4f1"
+        ]
+      },
+      "blush": {
+        "role": "tertiary",
+        "displayName": "Blush",
+        "canonical": "#f3d6de",
+        "tonalRamp": [
+          "#321a21",
+          "#582735",
+          "#813147",
+          "#ae3858",
+          "#c95f7c",
+          "#d49bab",
+          "#e5cdd3",
+          "#f5eff1"
+        ]
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Cream",
+        "canonical": "#fbf6ee",
+        "tonalRamp": [
+          "#342919",
+          "#5b4624",
+          "#87642c",
+          "#b68230",
+          "#d0a258",
+          "#d8bf97",
+          "#e6dccb",
+          "#f6f3ef"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#fffdf9",
+        "tonalRamp": [
+          "#3c2e10",
+          "#6c4f13",
+          "#a27210",
+          "#df9707",
+          "#f5b433",
+          "#ecc983",
+          "#efe0c3",
+          "#f8f4ec"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#ede3d2",
+        "tonalRamp": [
+          "#30291d",
+          "#53452d",
+          "#79613a",
+          "#a17f45",
+          "#bd9f6a",
+          "#cebda1",
+          "#e2dbcf",
+          "#f5f3f0"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#2a1420",
+        "tonalRamp": [
+          "#2e1e27",
+          "#503041",
+          "#733f5c",
+          "#994c76",
+          "#b67297",
+          "#caa5b9",
+          "#e1d1d9",
+          "#f4f0f2"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Ink Soft",
+        "canonical": "#4a2f3b",
+        "tonalRamp": [
+          "#2b2126",
+          "#4a363f",
+          "#6a4957",
+          "#8b5b70",
+          "#aa7e91",
+          "#c3acb6",
+          "#ded4d8",
+          "#f4f1f2"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#7a6670",
+        "tonalRamp": [
+          "#282426",
+          "#443c40",
+          "#605359",
+          "#7c6973",
+          "#9d8b94",
+          "#bcb3b8",
+          "#dbd7d9",
+          "#f3f2f2"
+        ]
+      },
+      "team-hetansh": {
+        "role": "tertiary",
+        "displayName": "Team Hetansh Green",
+        "canonical": "#1f6b45",
+        "tonalRamp": [
+          "#1a3226",
+          "#275840",
+          "#318259",
+          "#37ae73",
+          "#5fc994",
+          "#9bd5b8",
+          "#cde5d9",
+          "#eff5f2"
+        ]
+      },
+      "team-shrishti": {
+        "role": "tertiary",
+        "displayName": "Team Shrishti Gold",
+        "canonical": "#d4a20f",
+        "tonalRamp": [
+          "#3a3013",
+          "#665319",
+          "#99791a",
+          "#d0a115",
+          "#e8bd40",
+          "#e5ce8a",
+          "#ece2c5",
+          "#f7f5ed"
+        ]
+      },
+      "team-shrishti-ink": {
+        "role": "tertiary",
+        "displayName": "Team Shrishti Ink",
+        "canonical": "#7d5e12",
+        "tonalRamp": [
+          "#372d16",
+          "#614e1e",
+          "#907022",
+          "#c39522",
+          "#dcb24b",
+          "#dfc890",
+          "#e9e0c8",
+          "#f7f4ee"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "One page heading per screen; larger on the invitation and magazine."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Headings inside cards."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraphs and blurbs; inputs at 16px."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, row titles, section labels, sentence case."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Timestamps, tags, (optional). The 12px floor."
+      },
+      "hand": {
+        "displayName": "Hand",
+        "purpose": "Small personal asides only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-lift",
+        "value": "0 18px 40px -28px rgb(59 15 58 / .55)",
+        "purpose": "Standalone cards."
+      }
+    ],
+    "motion": [
+      {
+        "name": "press",
+        "value": "scale(0.95)",
+        "purpose": "Tap feedback on buttons and tiles."
+      },
+      {
+        "name": "enter",
+        "value": "opacity 0→1, y 8px→0, 220ms ease-out",
+        "purpose": "Cards and tiles appearing."
+      },
+      {
+        "name": "sheet",
+        "value": "spring stiffness 280 damping 30",
+        "purpose": "Bottom sheets."
+      },
+      {
+        "name": "tab-line",
+        "value": "spring stiffness 500 damping 35",
+        "purpose": "Active tab indicator sliding."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "iphone-se",
+        "value": "375px"
+      },
+      {
+        "name": "iphone-pro",
+        "value": "402px"
+      },
+      {
+        "name": "iphone-air",
+        "value": "420px"
+      },
+      {
+        "name": "iphone-pro-max",
+        "value": "440px"
+      },
+      {
+        "name": "column-max",
+        "value": "560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one action colour: RSVP, Send, Install, Continue.",
+      "html": "<button class=\"ds-btn-primary\">Send RSVP</button>",
+      "css": ".ds-btn-primary { font-family: var(--font-sans, Manrope, system-ui, sans-serif); display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:12px 20px; border:0; border-radius:9999px; background:var(--color-rani,#c9265f); color:#fff; font-size:14px; font-weight:700; cursor:pointer; transition:background-color .15s, transform .1s; } .ds-btn-primary:hover { background:#b01f53; } .ds-btn-primary:active { transform:scale(.95); } .ds-btn-primary:focus-visible { outline:2px solid var(--color-plum,#3b0f3a); outline-offset:2px; box-shadow:0 0 0 5px var(--color-paper,#fffdf9); }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary actions: Directions, Edit, Not now.",
+      "html": "<button class=\"ds-btn-ghost\">Directions</button>",
+      "css": ".ds-btn-ghost { font-family: var(--font-sans, Manrope, system-ui, sans-serif); display:inline-flex; align-items:center; min-height:44px; padding:12px 20px; border:1px solid rgb(42 20 32 / .2); border-radius:9999px; background:var(--color-paper,#fffdf9); color:var(--color-maroon,#7a1631); font-size:14px; font-weight:700; cursor:pointer; transition:background-color .15s, transform .1s; } .ds-btn-ghost:hover { background:var(--color-cream,#fbf6ee); } .ds-btn-ghost:active { transform:scale(.95); } .ds-btn-ghost:focus-visible { outline:2px solid var(--color-plum,#3b0f3a); outline-offset:2px; }"
+    },
+    {
+      "name": "Disabled Button",
+      "kind": "button",
+      "refersTo": "button-disabled",
+      "description": "Unavailable action: filled grey, never just faded.",
+      "html": "<button class=\"ds-btn-disabled\" disabled>Continue</button>",
+      "css": ".ds-btn-disabled { font-family: var(--font-sans, Manrope, system-ui, sans-serif); min-height:44px; padding:12px 20px; border:0; border-radius:9999px; background:var(--color-line,#ede3d2); color:var(--color-muted,#7a6670); font-size:14px; font-weight:700; cursor:not-allowed; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "16px text so iOS never zooms; visible ink edge; rani on focus.",
+      "html": "<label class=\"ds-field\"><span>Your name</span><input placeholder=\"e.g. Dipti Shah\"></label>",
+      "css": ".ds-field { font-family: var(--font-sans, Manrope, system-ui, sans-serif); display:grid; gap:6px; font-size:13px; font-weight:600; color:var(--color-ink,#2a1420); } .ds-field input { font:inherit; font-size:16px; font-weight:400; padding:12px; border:1px solid rgb(42 20 32 / .28); border-radius:12px; background:var(--color-paper,#fffdf9); color:var(--color-ink,#2a1420); caret-color:var(--color-rani,#c9265f); } .ds-field input:focus { border-color:var(--color-rani,#c9265f); } .ds-field input:focus-visible { outline:2px solid var(--color-plum,#3b0f3a); outline-offset:2px; }"
+    },
+    {
+      "name": "Choice Chip",
+      "kind": "chip",
+      "refersTo": "chip-selected",
+      "description": "Food preference, travelling from: pills, rani when selected.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip ds-on\">Regular veg</button><button class=\"ds-chip\">Jain</button><button class=\"ds-chip\">No onion-garlic</button></div>",
+      "css": ".ds-chips { display:flex; flex-wrap:wrap; gap:8px; } .ds-chip { font-family: var(--font-sans, Manrope, system-ui, sans-serif); min-height:44px; padding:8px 14px; border:1px solid var(--color-line,#ede3d2); border-radius:9999px; background:var(--color-paper,#fffdf9); color:var(--color-ink-soft,#4a2f3b); font-size:14px; font-weight:700; cursor:pointer; } .ds-chip:hover { border-color:rgb(42 20 32 / .3); } .ds-chip.ds-on { background:var(--color-rani,#c9265f); border-color:transparent; color:#fff; } .ds-chip:focus-visible { outline:2px solid var(--color-plum,#3b0f3a); outline-offset:2px; }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Paper on cream, 24px corners, line border, soft plum lift.",
+      "html": "<section class=\"ds-card\"><h3>Good to know</h3><p>Pure vegetarian. Tell us about Jain needs in your RSVP.</p></section>",
+      "css": ".ds-card { font-family: var(--font-sans, Manrope, system-ui, sans-serif); padding:20px; border:1px solid var(--color-line,#ede3d2); border-radius:24px; background:var(--color-paper,#fffdf9); box-shadow:0 18px 40px -28px rgb(59 15 58 / .55); color:var(--color-ink,#2a1420); } .ds-card h3 { margin:0 0 6px; font-family:var(--font-display,'Bodoni Moda',Georgia,serif); font-size:1.5rem; font-weight:700; } .ds-card p { margin:0; font-size:15px; line-height:1.5; color:var(--color-ink-soft,#4a2f3b); }"
+    },
+    {
+      "name": "Feature Tile",
+      "kind": "custom",
+      "refersTo": "icon-tile",
+      "description": "Home grid: every feature as a tile, three per row.",
+      "html": "<div class=\"ds-tiles\"><a class=\"ds-tile\" href=\"#\"><span class=\"ds-ico\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 16l1.5-5h11l1.5 5M5 16h14v3H5zM7 19v2M17 19v2\"/></svg></span>Travel desk</a><a class=\"ds-tile\" href=\"#\"><span class=\"ds-ico\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z\"/></svg></span>Couple quiz</a><a class=\"ds-tile\" href=\"#\"><span class=\"ds-ico\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z\"/></svg></span>Bingo<small>from 28 May</small></a></div>",
+      "css": ".ds-tiles { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; max-width:360px; } .ds-tile { font-family: var(--font-sans, Manrope, system-ui, sans-serif); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; min-height:96px; padding:12px 6px; border:1px solid var(--color-line,#ede3d2); border-radius:16px; background:var(--color-paper,#fffdf9); color:var(--color-ink,#2a1420); font-size:13px; font-weight:700; text-align:center; text-decoration:none; transition:transform .1s, background-color .15s; } .ds-tile:hover { background:var(--color-cream,#fbf6ee); } .ds-tile:active { transform:scale(.95); } .ds-tile:focus-visible { outline:2px solid var(--color-plum,#3b0f3a); outline-offset:2px; } .ds-ico { display:grid; place-items:center; width:40px; height:40px; border-radius:12px; background:rgb(243 214 222 / .6); color:var(--color-maroon,#7a1631); } .ds-ico svg { width:22px; height:22px; } .ds-tile small { font-size:12px; font-weight:600; color:var(--color-muted,#7a6670); }"
+    },
+    {
+      "name": "Tab Bar",
+      "kind": "nav",
+      "refersTo": "list-row",
+      "description": "Five tabs, line icons, rani line under the active one.",
+      "html": "<nav class=\"ds-tabs\"><a class=\"ds-on\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 11l8-7 8 7v9h-5v-6H9v6H4z\"/></svg>Home</a><a href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 6h16v14H4zM4 10h16M8 3v5M16 3v5\"/></svg>Schedule</a><a href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 6h18v12H3zM3 7l9 6 9-6\"/></svg>RSVP</a><a href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v11H9l-5 4z\"/></svg>Chat</a><a href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 6h16M4 12h16M4 18h16\"/></svg>More</a></nav>",
+      "css": ".ds-tabs { font-family: var(--font-sans, Manrope, system-ui, sans-serif); display:flex; max-width:402px; border-top:1px solid rgb(42 20 32 / .15); background:rgb(255 253 249 / .95); } .ds-tabs a { position:relative; flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; padding:10px 0 8px; font-size:12px; font-weight:700; color:var(--color-muted,#7a6670); text-decoration:none; } .ds-tabs svg { width:24px; height:24px; } .ds-tabs a.ds-on { color:var(--color-ink,#2a1420); } .ds-tabs a.ds-on::before { content:''; position:absolute; top:0; left:20px; right:20px; height:3px; background:var(--color-rani,#c9265f); } .ds-tabs a:hover { color:var(--color-ink,#2a1420); } .ds-tabs a:focus-visible { outline:2px solid var(--color-plum,#3b0f3a); outline-offset:-2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Wedding Card",
+    "overview": "The app is a printed Gujarati wedding card brought to life on a phone. Cream paper, plum and rani ink, and gold foil saved for the ceremonial moments. The guests range from teenage cousins to grandparents reading on an older iPhone in bright sun, so the everyday screens (Schedule, RSVP, Travel, More, Chat) are calm and clear: one heading, plain sentences, generous tap targets, and nothing moving behind the text.\n\nThe celebration lives in specific places, not everywhere. The opening invitation, the story replay, the magazine cover on Home, and the wedding-day screens get the night sky, the petals, the gold \"&\" and the cartoon couple. Everywhere else the card stays quiet so those moments land.\n\nThis is a phone app first. It runs in a 560px column, installs to the home screen, and respects the iPhone notch and home indicator.",
+    "keyCharacteristics": [
+      "Cream paper ground, plum-tinted ink, a single rani accent for action",
+      "Bodoni Moda headlines over Manrope body text",
+      "Line icons for navigation and features; emoji only as content or play",
+      "Sentence-case labels; no spaced-out capitals on everyday screens",
+      "Festivity concentrated in the invitation, story and wedding-day moments"
+    ],
+    "rules": [
+      {
+        "name": "The One Ink Rule",
+        "body": "Rani is the only colour that means \"tap here\". Gold decorates; it never marks an action.",
+        "section": "colors"
+      },
+      {
+        "name": "The Foil Rule",
+        "body": "Gold-on-cream text is decoration, not information. Anything a guest must read in gold uses Antique Gold (#8a6a1f) or darker.",
+        "section": "colors"
+      },
+      {
+        "name": "The Twelve-Pixel Floor",
+        "body": "No text below 12px, anywhere a guest reads it.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence-Case Rule",
+        "body": "Labels are sentence case and untracked. Spaced-out capitals belong only to the magazine cover and invitation masthead.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Box-in-Box Rule",
+        "body": "A card never holds another filled box. Inside a card, group with dividers and spacing.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use rani (#c9265f) for every primary action and nothing decorative.",
+      "Do use the shared line icons (24px, 1.8 stroke) for navigation, features and buttons.",
+      "Do keep emoji to content and play: chat messages, team badges, quiz answers, house results.",
+      "Do keep text at 12px or larger, inputs at 16px, and tap targets at 44px or larger.",
+      "Do save the night sky, petals, gold \"&\" and cartoons for the invitation, story, magazine and wedding-day moments.",
+      "Do keep sparkles in the outer margins, never behind text.",
+      "Do add safe-area insets to anything fixed to the top or bottom."
+    ],
+    "donts": [
+      "Don't use emoji as icons on everyday screens.",
+      "Don't use spaced-out uppercase eyebrow labels above headings on app screens.",
+      "Don't put a filled box inside a card.",
+      "Don't set readable text in Foil Gold (#c9a227) or Team Shrishti gold (#d4a20f) on cream.",
+      "Don't show disabled controls as faded opacity alone.",
+      "Don't brand anything \"Shah²\".",
+      "Don't use the Caveat hand font for anything a guest must read to act."
+    ]
+  }
+}
