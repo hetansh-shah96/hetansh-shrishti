@@ -82,7 +82,7 @@ function ChatRoom({ guest }: { guest: Guest }) {
             {msgs && !msgs.length && <p className="py-10 text-center text-sm text-muted">Be the first to say something 👋</p>}
             <div ref={bottom} />
           </div>
-          <form onSubmit={send} className="fixed inset-x-0 bottom-[68px] z-20 flex justify-center bg-[linear-gradient(transparent,var(--color-cream)_35%)] px-4 pb-2 pt-6">
+          <form onSubmit={send} className="fixed inset-x-0 bottom-[calc(68px+env(safe-area-inset-bottom))] z-20 flex justify-center bg-[linear-gradient(transparent,var(--color-cream)_35%)] px-4 pb-2 pt-6">
             <div className="flex w-full max-w-[528px] gap-2">
               <input id="chat-input" value={text} onChange={e => setText(e.target.value)} maxLength={1000} placeholder={`Message #${channel}`}
                 className="min-w-0 flex-1 rounded-full border border-line bg-white px-4 py-3 text-[15px] outline-none focus:border-rani" />

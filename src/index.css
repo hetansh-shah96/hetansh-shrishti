@@ -83,3 +83,14 @@ body {
   @keyframes bloom { from { filter: grayscale(1) contrast(1.04); } to { filter: grayscale(0) contrast(1); } }
 }
 @media (prefers-reduced-motion: reduce) { .bloom, .bloom-scroll { filter: none; animation: none; } }
+
+/* ---------- iPhone (iOS 17–26) fit & feel ---------- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { overflow-x: clip; }
+/* iOS zooms into any field under 16px and never zooms back — that was the "stretched" look. */
+input, textarea, select { font-size: max(16px, 1em) !important; }
+/* no double-tap zoom delay on buttons and links */
+a, button, [role="button"], label, summary { touch-action: manipulation; }
+img { -webkit-touch-callout: none; }
+/* Installed app: paint the status-bar area like Android does (dark bar, white clock), content starts below it. */
+.status-bar { position: fixed; inset: 0 0 auto 0; height: env(safe-area-inset-top, 0px); background: #0f0e0e; z-index: 100; pointer-events: none; }

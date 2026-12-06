@@ -108,7 +108,7 @@ function Lightbox({ photo, onClose }: { photo: Photo; guest: Guest; onClose: (ch
     toast('Removed. Ask Hetansh or Shrishti if you need it back'); onClose(true)
   }
   return (
-    <motion.div className="fixed inset-0 z-[70] flex flex-col bg-black/95 text-white" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+    <motion.div className="fixed inset-0 z-[70] flex flex-col bg-black/95 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-white" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
       <div className="flex items-center justify-between p-4">
         <p className="text-sm"><b>{photo.name ?? 'Guest'}</b> {photo.team && TEAMS[photo.team].emoji} <span className="text-white/60">· {photo.album}</span></p>
         <button onClick={() => onClose(liked !== photo.liked)} className="rounded-full bg-white/15 px-3 py-1 text-sm font-bold" aria-label="Close">✕</button>

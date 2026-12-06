@@ -5,6 +5,7 @@ import { ErrorBoundary } from './components/ErrorBoundary'
 import { HashRouter, Navigate, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { ToastProvider } from './components/ui'
 import { OfflineBanner } from './components/OfflineBanner'
+import { InstallPrompt } from './components/InstallPrompt'
 import { StoryPlayer } from './components/Story'
 import Intro, { INTRO_KEY } from './pages/Intro'
 import Home from './pages/Home'
@@ -82,7 +83,7 @@ function Shell() {
   return (
     <>
       <AnimatePresence mode="wait">
-        <motion.main key={loc.pathname} className={fullscreen ? '' : 'paper relative z-10 mx-auto min-h-dvh max-w-[560px] px-4 pb-28'}
+        <motion.main key={loc.pathname} className={fullscreen ? '' : 'paper relative z-10 mx-auto min-h-dvh max-w-[560px] px-4 pt-[env(safe-area-inset-top)] pb-[calc(7rem+env(safe-area-inset-bottom))]'}
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}
           onAnimationStart={() => window.scrollTo({ top: 0 })}>
           <ErrorBoundary resetKey={loc.pathname}><Suspense fallback={<p className="pt-24 text-center font-display text-2xl text-ink">Loading…</p>}>
@@ -122,6 +123,8 @@ function Shell() {
         </motion.main>
       </AnimatePresence>
       {!fullscreen && loc.pathname !== '/host' && <TabBar />}
+      {!fullscreen && !loc.pathname.startsWith('/host') && !loc.pathname.startsWith('/checkin') && <InstallPrompt />}
+      <div className="status-bar" aria-hidden />
       <OfflineBanner />
     </>
   )

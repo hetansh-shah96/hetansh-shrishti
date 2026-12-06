@@ -114,7 +114,7 @@ function Tree() {
       {createPortal(<AnimatePresence>
         {open && (
           <motion.div className="fixed inset-0 z-[60] flex items-end justify-center bg-plum/60" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(null)}>
-            <motion.div className="w-full max-w-[560px] rounded-t-3xl bg-cream p-6 pb-10 text-center" initial={{ y: 300 }} animate={{ y: 0 }} exit={{ y: 300 }} transition={{ type: 'spring', stiffness: 260, damping: 28 }} onClick={e => e.stopPropagation()}>
+            <motion.div className="w-full max-w-[560px] rounded-t-3xl bg-cream p-6 pb-[calc(2.5rem+env(safe-area-inset-bottom))] text-center" initial={{ y: 300 }} animate={{ y: 0 }} exit={{ y: 300 }} transition={{ type: 'spring', stiffness: 260, damping: 28 }} onClick={e => e.stopPropagation()}>
               <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-line" />
               <Avatar p={open} side={side} />
               <h3 className="mt-3 font-display text-3xl font-bold">{open.name}</h3>

@@ -77,7 +77,7 @@ export function StoryPlayer({ onDone }: { onDone: () => void }) {
 
   const Scene = slide.scene === 'date' ? null : SCENES[slide.scene]
   return (
-    <div className="fixed inset-0 z-40 flex justify-center bg-plum">
+    <div className="fixed inset-0 z-40 flex justify-center bg-plum pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
       <div className="relative h-full w-full max-w-[480px] overflow-hidden">
         <AnimatePresence mode="wait">
           <motion.div key={shown} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>

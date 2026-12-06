@@ -17,7 +17,7 @@ export function AddToCalendar({ className = '', label = '📅 Save to my calenda
         <AnimatePresence>
           {open && (
             <motion.div className="fixed inset-0 z-[70] flex items-end justify-center bg-plum/60" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)}>
-              <motion.div role="dialog" aria-label="Save to calendar" className="w-full max-w-[560px] rounded-t-3xl bg-cream p-6 pb-10 text-ink"
+              <motion.div role="dialog" aria-label="Save to calendar" className="w-full max-w-[560px] rounded-t-3xl bg-cream p-6 pb-[calc(2.5rem+env(safe-area-inset-bottom))] text-ink"
                 initial={{ y: 320 }} animate={{ y: 0 }} exit={{ y: 320 }} transition={{ type: 'spring', stiffness: 260, damping: 28 }} onClick={e => e.stopPropagation()}>
                 <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-line" />
                 <p className="text-center text-[11px] font-bold uppercase tracking-[.24em] text-gold-deep">Save the dates</p>

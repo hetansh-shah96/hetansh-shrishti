@@ -33,7 +33,7 @@ export default function Intro({ next = '/home' }: { next?: string }) {
   const line = (delay: number) => ({ initial: { opacity: 0, y: 10, filter: 'blur(4px)' }, animate: { opacity: 1, y: 0, filter: 'blur(0px)' }, transition: { delay, duration: 0.6 } })
 
   return (
-    <div className="night fixed inset-0 flex flex-col items-center justify-center overflow-hidden px-5 text-center text-cream">
+    <div className="night fixed inset-0 flex flex-col items-center justify-center overflow-hidden px-5 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-center text-cream">
       <Sparkles count={22} />
       <AnimatePresence>
         {!open && (

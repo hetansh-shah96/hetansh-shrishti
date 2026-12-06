@@ -2,6 +2,7 @@ import { motion } from 'motion/react'
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { TEAMS, type Team } from '../config'
 import { inviteCode, useGuest, type Guest } from '../lib/guest'
+import { getInvite } from '../lib/supabase'
 import { Btn, Card, Eyebrow, useToast } from './ui'
 import { Hetansh, Shrishti } from './Characters'
 
@@ -12,16 +13,11 @@ export function JoinGate({ children, why }: { children: (g: Guest) => ReactNode;
   const [name, setName] = useState('')
   const [team, setTeam] = useState<Team | null>(null)
   const [busy, setBusy] = useState(false)
+  const [, setCodeSaved] = useState(false)
 
   if (guest === undefined) return <p className="pt-20 text-center font-hand text-2xl text-rani">One moment…</p>
   if (guest) return <>{children(guest)}</>
-  if (!inviteCode()) return (
-    <Card className="mt-10 text-center">
-      <div className="text-4xl">💌</div>
-      <p className="mt-2 font-bold">Open your personal invite link first</p>
-      <p className="mt-1 text-sm text-muted">{why} works from the link we sent you on WhatsApp. Tap it once on this phone, then come back.</p>
-    </Card>
-  )
+  if (!inviteCode()) return <InviteCodeEntry why={why} onDone={() => setCodeSaved(true)} />
 
   async function submit(e: FormEvent) {
     e.preventDefault()
@@ -52,5 +48,50 @@ export function JoinGate({ children, why }: { children: (g: Guest) => ReactNode;
         <Btn type="submit" disabled={busy || !name.trim()} className="mt-5 w-full">{busy ? 'Joining…' : 'Let’s go'}</Btn>
       </Card>
     </motion.form>
+  )
+}
+
+/** Pull the code out of a pasted invite link (…/#/i/abc123) or take a bare code. */
+const parseInviteCode = (text: string) => (/\/i\/([A-Za-z0-9_-]+)/.exec(text)?.[1] ?? text.trim()).toLowerCase()
+
+/**
+ * Shown when this phone has no invite yet. Common on iPhone: an app added to the Home Screen
+ * starts with empty storage, so it doesn't know the invite link that was opened in Safari.
+ */
+export function InviteCodeEntry({ why, onDone }: { why: string; onDone: () => void }) {
+  const toast = useToast()
+  const [text, setText] = useState('')
+  const [busy, setBusy] = useState(false)
+  async function save(e: FormEvent) {
+    e.preventDefault()
+    const code = parseInviteCode(text)
+    if (!code) return
+    setBusy(true)
+    try {
+      const inv = await getInvite(code)
+      if (!inv) { toast('That code didn’t match. Check the link from WhatsApp 🙂'); setBusy(false); return }
+      localStorage.setItem('hs-invite', code)
+      toast(`Kem cho, ${inv.display_name}! 🙏`)
+      onDone()
+    } catch { toast('Could not check the code, please try again') }
+    setBusy(false)
+  }
+  async function paste() {
+    try { setText(await navigator.clipboard.readText()) } catch { toast('Long-press the box and tap Paste') }
+  }
+  return (
+    <form onSubmit={save} className="pt-10">
+      <Card className="text-center">
+        <div className="text-4xl">💌</div>
+        <p className="mt-2 font-bold">Add your invite once</p>
+        <p className="mt-1 text-sm text-muted">{why} needs your personal invite. Paste the link we sent you on WhatsApp (or just the code at the end of it).</p>
+        <div className="mt-4 flex gap-2">
+          <input aria-label="Invite link or code" value={text} onChange={e => setText(e.target.value)} placeholder="Invite link or code" autoCapitalize="none" autoCorrect="off"
+            className="min-w-0 flex-1 rounded-xl border border-line bg-white px-3 py-3 outline-none focus:border-rani" />
+          <button type="button" onClick={paste} className="shrink-0 rounded-xl border border-line px-3 font-bold">Paste</button>
+        </div>
+        <Btn type="submit" disabled={busy || !text.trim()} className="mt-3 w-full">{busy ? 'Checking…' : 'Continue'}</Btn>
+      </Card>
+    </form>
   )
 }

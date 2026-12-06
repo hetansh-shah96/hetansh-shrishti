@@ -115,7 +115,7 @@ export function Toast({ msg }: { msg: string | null }) {
     <AnimatePresence>
       {msg && (
         <motion.div initial={{ y: 30, opacity: 0, x: '-50%' }} animate={{ y: 0, opacity: 1, x: '-50%' }} exit={{ y: 30, opacity: 0, x: '-50%' }}
-          className="fixed bottom-24 left-1/2 z-50 max-w-[90vw] rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-white shadow-xl" role="status">
+          className="fixed bottom-[calc(6rem+env(safe-area-inset-bottom))] left-1/2 z-50 max-w-[90vw] rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-white shadow-xl" role="status">
           {msg}
         </motion.div>
       )}

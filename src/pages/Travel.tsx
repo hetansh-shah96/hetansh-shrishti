@@ -2,6 +2,7 @@ import { motion, AnimatePresence } from 'motion/react'
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
 import { STAYS, TRAVEL_TIPS } from '../config'
 import { Btn, Card, Eyebrow, H2, LockedPage, useToast } from '../components/ui'
+import { InviteCodeEntry } from '../components/JoinGate'
 import { fmtDate, isUnlocked, phaseInfo } from '../lib/phase'
 import { sb } from '../lib/supabase'
 
@@ -66,10 +67,10 @@ function TravelDesk() {
       <div><Eyebrow>Travel desk</Eyebrow><H2>Getting to Mumbai</H2>
         <p className="mt-1 text-sm text-muted">Tell us how you’re arriving. We’ll plan pickups, and you can find cab buddies.</p></div>
 
-      {err ? (
+      {err === 'noinvite' ? <InviteCodeEntry why="The travel desk" onDone={() => location.reload()} /> : err ? (
         <Card className="text-center">
           <div className="text-4xl">💌</div>
-          <p className="mt-2 font-bold">{err === 'noinvite' ? 'Open your personal invite link first' : 'We couldn’t find your invite'}</p>
+          <p className="mt-2 font-bold">We couldn’t find your invite</p>
           <p className="mt-1 text-sm text-muted">The travel desk works from the personal link we sent you on WhatsApp. Tap it once on this phone and come back here.</p>
         </Card>
       ) : !data ? <p className="py-10 text-center font-hand text-2xl text-rani">Checking the arrivals board…</p> : <>

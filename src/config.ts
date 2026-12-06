@@ -39,7 +39,7 @@ export const VENUES = {
     address: '2nd Floor, Evershine Mall, Chincholi Bunder, New Link Road, Malad West, Mumbai 400064',
     phone: '08062463418',
     maps: "https://www.google.com/maps/search/?api=1&query=Flag's+Banquet+Evershine+Mall+Malad+West+Mumbai",
-    embed: 'https://maps.google.com/maps?q=Evershine+Mall+Malad+West+Mumbai&z=15&output=embed',
+    embed: 'https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1sFlag%27s+Banquet+Evershine+Mall+Malad+West+Mumbai!6i16',
     notes: ['Wedding evening: hall from 5 PM, wrapping up by 11 PM', 'Pillarless, centrally air-conditioned ballroom', 'Pure vegetarian catering', 'Parking: details coming soon'],
   },
   hall: {
@@ -48,7 +48,7 @@ export const VENUES = {
     address: 'Hall, Kalpataru Towers, Akurli Road, Mumbai',
     phone: '',
     maps: 'https://www.google.com/maps/search/?api=1&query=Kalpataru+Towers+Akurli+Road+Mumbai',
-    embed: 'https://maps.google.com/maps?q=Kalpataru+Towers+Akurli+Road+Mumbai&z=15&output=embed',
+    embed: 'https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1sKalpataru+Towers+Akurli+Road+Mumbai!6i16',
     notes: ['Mameru, Mehendi & DJ Night on 28 May are here.'],
   },
 } as const

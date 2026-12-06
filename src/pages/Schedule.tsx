@@ -1,5 +1,7 @@
 import { motion } from 'motion/react'
-import { DAYS, EVENTS, RITUALS, VENUES } from '../config'
+import { useState } from 'react'
+import { isIOS } from '../lib/install'
+import { DAYS, EVENTS, RITUALS, VENUES, type VenueId } from '../config'
 import { AddToCalendar } from '../components/AddToCalendar'
 import { googleCalendarUrl } from '../lib/calendar'
 import { useOnline } from '../lib/online'
@@ -61,19 +63,7 @@ export default function Schedule() {
         )
       })}
 
-      <Card>
-        <Eyebrow>The venue</Eyebrow>
-        <h3 className="mt-1 font-display text-2xl font-bold">{VENUES.flags.name}</h3>
-        <p className="text-sm text-muted">{VENUES.flags.address}</p>
-        <ul className="mt-3 space-y-1 text-sm">{VENUES.flags.notes.map(n => <li key={n}>✦ {n}</li>)}</ul>
-        {online
-          ? <iframe title="Map to Flag's Banquet" src={VENUES.flags.embed} loading="lazy" className="mt-4 h-56 w-full rounded-2xl border border-line" />
-          : <div className="mt-4 rounded-2xl border border-dashed border-line bg-cream p-4 text-sm"><p className="font-bold">📶 Map needs signal</p><p className="mt-1 text-muted">Show this address to your driver: {VENUES.flags.address}</p></div>}
-        <div className="mt-3 flex gap-2">
-          <Btn href={VENUES.flags.maps}>Open in Maps</Btn>
-          <Btn variant="ghost" href={`tel:${VENUES.flags.phone}`}>📞 Venue</Btn>
-        </div>
-      </Card>
+      <VenueMap online={online} />
 
       <Card>
         <Eyebrow>New to Gujarati weddings?</Eyebrow>
@@ -94,5 +84,41 @@ export default function Schedule() {
         )}
       </Card>
     </div>
+  )
+}
+
+/** Venue card with a Flag's / Kalpataru toggle. Uses Apple Maps on iPhone, Google Maps elsewhere. */
+function VenueMap({ online }: { online: boolean }) {
+  const [id, setId] = useState<VenueId>('flags')
+  const v = VENUES[id]
+  const apple = `https://maps.apple.com/?q=${encodeURIComponent(v.name)}&address=${encodeURIComponent(v.address)}`
+  return (
+    <Card>
+      <Eyebrow>The venues</Eyebrow>
+      <div role="tablist" aria-label="Choose venue" className="mt-2 grid grid-cols-2 gap-1 rounded-full bg-line/70 p-1">
+        {(['flags', 'hall'] as VenueId[]).map(k => (
+          <button key={k} role="tab" aria-selected={id === k} onClick={() => setId(k)}
+            className={`relative rounded-full px-3 py-2.5 text-sm font-bold ${id === k ? 'text-white' : 'text-ink-soft'}`}>
+            {id === k && <motion.span layoutId="venue-pill" className="absolute inset-0 rounded-full bg-rani" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
+            <span className="relative">{k === 'flags' ? '29 May · Flag’s' : '28 May · Kalpataru'}</span>
+          </button>
+        ))}
+      </div>
+      <h3 className="mt-4 font-display text-2xl font-bold">{v.name}</h3>
+      <p className="text-sm text-muted">{v.address}</p>
+      <ul className="mt-3 space-y-1 text-sm">{v.notes.map(n => <li key={n}>✦ {n}</li>)}</ul>
+      {online
+        ? <div className="mt-4 overflow-hidden rounded-2xl border border-line bg-cream" style={{ aspectRatio: '4 / 3' }}>
+            <iframe key={id} title={`Map to ${v.name}`} src={v.embed} className="block size-full border-0" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+          </div>
+        : <div className="mt-4 rounded-2xl border border-dashed border-line bg-cream p-4 text-sm"><p className="font-bold">📶 Map needs signal</p><p className="mt-1 text-muted">Show this address to your driver: {v.address}</p></div>}
+      <div className="mt-3 flex flex-wrap gap-2">
+        {isIOS() ? <>
+          <Btn href={apple}>Open in Apple Maps</Btn>
+          <Btn variant="ghost" href={v.maps}>Google Maps</Btn>
+        </> : <Btn href={v.maps}>Open in Maps</Btn>}
+        {v.phone && <Btn variant="ghost" href={`tel:${v.phone}`}>📞 Venue</Btn>}
+      </div>
+    </Card>
   )
 }

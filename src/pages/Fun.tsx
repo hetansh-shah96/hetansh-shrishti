@@ -4,6 +4,7 @@ import { Eyebrow, H2 } from '../components/ui'
 import { TeamScore } from '../components/TeamScore'
 import { currentPhase, fmtDate, phaseInfo } from '../lib/phase'
 import type { PhaseId } from '../config'
+import { isStandalone, openInstall } from '../lib/install'
 
 const ITEMS: { to?: string; emoji: string; title: string; blurb: string; phase: PhaseId }[] = [
   { to: '/pureblood', emoji: '🧪', title: 'Pilvai Pureblood test', blurb: 'Find your blood status and snack house', phase: 1 },
@@ -24,6 +25,13 @@ export default function Fun() {
   return (
     <div className="space-y-5 pt-6">
       <div><Eyebrow>Everything in the app</Eyebrow><H2>More</H2></div>
+      {!isStandalone() && (
+        <button onClick={openInstall} className="flex w-full items-center gap-4 rounded-3xl bg-ink p-4 text-left text-cream">
+          <img src={`${import.meta.env.BASE_URL}icon-192.png`} alt="" className="size-14 shrink-0 rounded-2xl" />
+          <span className="min-w-0 flex-1"><span className="block font-bold">Install the app</span><span className="block text-sm text-cream/70">Home screen, full-screen, live alerts</span></span>
+          <span className="rounded-full bg-rani px-4 py-2 text-sm font-bold">Install</span>
+        </button>
+      )}
       {phase >= 3 && <TeamScore />}
       <div className="grid gap-3">
         {ITEMS.map((it, i) => {
