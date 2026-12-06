@@ -7,14 +7,16 @@ import logoGold from '../assets/logo-gold.png'
 export function Sparkles({ count = 14, color = '#f2c14e', seed = 1 }: { count?: number; color?: string; seed?: number }) {
   const dots = useMemo(() => Array.from({ length: count }, (_, i) => {
     const r = (n: number) => ((Math.sin(seed * 999 + i * 77.7 + n) + 1) / 2)
-    return { x: r(1) * 100, y: r(2) * 100, s: 8 + r(3) * 14, d: r(4) * 3, kind: i % 3 }
+    // Keep to the outer 11% on each side so nothing twinkles over text.
+    const edge = r(1) * 11
+    return { x: i % 2 ? edge : 100 - edge - 4, y: r(2) * 92, s: 8 + r(3) * 12, d: r(4) * 3, kind: i % 3 }
   }), [count, seed])
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
       {dots.map((d, i) => (
         <motion.svg key={i} viewBox="0 0 20 20" width={d.s} height={d.s} className="absolute"
           style={{ left: `${d.x}%`, top: `${d.y}%` }}
-          animate={{ scale: [0.6, 1.1, 0.6], opacity: [0.3, 1, 0.3], rotate: [0, 20, 0] }}
+          animate={{ scale: [0.6, 1.1, 0.6], opacity: [0.25, 0.85, 0.25], rotate: [0, 20, 0] }}
           transition={{ duration: 2.6, repeat: Infinity, delay: d.d }}>
           {d.kind === 0 && <path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z" fill={color} />}
           {d.kind === 1 && <path d="M10 17 C2 11 2 5 6 4 C8 3.5 9.5 5 10 6 C10.5 5 12 3.5 14 4 C18 5 18 11 10 17 Z" fill="none" stroke={color} strokeWidth={1.8} />}
@@ -103,7 +105,7 @@ export function Countdown({ dark = false }: { dark?: boolean }) {
             <motion.b key={v} initial={{ y: -14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 14, opacity: 0 }}
               className={`block font-display text-3xl tabular-nums ${dark ? 'text-gold' : 'text-maroon'}`}>{v}</motion.b>
           </AnimatePresence>
-          <span className={`text-[10px] font-bold uppercase tracking-[.18em] ${dark ? 'text-white/60' : 'text-muted'}`}>{l}</span>
+          <span className={`text-xs font-semibold ${dark ? 'text-white/60' : 'text-muted'}`}>{l}</span>
         </div>
       ))}
     </div>

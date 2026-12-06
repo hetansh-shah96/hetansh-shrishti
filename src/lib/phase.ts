@@ -23,3 +23,5 @@ export const isUnlocked = (id: PhaseId) => currentPhase() >= id
 export const phaseInfo = (id: PhaseId) => PHASES.find(p => p.id === id)!
 export const fmtDate = (iso: string) =>
   new Date(iso + 'T00:00:00+05:30').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+/** Day-of features (live tracker, bingo, hunt) only come alive in wedding week, even when everything else is open early. */
+export const dayOfOpen = () => datePhase() >= 4 || isPreview()

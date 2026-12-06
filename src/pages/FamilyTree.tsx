@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { createPortal } from 'react-dom'
 import { FAMILY_TREE, type Person } from '../config'
 import { Hetansh, Shrishti } from '../components/Characters'
-import { Card, Eyebrow, H2, LockedPage } from '../components/ui'
+import { Card, Eyebrow, H2, LockedPage, H3 } from '../components/ui'
 import { fmtDate, isUnlocked, phaseInfo } from '../lib/phase'
 
 type Side = 'groom' | 'bride'
@@ -24,7 +24,7 @@ function PersonCard({ p, side, onOpen }: { p: Person; side: Side; onOpen: (p: Pe
       className={`w-[4.5rem] rounded-2xl border px-1 pb-1.5 pt-2 text-center ${p.me ? 'border-gold bg-paper shadow-[0_10px_24px_-12px_rgba(201,162,39,.8)]' : 'border-line bg-paper'}`}>
       <Avatar p={p} side={side} />
       <p className="mt-1 truncate text-[12px] font-bold leading-tight">{p.name}</p>
-      <p className="truncate text-[10px] font-semibold text-gold-deep">{p.term}</p>
+      <p className="truncate text-xs font-semibold text-gold-deep">{p.term}</p>
     </motion.button>
   )
 }
@@ -54,7 +54,7 @@ function Tree() {
 
   return (
     <div className="space-y-5 pt-6">
-      <div><Eyebrow>Who’s who</Eyebrow><H2>Two Shah families, one big tree</H2>
+      <div><H2>Two Shah families, one big tree</H2>
         <p className="mt-1 text-sm text-muted">Tap anyone to see who they are, and what to call them in Gujarati.</p></div>
 
       <div className="relative grid grid-cols-2 rounded-full border border-line bg-paper p-1">
@@ -73,7 +73,7 @@ function Tree() {
               {rows.map((groups, g) => (
                 <div key={g} className="flex w-full flex-col items-center">
                   {g > 0 && <motion.div className="h-6 w-0.5 bg-gold" initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ delay: g * 0.25 }} style={{ originY: 0 }} />}
-                  <p className="mb-2 text-[10px] font-extrabold uppercase tracking-[.2em] text-muted">{GEN_LABEL[g]}</p>
+                  <p className="mb-2 text-sm font-bold text-muted">{GEN_LABEL[g]}</p>
                   <div className="flex flex-wrap justify-center gap-x-3 gap-y-3">
                     {groups.map((grp, i) => (
                       <motion.div key={grp[0].id} className="flex items-center gap-0.5" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: g * 0.25 + i * 0.06 }}>
@@ -101,7 +101,7 @@ function Tree() {
       </Card>
 
       <Card>
-        <Eyebrow>Gujarati relations, decoded</Eyebrow>
+        <H3>Gujarati relations, decoded</H3>
         <div className="mt-3 grid grid-cols-2 gap-2 text-sm">
           {[['Kaka / Kaki', 'father’s brother / his wife'], ['Foi / Fuva', 'father’s sister / her husband'], ['Mama / Mami', 'mother’s brother / his wife'],
             ['Masi / Masa', 'mother’s sister / her husband'], ['Dada / Dadi', 'father’s parents'], ['Nana / Nani', 'mother’s parents'],

@@ -1,9 +1,10 @@
 import { motion, AnimatePresence } from 'motion/react'
+import { Icon } from '../components/Icon'
 import { useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { ALBUMS, TEAMS, type Team } from '../config'
 import { JoinGate } from '../components/JoinGate'
-import { Btn, Eyebrow, LockedPage, useToast } from '../components/ui'
+import { Btn, LockedPage, useToast } from '../components/ui'
 import { guestToken, photoUrl, type Guest } from '../lib/guest'
 import { usePoll } from '../lib/live'
 import { fmtDate, isUnlocked, phaseInfo } from '../lib/phase'
@@ -44,7 +45,7 @@ function Gallery({ guest }: { guest: Guest }) {
 
   return (
     <div className="pt-5">
-      <div className="flex items-end justify-between"><div><Eyebrow>Live albums</Eyebrow><h2 className="font-display text-3xl font-bold">Everyone’s photos</h2></div>
+      <div className="flex items-end justify-between"><div><h2 className="font-display text-3xl font-bold">Photo albums</h2></div>
         <span className="text-xs text-muted">{photos?.length ?? 0} photos</span></div>
 
       {/* upload */}
@@ -56,8 +57,8 @@ function Gallery({ guest }: { guest: Guest }) {
           </select>
         </div>
         <div className="mt-2 grid grid-cols-2 gap-2">
-          <Btn onClick={() => cam.current?.click()} disabled={!!busy}>📷 Camera</Btn>
-          <Btn variant="ghost" onClick={() => lib.current?.click()} disabled={!!busy}>🖼️ Gallery</Btn>
+          <Btn onClick={() => cam.current?.click()} disabled={!!busy}><Icon name="camera" className="size-[18px]" />Camera</Btn>
+          <Btn variant="ghost" onClick={() => lib.current?.click()} disabled={!!busy}>Gallery</Btn>
         </div>
         <input ref={cam} type="file" accept="image/*" capture="environment" hidden onChange={e => { onFiles(e.target.files); e.target.value = '' }} />
         <input ref={lib} type="file" accept="image/*" multiple hidden onChange={e => { onFiles(e.target.files); e.target.value = '' }} />
@@ -80,7 +81,7 @@ function Gallery({ guest }: { guest: Guest }) {
           <motion.button key={p.id} onClick={() => setOpen(p)} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: Math.min(i, 20) * 0.02 }}
             className="relative aspect-square overflow-hidden bg-line">
             <img src={photoUrl(p.path)} alt={p.caption ?? `Photo by ${p.name}`} loading="lazy" className="h-full w-full object-cover" />
-            {p.likes > 0 && <span className="absolute bottom-1 right-1 rounded-full bg-black/45 px-1.5 text-[10px] font-bold text-white">❤️ {p.likes}</span>}
+            {p.likes > 0 && <span className="absolute bottom-1 right-1 rounded-full bg-black/45 px-1.5 text-xs font-bold text-white">❤️ {p.likes}</span>}
           </motion.button>
         ))}
       </div>
@@ -111,7 +112,7 @@ function Lightbox({ photo, onClose }: { photo: Photo; guest: Guest; onClose: (ch
     <motion.div className="fixed inset-0 z-[70] flex flex-col bg-black/95 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-white" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
       <div className="flex items-center justify-between p-4">
         <p className="text-sm"><b>{photo.name ?? 'Guest'}</b> {photo.team && TEAMS[photo.team].emoji} <span className="text-white/60">· {photo.album}</span></p>
-        <button onClick={() => onClose(liked !== photo.liked)} className="rounded-full bg-white/15 px-3 py-1 text-sm font-bold" aria-label="Close">✕</button>
+        <button onClick={() => onClose(liked !== photo.liked)} className="grid size-11 place-items-center rounded-full bg-white/15 text-lg font-bold" aria-label="Close">✕</button>
       </div>
       <div className="flex min-h-0 flex-1 items-center justify-center px-2" onDoubleClick={like}>
         <motion.img src={photoUrl(photo.path)} alt={photo.caption ?? ''} className="max-h-full max-w-full rounded-lg object-contain" initial={{ scale: 0.92 }} animate={{ scale: 1 }} />
@@ -119,10 +120,10 @@ function Lightbox({ photo, onClose }: { photo: Photo; guest: Guest; onClose: (ch
       {photo.caption && <p className="px-4 pt-2 text-center text-sm text-white/80">{photo.caption}</p>}
       <div className="flex items-center justify-center gap-3 p-4 pb-8">
         <motion.button whileTap={{ scale: 1.3 }} onClick={like} className="rounded-full bg-white/15 px-4 py-2.5 font-bold">{liked ? '❤️' : '🤍'} {likes}</motion.button>
-        <a href={photoUrl(photo.path)} target="_blank" rel="noreferrer" className="rounded-full bg-white/15 px-4 py-2.5 font-bold">⬇️ Save</a>
+        <a href={photoUrl(photo.path)} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-white/15 px-4 py-2.5 font-bold"><Icon name="download" className="size-[18px]" />Save</a>
         {photo.mine && (confirm
           ? <button onClick={remove} className="rounded-full bg-rani px-4 py-2.5 font-bold">Yes, remove</button>
-          : <button onClick={() => setConfirm(true)} className="rounded-full bg-white/15 px-4 py-2.5 font-bold">🗑️ Remove</button>)}
+          : <button onClick={() => setConfirm(true)} className="min-h-11 rounded-full bg-white/15 px-4 py-2.5 font-bold">Remove</button>)}
       </div>
     </motion.div>
   )

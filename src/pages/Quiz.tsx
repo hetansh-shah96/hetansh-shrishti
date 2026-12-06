@@ -5,7 +5,7 @@ import { COUPLE_QUIZ, TEAMS, type Team } from '../config'
 import { Hetansh, Shrishti } from '../components/Characters'
 import { JoinGate } from '../components/JoinGate'
 import { TeamScore } from '../components/TeamScore'
-import { Btn, Card, Eyebrow, LockedPage } from '../components/ui'
+import { Btn, Card, Eyebrow, LockedPage, H3 } from '../components/ui'
 import { guestToken, type Guest } from '../lib/guest'
 import { fmtDate, isUnlocked, phaseInfo } from '../lib/phase'
 import { sb } from '../lib/supabase'
@@ -14,7 +14,7 @@ type Row = { name: string; team: Team; family: string; score: number; total: num
 
 export default function Quiz() {
   if (!isUnlocked(3)) return <LockedPage emoji="🎯" title="How well do you know us?" when={fmtDate(phaseInfo(3).unlock)} teaser="Ten questions about Hetansh & Shrishti. Every right answer scores for your team." />
-  return <JoinGate why="The quiz">{g => <QuizGame guest={g} />}</JoinGate>
+  return <JoinGate why="Couple quiz">{g => <QuizGame guest={g} />}</JoinGate>
 }
 
 function QuizGame({ guest }: { guest: Guest }) {
@@ -62,7 +62,7 @@ function QuizGame({ guest }: { guest: Guest }) {
           <motion.div key={`q${i}`} initial={{ opacity: 0, x: 50 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -50, pointerEvents: 'none' }}>
             <div className="mb-3 flex gap-1">{COUPLE_QUIZ.map((_, n) => <div key={n} className={`h-1.5 flex-1 rounded-full ${n <= i ? 'bg-rani' : 'bg-line'}`} />)}</div>
             <Card>
-              <Eyebrow>Question {i + 1} of {total} · score {score}</Eyebrow>
+              <Eyebrow>Question {i + 1} of {total}, score {score}</Eyebrow>
               <h2 className="mt-2 font-display text-2xl font-bold leading-snug">{q.q}</h2>
               <div className="mt-4 grid gap-2.5">
                 {q.options.map((o, n) => {
@@ -95,7 +95,7 @@ function QuizGame({ guest }: { guest: Guest }) {
       <TeamScore />
 
       <Card>
-        <Eyebrow>Leaderboard</Eyebrow>
+        <H3>Leaderboard</H3>
         <ol className="mt-2 divide-y divide-line">
           {board.map((r, n) => (
             <li key={n} className="flex items-center gap-3 py-2">

@@ -97,7 +97,7 @@ export const FAQ = [
   { q: 'Wait — you’re both Shahs?', a: 'Yes! Two Shah families, one wedding — and zero surname-change paperwork.' },
   { q: 'What food will be served?', a: 'Pure vegetarian. Tell us about Jain / no onion-garlic needs in your RSVP.' },
   { q: 'Is 28 May confirmed?', a: 'Not yet — it’s tentative. We’ll post an update here and notify you.' },
-  { q: 'When will the full schedule be out?', a: 'Detailed timings, rituals and dress codes unlock in mid-February.' },
+  { q: 'When will the full schedule be out?', a: 'The plan for both days is in Schedule now. Exact times and the muhurat will be added as soon as they’re fixed, and we’ll send an alert.' },
   { q: 'Who do I call?', a: 'Coordinator contacts coming soon.' }, // TODO
 ]
 
@@ -199,8 +199,8 @@ export const FAMILY_TREE: Record<'groom' | 'bride', { label: string; people: Per
 
 // ── Phase 3: chat, quiz, teams ─────────────────────────────────────────
 export const TEAMS = {
-  groom: { name: 'Team Hetansh', emoji: '🐍', color: '#1f6b45' },
-  bride: { name: 'Team Shrishti', emoji: '🦡', color: '#d4a20f' },
+  groom: { name: 'Team Hetansh', emoji: '🐍', color: '#1f6b45', ink: '#1f6b45' },
+  bride: { name: 'Team Shrishti', emoji: '🦡', color: '#d4a20f', ink: '#7d5e12' }, // color = fills, ink = readable text
 } as const
 export type Team = keyof typeof TEAMS
 

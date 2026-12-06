@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
 import {
-  canNativeInstall, dismissInstall, iosBrowser, iosMajor, isAndroid, isIOS, isStandalone,
+  DISMISS_KEY, canNativeInstall, dismissInstall, iosBrowser, iosMajor, isAndroid, isIOS, isStandalone,
   nativeInstall, onOpenInstall, shouldAutoShow, subscribeInstall,
 } from '../lib/install'
 import { inviteCode } from '../lib/guest'
@@ -17,7 +17,9 @@ export function InstallPrompt() {
   const toast = useToast()
 
   useEffect(() => {
-    const t = setTimeout(() => { if (shouldAutoShow()) setOpen(true) }, 1500)
+    // Never interrupt the invite / RSVP: there the offer comes on the thank-you card instead.
+    const busy = () => /^#\/(i\/|rsvp)/.test(location.hash)
+    const t = setTimeout(() => { if (shouldAutoShow() && !busy()) setOpen(true) }, 1500)
     const off = onOpenInstall(() => setOpen(true))
     return () => { clearTimeout(t); off() }
   }, [])
@@ -120,7 +122,10 @@ export function InstallPrompt() {
             <button onClick={() => copy(code, 'Invite code copied')} className="shrink-0 rounded-full border border-line px-3 py-2 text-sm font-bold">Copy</button>
           </div>
         )}
-        <button onClick={close} className="mt-5 w-full rounded-full border border-line bg-paper py-3.5 font-bold text-ink-soft">Got it</button>
+        <div className="mt-5 grid grid-cols-2 gap-2.5">
+          <button onClick={close} className="rounded-full border border-line bg-paper py-3.5 font-bold text-ink-soft">Not now</button>
+          <button onClick={() => { localStorage.setItem(DISMISS_KEY, 'installed'); setOpen(false) }} className="rounded-full bg-rani py-3.5 font-bold text-white">I’ve added it</button>
+        </div>
         {browser === 'safari' && (
           <motion.div aria-hidden className="pointer-events-none mt-2 text-center text-2xl text-rani" animate={{ y: [0, 6, 0] }} transition={{ duration: 1.2, repeat: Infinity }}>↓</motion.div>
         )}

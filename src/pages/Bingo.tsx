@@ -4,9 +4,9 @@ import { useEffect, useMemo, useState } from 'react'
 import { BINGO_MOMENTS, TEAMS } from '../config'
 import { JoinGate } from '../components/JoinGate'
 import { TeamScore } from '../components/TeamScore'
-import { Card, Eyebrow, H2, LockedPage, useToast } from '../components/ui'
+import { Card, ComesAlive, H2, LockedPage, useToast } from '../components/ui'
 import { guestToken, type Guest } from '../lib/guest'
-import { fmtDate, isUnlocked, phaseInfo } from '../lib/phase'
+import { dayOfOpen, fmtDate, isUnlocked, phaseInfo } from '../lib/phase'
 import { sb } from '../lib/supabase'
 
 const N = 4, FREE = 5 // free square position
@@ -29,8 +29,9 @@ function cardFor(seed: string) {
 }
 
 export default function Bingo() {
+  if (!dayOfOpen()) return <ComesAlive icon="grid" title="Wedding bingo" teaser="Your own card of wedding moments. Tap them as they happen; every line scores for your team." />
   if (!isUnlocked(4)) return <LockedPage emoji="🎲" title="Wedding bingo" when={fmtDate(phaseInfo(4).unlock)} teaser="Your own card of wedding moments. Tap them as they happen; every line scores for your team." />
-  return <JoinGate why="Bingo">{g => <Board guest={g} />}</JoinGate>
+  return <JoinGate why="Wedding bingo">{g => <Board guest={g} />}</JoinGate>
 }
 
 function Board({ guest }: { guest: Guest }) {
@@ -62,17 +63,17 @@ function Board({ guest }: { guest: Guest }) {
 
   return (
     <div className="space-y-5 pt-6">
-      <div><Eyebrow>Wedding bingo</Eyebrow><H2>Spot it, tap it</H2>
+      <div><H2>Wedding bingo</H2>
         <p className="mt-1 text-sm text-muted">Your own card. Complete a row, column or diagonal for +15 team points. {done.length} line{done.length === 1 ? '' : 's'} so far.</p></div>
       <div className="grid grid-cols-4 gap-1.5">
         {cells.map((c, i) => {
           const on = all.has(i), win = winning.has(i)
           return (
             <motion.button key={i} onClick={() => tap(i)} whileTap={{ scale: 0.92 }} animate={on ? { scale: [1, 1.08, 1] } : {}}
-              className={`relative flex aspect-square items-center justify-center rounded-xl border p-1 text-center text-[10.5px] font-semibold leading-tight transition-colors
+              className={`relative flex aspect-square items-center justify-center rounded-xl border p-1 text-center text-xs font-semibold leading-tight transition-colors
                 ${win ? 'border-gold bg-gold text-plum' : on ? 'border-rani bg-rani text-white' : 'border-line bg-paper text-ink-soft'}`}>
               {c}
-              {on && i !== FREE && <span className="absolute right-1 top-0.5 text-[10px]">✓</span>}
+              {on && i !== FREE && <span className="absolute right-1 top-0.5 text-xs">✓</span>}
             </motion.button>
           )
         })}

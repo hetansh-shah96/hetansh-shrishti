@@ -58,15 +58,15 @@ export default function Capsule() {
             <Card>
               <label className="text-xs font-bold" htmlFor="cap-name">From</label>
               <input id="cap-name" required maxLength={80} value={author} onChange={e => setAuthor(e.target.value)} placeholder="e.g. Dipti Shah"
-                className="mt-1 w-full rounded-xl border border-line bg-white px-3 py-2.5 text-[15px] outline-none focus:border-rani" />
+                className="mt-1 w-full rounded-xl border border-line bg-paper px-3 py-2.5 text-[15px]" />
               <p className="mt-4 text-xs font-bold">Need an idea?</p>
               <div className="mt-1 flex flex-wrap gap-1.5">
                 {PROMPTS.map(p => <button type="button" key={p} onClick={() => setBody(b => (b ? b + '\n\n' : '') + p + ': ')} className="rounded-full border border-line bg-cream px-3 py-1.5 text-left text-xs font-semibold">{p}</button>)}
               </div>
               <label className="mt-4 block text-xs font-bold" htmlFor="cap-body">Your letter</label>
               <textarea id="cap-body" required maxLength={4000} rows={8} value={body} onChange={e => setBody(e.target.value)} placeholder="Dear Hetansh & Shrishti…"
-                className="mt-1 w-full rounded-xl border border-line bg-white px-3 py-3 font-hand text-xl leading-snug outline-none focus:border-rani" />
-              <p className="mt-1 text-right text-[11px] text-muted">{body.length}/4000</p>
+                className="mt-1 w-full rounded-xl border border-line bg-paper px-3 py-3 font-hand text-xl leading-snug" />
+              <p className="mt-1 text-right text-xs text-muted">{body.length}/4000</p>
               <Btn type="submit" disabled={busy} className="mt-2 w-full py-4">{busy ? 'Sealing…' : 'Seal my letter 💌'}</Btn>
               <p className="mt-2 text-center text-xs text-muted">Only Hetansh & Shrishti can read letters, and only from 29 May 2028.</p>
             </Card>

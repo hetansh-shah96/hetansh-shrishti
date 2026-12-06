@@ -1,7 +1,8 @@
 import { motion, AnimatePresence } from 'motion/react'
+import { Icon } from '../components/Icon'
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
 import { STAYS, TRAVEL_TIPS } from '../config'
-import { Btn, Card, Eyebrow, H2, LockedPage, useToast } from '../components/ui'
+import { Btn, Card, H2, LockedPage, useToast, H3 } from '../components/ui'
 import { InviteCodeEntry } from '../components/JoinGate'
 import { fmtDate, isUnlocked, phaseInfo } from '../lib/phase'
 import { sb } from '../lib/supabase'
@@ -17,7 +18,7 @@ const MODES: { id: Mode; icon: string; label: string; ref?: string }[] = [
 const icon = (m: Mode) => MODES.find(x => x.id === m)?.icon ?? '🧳'
 const dayLabel = (d: string) => new Date(d + 'T00:00:00+05:30').toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })
 const hour = (t: string | null) => (t ? Number(t.slice(0, 2)) : NaN)
-const input = 'w-full rounded-xl border border-line bg-white px-3 py-2.5 text-[15px] outline-none focus:border-rani'
+const input = 'w-full rounded-xl border border-line bg-paper px-3 py-2.5 text-[15px]'
 const blank = { traveller: '', people: 1, from_city: '', mode: 'flight' as Mode, ref: '', arrive_date: '2027-05-28', arrive_time: '', depart_date: '2027-05-30', staying_at: '', need_pickup: false, share_cab: true, notes: '' }
 
 export default function Travel() {
@@ -64,28 +65,28 @@ function TravelDesk() {
 
   return (
     <div className="space-y-5 pt-6">
-      <div><Eyebrow>Travel desk</Eyebrow><H2>Getting to Mumbai</H2>
+      <div><H2>Getting to Mumbai</H2>
         <p className="mt-1 text-sm text-muted">Tell us how you’re arriving. We’ll plan pickups, and you can find cab buddies.</p></div>
 
-      {err === 'noinvite' ? <InviteCodeEntry why="The travel desk" onDone={() => location.reload()} /> : err ? (
+      {err === 'noinvite' ? <InviteCodeEntry why="Travel desk" title={false} onDone={() => location.reload()} /> : err ? (
         <Card className="text-center">
-          <div className="text-4xl">💌</div>
+          <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-blush/60 text-maroon"><Icon name="envelope" className="size-7" /></span>
           <p className="mt-2 font-bold">We couldn’t find your invite</p>
           <p className="mt-1 text-sm text-muted">The travel desk works from the personal link we sent you on WhatsApp. Tap it once on this phone and come back here.</p>
         </Card>
       ) : !data ? <p className="py-10 text-center font-hand text-2xl text-rani">Checking the arrivals board…</p> : <>
         {/* my plans */}
         <Card>
-          <div className="flex items-center justify-between"><Eyebrow>Your travel</Eyebrow>{data.mine.length > 0 && !editing && <Btn variant="ghost" className="!px-3 !py-1.5 text-xs" onClick={() => setEditing('new')}>＋ Add another</Btn>}</div>
+          <div className="flex items-center justify-between"><H3>Your travel</H3>{data.mine.length > 0 && !editing && <Btn variant="ghost" className="!px-3 !py-1.5 text-xs" onClick={() => setEditing('new')}>＋ Add another</Btn>}</div>
           {data.mine.length === 0 && !editing && (
             <div className="mt-3 text-center">
               <p className="text-sm text-muted">No plans yet. Add one for each group travelling separately.</p>
               <Btn className="mt-3" onClick={() => setEditing('new')}>＋ Add my travel</Btn>
             </div>
           )}
-          <ul className="mt-2 space-y-2">
+          <ul className="mt-2 divide-y divide-line">
             {data.mine.map(p => (
-              <li key={p.id} className="rounded-2xl bg-cream p-3">
+              <li key={p.id} className="py-3">
                 <div className="flex items-start justify-between gap-2">
                   <p className="font-bold">{icon(p.mode)} {p.traveller}{p.people > 1 ? ` +${p.people - 1}` : ''}</p>
                   <div className="flex shrink-0 gap-1.5">
@@ -94,7 +95,7 @@ function TravelDesk() {
                   </div>
                 </div>
                 <p className="text-sm text-ink-soft">{dayLabel(p.arrive_date)}{p.arrive_time ? `, ${p.arrive_time}` : ''}{p.from_city ? ` · from ${p.from_city}` : ''}{p.ref ? ` · ${p.ref}` : ''}</p>
-                <p className="mt-1 flex flex-wrap gap-1.5 text-[11px] font-bold">
+                <p className="mt-1 flex flex-wrap gap-1.5 text-xs font-bold">
                   {p.need_pickup && <span className="rounded-full bg-rani/15 px-2 py-0.5 text-rani">pickup requested</span>}
                   {p.share_cab && <span className="rounded-full bg-leaf/20 px-2 py-0.5 text-[#2f6b3a]">open to cab-share</span>}
                   {p.staying_at && <span className="rounded-full bg-line px-2 py-0.5 text-muted">staying: {p.staying_at}</span>}
@@ -107,7 +108,7 @@ function TravelDesk() {
 
         {buddies.length > 0 && (
           <Card className="night text-cream">
-            <Eyebrow className="text-gold">Cab buddies 🚕</Eyebrow>
+            <H3 className="text-cream">Cab buddies</H3>
             <p className="mt-1 text-sm text-white/75">Arriving the same day, same way, around the same time:</p>
             <ul className="mt-2 space-y-1.5">{buddies.map(b => <li key={b.id} className="rounded-xl bg-white/10 px-3 py-2 text-sm"><b>{b.traveller}</b> ({b.family}) · {icon(b.mode)} {b.arrive_time || 'time TBC'}{b.from_city ? ` from ${b.from_city}` : ''}</li>)}</ul>
             <p className="mt-2 text-xs text-white/60">Say hi in the family group, or ask us to connect you.</p>
@@ -116,12 +117,12 @@ function TravelDesk() {
 
         {/* arrivals board */}
         <Card>
-          <div className="flex items-baseline justify-between"><Eyebrow>Arrivals board</Eyebrow><span className="text-xs text-muted">{totalPeople} people so far</span></div>
+          <div className="flex items-baseline justify-between"><H3>Arrivals board</H3><span className="text-xs text-muted">{totalPeople} people so far</span></div>
           {byDay.length === 0 && <p className="mt-3 text-center text-sm text-muted">Be the first to add your travel!</p>}
           <div className="mt-3 space-y-4">
             {byDay.map(([day, rows]) => (
               <div key={day}>
-                <p className="text-xs font-extrabold uppercase tracking-widest text-rani">{dayLabel(day)}</p>
+                <p className="text-sm font-bold text-rani">{dayLabel(day)}</p>
                 <ul className="mt-1.5 space-y-1.5">
                   {rows.map((b, i) => (
                     <motion.li key={b.id} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.03 }}
@@ -140,16 +141,16 @@ function TravelDesk() {
       </>}
 
       <Card>
-        <Eyebrow>Where to stay</Eyebrow>
+        <H3>Where to stay</H3>
         <p className="mt-1 text-sm text-muted">Hotels near Flag’s Banquet, Evershine Mall. Rates change daily, so check before booking. Staying with family? Just add it in your travel plan.</p>
-        <ul className="mt-3 space-y-2">
+        <ul className="mt-2 divide-y divide-line">
           {STAYS.map(h => (
             <li key={h.name}>
               <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.name + ' ' + h.area + ' Mumbai')}`} target="_blank" rel="noreferrer"
-                className="flex items-start gap-3 rounded-2xl bg-cream p-3">
-                <span className={`mt-0.5 shrink-0 rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase ${h.tier === 'Closest' ? 'bg-rani text-white' : h.tier === 'Premium' ? 'bg-gold text-plum' : 'bg-line text-ink-soft'}`}>{h.tier}</span>
+                className="flex items-start gap-3 py-3">
+                <span className={`mt-0.5 shrink-0 rounded-full px-2 py-0.5 text-xs font-bold ${h.tier === 'Closest' ? 'bg-rani text-white' : h.tier === 'Premium' ? 'bg-gold text-plum' : 'bg-line text-ink-soft'}`}>{h.tier}</span>
                 <span className="min-w-0 flex-1"><span className="block font-bold">{h.name}</span><span className="block text-xs text-muted">{h.area}</span><span className="mt-0.5 block text-sm text-ink-soft">{h.note}</span></span>
-                <span className="text-rani">📍</span>
+                <Icon name="pin" className="size-[18px] shrink-0 text-rani" />
               </a>
             </li>
           ))}
@@ -157,7 +158,7 @@ function TravelDesk() {
       </Card>
 
       <Card>
-        <Eyebrow>Good to know</Eyebrow>
+        <H3>Good to know</H3>
         <div className="mt-3 space-y-3">
           {TRAVEL_TIPS.map(t => (
             <div key={t.title} className="flex gap-3"><span className="text-2xl">{t.icon}</span><div><p className="font-bold">{t.title}</p><p className="text-sm text-ink-soft">{t.text}</p></div></div>

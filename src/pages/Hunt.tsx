@@ -4,17 +4,18 @@ import { useRef, useState } from 'react'
 import { HUNT_TASKS, TEAMS } from '../config'
 import { JoinGate } from '../components/JoinGate'
 import { TeamScore } from '../components/TeamScore'
-import { Card, Eyebrow, H2, LockedPage, useToast } from '../components/ui'
+import { Card, ComesAlive, H2, LockedPage, useToast } from '../components/ui'
 import { guestToken, photoUrl, type Guest } from '../lib/guest'
 import { usePoll } from '../lib/live'
-import { fmtDate, isUnlocked, phaseInfo } from '../lib/phase'
+import { dayOfOpen, fmtDate, isUnlocked, phaseInfo } from '../lib/phase'
 import { sb } from '../lib/supabase'
 import { uploadPhoto } from '../lib/upload'
 import type { Photo } from './Photos'
 
 export default function Hunt() {
+  if (!dayOfOpen()) return <ComesAlive icon="search" title="Scavenger hunt" teaser="A list of moments to snap at the wedding. Every photo scores for your team." />
   if (!isUnlocked(4)) return <LockedPage emoji="📸" title="Photo scavenger hunt" when={fmtDate(phaseInfo(4).unlock)} teaser="Snap the moments on the list. Every photo scores for your team." />
-  return <JoinGate why="The scavenger hunt">{g => <HuntList guest={g} />}</JoinGate>
+  return <JoinGate why="Scavenger hunt">{g => <HuntList guest={g} />}</JoinGate>
 }
 
 function HuntList({ guest }: { guest: Guest }) {
@@ -43,7 +44,7 @@ function HuntList({ guest }: { guest: Guest }) {
 
   return (
     <div className="space-y-5 pt-6">
-      <div><Eyebrow>Scavenger hunt</Eyebrow><H2>Snap it to score it</H2>
+      <div><H2>Scavenger hunt</H2>
         <p className="mt-1 text-sm text-muted">Each photo also goes into the “Scavenger Hunt” album for everyone to see.</p></div>
       <Card className="!p-4">
         <div className="flex items-baseline justify-between"><span className="text-sm font-bold">Your points</span><span className="font-display text-3xl font-bold text-maroon tabular-nums">{points}<span className="text-base text-muted">/{max}</span></span></div>

@@ -62,7 +62,7 @@ function TabBar() {
     <nav className="fixed inset-x-0 bottom-0 z-30 flex justify-center border-t border-ink/15 bg-paper/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
       <div className="flex w-full max-w-[560px]">
         {tabsFor(phase).map(t => (
-          <NavLink key={t.to} to={t.to} className="relative flex flex-1 flex-col items-center gap-0.5 pb-2 pt-2.5 text-[11px] font-bold">
+          <NavLink key={t.to} to={t.to} className="relative flex flex-1 flex-col items-center gap-0.5 pb-2 pt-2.5 text-xs font-bold">
             {({ isActive }) => <>
               {isActive && <motion.span layoutId="tab-line" className="absolute inset-x-5 top-0 h-[3px] bg-rani" transition={{ type: 'spring', stiffness: 500, damping: 35 }} />}
               <svg viewBox="0 0 24 24" className={`size-6 ${isActive ? 'text-ink' : 'text-muted'}`} fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round"><path d={ICONS[t.to] ?? ICONS['/fun']} /></svg>

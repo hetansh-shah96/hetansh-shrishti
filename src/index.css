@@ -10,7 +10,7 @@
   --color-muted: #7a6670;
   --color-plum: #3b0f3a;
   --color-plum-2: #5a1752;
-  --color-rani: #d42a6b;
+  --color-rani: #c9265f; /* a touch deeper than #d42a6b so small text passes 4.5:1 on cream */
   --color-maroon: #7a1631;
   --color-gold: #c9a227;
   --color-gold-deep: #8a6a1f;
@@ -21,6 +21,8 @@
   --font-display: "Bodoni Moda", Georgia, serif;
   --font-sans: "Manrope", system-ui, sans-serif;
   --font-hand: "Caveat", "Comic Sans MS", cursive;
+
+  --shadow-card: 0 18px 40px -28px rgb(59 15 58 / .55);
 }
 
 html, body, #root { min-height: 100%; }
@@ -32,7 +34,14 @@ body {
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior-y: none;
 }
-:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+/* Plum ring with a paper halo: visible on cream, paper and photos. Gold only on dark plum surfaces. */
+:focus-visible { outline: 2px solid var(--color-plum); outline-offset: 2px; box-shadow: 0 0 0 5px var(--color-paper); }
+.night :focus-visible, .bg-plum :focus-visible, .bg-ink :focus-visible { outline-color: var(--color-gold); box-shadow: none; }
+::selection { background: var(--color-blush); color: var(--color-ink); }
+input, textarea { caret-color: var(--color-rani); }
+/* text fields: a visible edge (3:1) on paper */
+input:not([type=checkbox]):not([type=radio]):not([type=range]), textarea, select { border-color: rgb(42 20 32 / .28); }
+input:focus, textarea:focus, select:focus { border-color: var(--color-rani); }
 
 /* paper grain on cream pages */
 .paper {
@@ -94,3 +103,5 @@ a, button, [role="button"], label, summary { touch-action: manipulation; }
 img { -webkit-touch-callout: none; }
 /* Installed app: paint the status-bar area like Android does (dark bar, white clock), content starts below it. */
 .status-bar { position: fixed; inset: 0 0 auto 0; height: env(safe-area-inset-top, 0px); background: #0f0e0e; z-index: 100; pointer-events: none; }
+.night input, .night textarea, .bg-plum input, .bg-plum textarea { border-color: rgb(255 255 255 / .35); }
+.night input:focus, .night textarea:focus { border-color: var(--color-gold); }

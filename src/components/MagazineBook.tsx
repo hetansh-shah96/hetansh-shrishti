@@ -90,8 +90,8 @@ export function MagazineBook() {
           <div className="absolute inset-x-0 bottom-0 p-5 text-cream">
             <p className="font-display text-[2.6rem] font-bold leading-[.92]">{COUPLE.groom}<br /><span className="italic font-normal text-rani">&amp;</span> {COUPLE.bride}</p>
             <p className="mt-1 font-hand text-2xl">are getting married</p>
-            <p className="mt-3 border-t border-cream/40 pt-2 text-[11px] font-bold uppercase tracking-[.14em] text-cream/85">Inside · Our story · The Pilvai Pureblood test · Wedding bingo · Where to stay</p>
-            <p className="mt-2 text-[11px] text-cream/70">Drag the corner to turn the page ↗</p>
+            <p className="mt-3 border-t border-cream/40 pt-2 text-xs font-bold text-cream/90">Inside: Our story · The Pilvai Pureblood test · Wedding bingo · Where to stay</p>
+            <p className="mt-2 text-xs text-cream/85">Drag the corner to turn the page ↗</p>
           </div>
         </Page>
 
@@ -123,7 +123,7 @@ export function MagazineBook() {
               <img src={cafe} alt="" className="bloom col-span-2 h-full w-full object-cover object-top" />
               <img src={bandhani} alt="" className="bloom col-span-2 h-full w-full object-cover object-top" />
             </div>
-            <p className="mt-1 text-[11px] italic text-muted">Tap a photo to bring it to colour</p>
+            <p className="mt-1 text-xs italic text-muted">Tap a photo to bring it to colour</p>
             <p className="mt-2 text-[13.5px] leading-snug"><span className="float-left mr-1.5 font-display text-5xl font-bold leading-[.8] text-rani">S</span>he binge-watches K-dramas and quotes Shinchan. He plays chess, never misses an F1 race and has backed Federer forever. One loves a cosy night in, the other will try any adventure once. Both are Pilvai purebloods, and somewhere between pizza, Japanese blue rice, long drives and a Virat century, it simply worked.</p>
           </div>
         </Page>

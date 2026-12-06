@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { BLOOD, HOUSES, PUREBLOOD_QUIZ, type Blood, type House } from '../config'
 import { Sparkles } from '../components/Decor'
-import { Btn, Card, Eyebrow, useToast } from '../components/ui'
+import { Btn, Card, Eyebrow, useToast, H3 } from '../components/ui'
 import { sb } from '../lib/supabase'
 
 type Result = { blood: Blood; house: House; name: string }
@@ -74,7 +74,7 @@ export default function Pureblood() {
                 Six questions will reveal your blood status — and your snack house.
               </p>
               <input value={name} onChange={e => setName(e.target.value)} maxLength={80} placeholder="Your name (for the certificate)"
-                className="mt-5 w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-center text-cream placeholder:text-white/50 outline-none focus:border-gold" />
+                className="mt-5 w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-center text-cream placeholder:text-white/50" />
               <Btn variant="gold" className="mt-4 w-full py-4" onClick={() => setStep('quiz')}>Begin the test ✨</Btn>
             </Card>
           </motion.div>
@@ -142,7 +142,7 @@ export default function Pureblood() {
       </AnimatePresence>
 
       <Card>
-        <Eyebrow>House cup</Eyebrow>
+        <H3>House cup</H3>
         <h3 className="mt-1 font-display text-2xl font-bold">Which house rules the wedding?</h3>
         <div className="mt-4 space-y-3">
           {(Object.keys(HOUSES) as House[]).map(h => {

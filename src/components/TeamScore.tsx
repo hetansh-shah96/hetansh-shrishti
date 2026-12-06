@@ -26,7 +26,7 @@ export function TeamScore({ compact = false }: { compact?: boolean }) {
     <div className="rounded-3xl border border-line bg-paper p-4 shadow-[0_18px_40px_-28px_rgba(59,15,58,.55)]">
       <div className="flex justify-center gap-1">
         {(['teams', 'players'] as const).map(v => (
-          <button key={v} onClick={() => setView(v)} className={`rounded-full px-4 py-2 text-[11px] font-extrabold uppercase tracking-[.16em] ${view === v ? 'bg-ink text-cream' : 'text-gold-deep'}`}>
+          <button key={v} onClick={() => setView(v)} className={`min-h-10 rounded-full px-4 py-2 text-sm font-bold ${view === v ? 'bg-ink text-cream' : 'text-maroon'}`}>
             {v === 'teams' ? 'Team battle' : 'Top players'}
           </button>
         ))}
@@ -37,11 +37,11 @@ export function TeamScore({ compact = false }: { compact?: boolean }) {
           <div className="mt-2 flex items-end justify-between gap-4">
             <div className="flex items-end gap-1">
               {!compact && <Hetansh pose={lead === 'groom' ? 'wave' : 'idle'} outfit="casual" className="w-14" />}
-              <div><p className="text-xs font-extrabold" style={{ color: TEAMS.groom.color }}>{TEAMS.groom.emoji} {TEAMS.groom.name}</p>
+              <div><p className="text-xs font-extrabold" style={{ color: TEAMS.groom.ink }}>{TEAMS.groom.emoji} {TEAMS.groom.name}</p>
                 <motion.p key={g} initial={{ scale: 1.4 }} animate={{ scale: 1 }} className="font-display text-3xl font-bold tabular-nums">{g}</motion.p></div>
             </div>
             <div className="flex items-end gap-1 text-right">
-              <div><p className="text-xs font-extrabold" style={{ color: '#a77d06' }}>{TEAMS.bride.name} {TEAMS.bride.emoji}</p>
+              <div><p className="text-xs font-extrabold" style={{ color: TEAMS.bride.ink }}>{TEAMS.bride.name} {TEAMS.bride.emoji}</p>
                 <motion.p key={b} initial={{ scale: 1.4 }} animate={{ scale: 1 }} className="font-display text-3xl font-bold tabular-nums">{b}</motion.p></div>
               {!compact && <Shrishti pose={lead === 'bride' ? 'wave' : 'idle'} outfit="casual" flip className="w-14" />}
             </div>
@@ -51,7 +51,7 @@ export function TeamScore({ compact = false }: { compact?: boolean }) {
             <motion.span className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 text-base" animate={{ left: `${pct}%` }} transition={{ type: 'spring', stiffness: 60 }}>💥</motion.span>
           </div>
           <p className="mt-2 text-center text-xs text-muted">
-            {s ? `${s.players_groom} vs ${s.players_bride} players · quiz, photos, hunt & bingo all score` : 'Loading scores…'}
+            {s ? `${s.players_groom} vs ${s.players_bride} players. Quiz, photos, hunt and bingo all score.` : 'Loading scores…'}
           </p>
         </>
       ) : (

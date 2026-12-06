@@ -3,14 +3,15 @@ import { useState } from 'react'
 import { LIVESTREAM_URL, REACTIONS } from '../config'
 import { JoinGate } from '../components/JoinGate'
 import { TeamScore } from '../components/TeamScore'
-import { Btn, Card, Eyebrow, LockedPage } from '../components/ui'
+import { Btn, Card, ComesAlive, Eyebrow, LockedPage, H3 } from '../components/ui'
 import { guestToken } from '../lib/guest'
 import { fetchStatus, useAnnouncements, usePoll } from '../lib/live'
-import { fmtDate, isUnlocked, phaseInfo } from '../lib/phase'
+import { dayOfOpen, fmtDate, isUnlocked, phaseInfo } from '../lib/phase'
 import { sb } from '../lib/supabase'
 
 /** Wedding-day screen: what's happening now, latest update, emoji to the big screen, livestream. */
 export default function Live() {
+  if (!dayOfOpen()) return <ComesAlive icon="live" title="Live on the day" teaser="Follow every ritual as it happens, send reactions to the big screen, and watch the livestream from anywhere." />
   if (!isUnlocked(4)) return <LockedPage emoji="📡" title="Live on the day" when={fmtDate(phaseInfo(4).unlock)} teaser="Follow every ritual as it happens, send emoji to the big screen, and watch the livestream from anywhere." />
   return <LiveScreen />
 }
@@ -22,7 +23,7 @@ function LiveScreen() {
   return (
     <div className="space-y-5 pt-6">
       <Card className="night relative overflow-hidden text-center text-cream">
-        <motion.span className="absolute right-4 top-4 flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-widest text-rani" animate={{ opacity: [1, 0.4, 1] }} transition={{ duration: 1.4, repeat: Infinity }}>
+        <motion.span className="absolute right-4 top-4 flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-rani" animate={{ opacity: [1, 0.4, 1] }} transition={{ duration: 1.4, repeat: Infinity }}>
           <span className="size-2 rounded-full bg-rani" /> Live
         </motion.span>
         <Eyebrow className="text-gold">Happening now</Eyebrow>
@@ -37,7 +38,7 @@ function LiveScreen() {
       </Card>
 
       {latest && (
-        <Card><Eyebrow>Latest update</Eyebrow><h3 className="mt-1 font-display text-xl font-bold">{latest.title}</h3>{latest.body && <p className="mt-1 whitespace-pre-line text-sm text-ink-soft">{latest.body}</p>}
+        <Card><Eyebrow>Latest update</Eyebrow><H3 className="mt-1">{latest.title}</H3>{latest.body && <p className="mt-1 whitespace-pre-line text-sm text-ink-soft">{latest.body}</p>}
           <a href="#/chat" className="mt-1 inline-block py-2 text-sm font-bold text-rani">All updates ›</a></Card>
       )}
 
@@ -57,7 +58,7 @@ function ReactionPad() {
   }
   return (
     <Card className="relative overflow-hidden">
-      <Eyebrow>Send love to the big screen</Eyebrow>
+      <H3>Send love to the big screen</H3>
       <div className="mt-3 grid grid-cols-5 gap-2">
         {REACTIONS.map(e => <motion.button key={e} whileTap={{ scale: 1.5 }} onClick={() => send(e)} className="aspect-square rounded-2xl bg-cream text-3xl">{e}</motion.button>)}
       </div>
