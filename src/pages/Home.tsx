@@ -47,6 +47,7 @@ export default function Home() {
       <footer className="pb-2 text-center">
         <Link to="/story" className="inline-block py-2 font-hand text-xl text-rani underline decoration-gold underline-offset-4">replay our story</Link>
         <p className="mt-2 text-xs text-muted">Made with love (and a little automation) by the groom.</p>
+        <p className="mt-1 text-xs text-muted/80">Version {__BUILD__}</p>
       </footer>
     </div>
   )
