@@ -5,5 +5,32 @@
       "maxFindings": 5,
       "maxChars": 8000
     }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/index.css"
+        ],
+        "createdAt": "2026-12-06T07:38:10.966Z",
+        "reason": "user confirmed: keep the gold-foil '&' (.gold-text), used sparingly on invitation/story names"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "pinyon script",
+        "createdAt": "2026-12-06T07:38:11.386Z",
+        "reason": "Agent: script font used only by the internal logo-exploration board (Logos2/LogoBoard2), not guest screens"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "great vibes",
+        "createdAt": "2026-12-06T07:38:11.718Z",
+        "reason": "Agent: script font used only by the internal logo-exploration board (Logos2/LogoBoard2), not guest screens"
+      }
+    ]
   }
 }
