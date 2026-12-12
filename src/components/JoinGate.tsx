@@ -91,7 +91,7 @@ export function InviteCodeEntry({ why, onDone, title = true }: { why: string; on
       <Card className="mt-4 text-center">
         <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-petal/60 text-palm"><Icon name="envelope" className="size-7" /></span>
         <p className="mt-2 font-bold">Add your invite once</p>
-        <p className="mt-1 text-sm text-muted">To use {why.toLowerCase()}, paste the personal invite link we sent you on WhatsApp (or just the code at the end of it).</p>
+        <p className="mt-1 text-sm text-muted">To use {why.startsWith('DJ') ? why : why.toLowerCase()}, paste the personal invite link we sent you on WhatsApp (or just the code at the end of it).</p>
         <div className="mt-4 flex gap-2">
           <input aria-label="Invite link or code" value={text} onChange={e => setText(e.target.value)} placeholder="Invite link or code" autoCapitalize="none" autoCorrect="off"
             className="min-w-0 flex-1 rounded-xl border border-line bg-paper px-3 py-3" />

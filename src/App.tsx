@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { Suspense } from 'react'
 import { lazyRetry } from './lib/lazyRetry'
 import { ErrorBoundary } from './components/ErrorBoundary'
-import { HashRouter, Navigate, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { HashRouter, Link, Navigate, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { ToastProvider } from './components/ui'
 import { OfflineBanner } from './components/OfflineBanner'
 import { InstallPrompt } from './components/InstallPrompt'
@@ -30,8 +30,21 @@ const Capsule = lazyRetry(() => import('./pages/Capsule'))
 const OgCard = lazyRetry(() => import('./pages/Exports').then(m => ({ default: m.OgCard })))
 const PrintCard = lazyRetry(() => import('./pages/Exports').then(m => ({ default: m.PrintCard })))
 import { currentPhase, datePhase } from './lib/phase'
-import { OPEN_ALL } from './config'
+import { DAYS, OPEN_ALL } from './config'
+import monogram from './assets/monogram.webp'
 import { useAnnouncements } from './lib/live'
+
+/** Slim bar at the top of every guest screen: the couple's mark, and how long is left. */
+function TopBar() {
+  const today = new Date().toLocaleDateString('en-CA')
+  const days = Math.round((Date.parse(DAYS[DAYS.length - 1].date) - Date.parse(today)) / 864e5)
+  return (
+    <header className="-mb-2 flex h-15 items-center justify-between border-b border-gold/35">
+      <Link to="/home" aria-label="SH, go to Home" className="-ml-1 flex min-h-11 items-center px-1"><img src={monogram} alt="" width={361} height={344} className="h-9 w-auto" /></Link>
+      <p className="text-right text-sm leading-tight"><span className="block font-bold text-palm">{days > 1 ? `${days} days to go` : days === 1 ? 'Tomorrow!' : days === 0 ? 'Today!' : 'Just married'}</span><span className="text-xs text-muted">29 May 2027, Mumbai</span></p>
+    </header>
+  )
+}
 
 type Tab = { to: string; icon: string; label: string; badge?: boolean }
 // Tabs change as phases unlock (max 5).
@@ -84,6 +97,7 @@ function Shell() {
         <motion.main key={loc.pathname} className={fullscreen ? '' : 'paper relative z-10 mx-auto min-h-dvh max-w-[560px] px-4 pt-[env(safe-area-inset-top)] pb-[calc(7rem+env(safe-area-inset-bottom))]'}
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}
           onAnimationStart={() => window.scrollTo({ top: 0 })}>
+          {!fullscreen && !/^\/(host|checkin)/.test(loc.pathname) && <TopBar />}
           <ErrorBoundary resetKey={loc.pathname}><Suspense fallback={<p className="pt-24 text-center font-display text-2xl text-ink">Loading…</p>}>
           {(() => { const routes = (
           <Routes location={loc}>

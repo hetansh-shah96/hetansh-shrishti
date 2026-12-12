@@ -5,7 +5,7 @@ const ymd = (iso: string) => iso.replaceAll('-', '')
 const nextDay = (iso: string) => { const d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10) }
 const title = (d: Day) => `${COUPLE.groom} & ${COUPLE.bride}: ${d.title}${d.tentative ? ' (tentative)' : ''}`
 const details = (d: Day) =>
-  `${d.teaser}\n\nTimings, RSVP and updates: ${SITE_URL}\n\nWith love, the Shahs 💌`
+  `${d.teaser}\n\nWhat to wear: ${d.dress} (one outfit for the whole day)\n\nTimings, RSVP and updates: ${SITE_URL}\n\nWith love, the Shahs 💌`
 const where = (d: Day) => { const v = VENUES[d.venue]; return v.address.startsWith('Address') ? 'Mumbai' : `${v.name}, ${v.address}` }
 
 /** Google Calendar "add event" link: opens Google Calendar with everything pre-filled; the guest taps Save. */

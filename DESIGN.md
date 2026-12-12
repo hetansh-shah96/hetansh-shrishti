@@ -220,6 +220,12 @@ Soft, generous rounding that echoes a die-cut card: 24px on cards and grouped li
 - **Tab bar:** five tabs (Home, Schedule, RSVP, Chat, More), paper at 95% with blur, top border ink at 15%. 24px line icons with a 1.8 stroke and 12px bold labels. Inactive tabs are muted; the active tab is ink with a 3px lotus line that slides between tabs. Unread is a small lotus dot.
 - **More:** one grouped list: Plan your visit / Games & keepsakes / On the wedding days.
 
+### Top bar
+Every guest screen (not the host console or check-in) opens with a slim bar: the gold SH on the left (links to Home), "168 days to go / 29 May 2027, Mumbai" on the right, and a hairline gold rule beneath. It scrolls away with the page.
+
+### Day switch (Schedule)
+Two tiles, 28 and 29. The chosen one is peacock green with a gold numeral. Plan, outfit, venue and rituals below all follow the chosen day; never stack both days. One dress code per day, because guests don't change between events.
+
 ### Feature row (signature)
 A 64px row: a 40px petal icon tile with a palm green line icon, a bold title, a muted one-line blurb, and a lotus arrow. Rows sit inside one 24px-rounded paper group, separated by line dividers.
 

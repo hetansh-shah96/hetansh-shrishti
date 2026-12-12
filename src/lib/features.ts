@@ -12,7 +12,7 @@ export const GROUPS: Record<Group, string> = {
 }
 
 export const FEATURES: Feature[] = [
-  { to: '/schedule', icon: 'calendar', title: 'Schedule & venues', short: 'Schedule', blurb: 'Both days, timings, dress codes, maps', group: 'plan' },
+  { to: '/schedule', icon: 'calendar', title: 'Schedule & venues', short: 'Schedule', blurb: 'Both days, what to wear, maps', group: 'plan' },
   { to: '/rsvp', icon: 'envelope', title: 'RSVP', blurb: 'Tell us who’s coming, and your food preference', group: 'plan' },
   { to: '/travel', icon: 'car', title: 'Travel desk', blurb: 'Arrivals, pickups, cab buddies, where to stay', group: 'plan' },
   { to: '/family', icon: 'tree', title: 'Family tree', blurb: 'Who’s who across both Shah families', group: 'plan' },

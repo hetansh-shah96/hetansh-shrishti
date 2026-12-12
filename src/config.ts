@@ -40,7 +40,7 @@ export const VENUES = {
     phone: '08062463418',
     maps: "https://www.google.com/maps/search/?api=1&query=Flag's+Banquet+Evershine+Mall+Malad+West+Mumbai",
     embed: 'https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1sFlag%27s+Banquet+Evershine+Mall+Malad+West+Mumbai!6i16',
-    notes: ['Wedding evening: hall from 5 PM, wrapping up by 11 PM', 'Pillarless, centrally air-conditioned ballroom', 'Pure vegetarian catering', 'Parking: details coming soon'],
+    notes: ['Hall open from 5 PM', 'Pillarless, centrally air-conditioned ballroom', 'Pure vegetarian catering', 'Parking: details coming soon'],
   },
   hall: {
     name: 'Hall, Kalpataru Towers',
@@ -49,48 +49,44 @@ export const VENUES = {
     phone: '',
     maps: 'https://www.google.com/maps/search/?api=1&query=Kalpataru+Towers+Akurli+Road+Mumbai',
     embed: 'https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1sKalpataru+Towers+Akurli+Road+Mumbai!6i16',
-    notes: ['Mameru, Mehendi & DJ Night on 28 May are here.'],
+    notes: ['Every 28 May event is in this hall'],
   },
 } as const
 export type VenueId = keyof typeof VENUES
 
+// One outfit per day: guests don't change between events, so the dress code lives on the day.
 // Day-level view (Phase 1). Event-level detail unlocks in Phase 2.
 export const DAYS = [
   { id: 'day0', date: '2027-05-28', label: 'Friday, 28 May 2027', title: 'Mameru, Mehendi & DJ Night', venue: 'hall' as VenueId, tentative: true,
-    teaser: 'Hetansh’s Mameru, henna in the afternoon, then a DJ night to dance it all off. Details coming soon.' },
+    teaser: 'Hetansh’s Mameru, henna in the afternoon, then a DJ night to dance it all off. Details coming soon.',
+    dress: 'Festive and colourful, easy to dance in', swatches: ['#6a9a5b', '#f2a93b', '#d42a6b'] },
   { id: 'wedding', date: '2027-05-29', label: 'Saturday, 29 May 2027', title: 'The Wedding', venue: 'flags' as VenueId, tentative: false,
-    teaser: 'An evening wedding: Jaan around 4 PM, Hast Melap & Mangal Fera, then dinner. Wraps up by 11 PM.' },
+    teaser: 'An evening wedding: Jaan around 4 PM, Hast Melap & Mangal Fera, then dinner. Wraps up by 11 PM.',
+    dress: 'Traditional, in reds, pinks and gold', swatches: ['#7a1631', '#d42a6b', '#c9a227'] },
 ]
 
 // Full itinerary — revealed in Phase 2. TODO: real times.
 export const EVENTS = [
-  { id: 'mandap', day: 'day0', title: 'Mandap Muhurat & Ganesh Sthapana', time: 'Morning · TBC', venue: 'hall' as VenueId, family: true,
-    dress: 'Traditional pastels', swatches: ['#f6d8c8', '#c9e4d6', '#f2e3a5'] },
-  { id: 'mameru', day: 'day0', title: 'Mameru (Hetansh’s side)', time: 'TBC', venue: 'hall' as VenueId, family: true,
-    dress: 'Traditional', swatches: ['#7a1631', '#c9a227', '#f6d8c8'] },
-  { id: 'mehendi', day: 'day0', title: 'Mehendi', time: 'Afternoon · TBC', venue: 'hall' as VenueId,
-    dress: 'Greens & yellows', swatches: ['#6a9a5b', '#f2c14e', '#fff3c4'] },
-  { id: 'garba', day: 'day0', title: 'DJ Night', time: 'Evening · TBC', venue: 'hall' as VenueId,
-    dress: 'Party wear: bling welcome', swatches: ['#d42a6b', '#f2a93b', '#3b0f3a'] },
-  { id: 'jaan', day: 'wedding', title: 'Jaan (Baraat) & Ponkhvu', time: 'Around 4 PM', venue: 'flags' as VenueId,
-    dress: 'Traditional — reds, pinks & gold', swatches: ['#7a1631', '#d42a6b', '#c9a227'] },
-  { id: 'fera', day: 'wedding', title: 'Hast Melap & Mangal Fera', time: 'Evening · muhurat TBC', venue: 'flags' as VenueId,
-    dress: 'Traditional — reds, pinks & gold', swatches: ['#7a1631', '#d42a6b', '#c9a227'] },
-  { id: 'dinner', day: 'wedding', title: 'Dinner & Blessings', time: 'Night · wraps up by 11 PM', venue: 'flags' as VenueId,
-    dress: '—', swatches: [] },
+  { id: 'mandap', day: 'day0', title: 'Mandap Muhurat & Ganesh Sthapana', time: 'Morning · TBC', venue: 'hall' as VenueId, family: true },
+  { id: 'mameru', day: 'day0', title: 'Mameru (Hetansh’s side)', time: 'TBC', venue: 'hall' as VenueId, family: true },
+  { id: 'mehendi', day: 'day0', title: 'Mehendi', time: 'Afternoon · TBC', venue: 'hall' as VenueId },
+  { id: 'garba', day: 'day0', title: 'DJ Night', time: 'Evening · TBC', venue: 'hall' as VenueId },
+  { id: 'jaan', day: 'wedding', title: 'Jaan (Baraat) & Ponkhvu', time: 'Around 4 PM', venue: 'flags' as VenueId },
+  { id: 'fera', day: 'wedding', title: 'Hast Melap & Mangal Fera', time: 'Evening · muhurat TBC', venue: 'flags' as VenueId },
+  { id: 'dinner', day: 'wedding', title: 'Dinner & Blessings', time: 'Night · wraps up by 11 PM', venue: 'flags' as VenueId },
 ]
 
 // "What's happening?" explainer for friends new to Gujarati weddings — Phase 2. Please review wording.
 export const RITUALS = [
-  { name: 'Mandap Muhurat', text: 'A puja at the first pillar of the mandap, asking for blessings before the celebrations begin.' },
-  { name: 'Ganesh Sthapana', text: 'Lord Ganesh is invited first, to clear every obstacle from the path ahead.' },
-  { name: 'Mameru', text: 'On both sides, the mama (maternal uncle) showers his bhanej or bhanji with gifts and blessings: for Shrishti, that includes the panetar saree and chudo.' },
-  { name: 'Jaan', text: 'The groom’s procession. Expect dhol, dancing and absolutely no punctuality.' },
-  { name: 'Ponkhvu', text: 'The bride’s mother welcomes the groom — and playfully tries to catch his nose. He must stay humble!' },
-  { name: 'Hast Melap', text: 'Their hands are joined and tied together — the actual moment of marriage.' },
-  { name: 'Mangal Fera', text: 'Four rounds of the sacred fire for Dharma, Artha, Kama & Moksha.' },
-  { name: 'Kansar', text: 'They feed each other kansar, a sweet — the first meal as a married couple.' },
-  { name: 'Aeki Beki', text: 'A ring is hidden in a bowl of water & milk. Whoever finds it first rules the house. Place your bets.' },
+  { day: 'day0', name: 'Mandap Muhurat', text: 'A puja at the first pillar of the mandap, asking for blessings before the celebrations begin.' },
+  { day: 'day0', name: 'Ganesh Sthapana', text: 'Lord Ganesh is invited first, to clear every obstacle from the path ahead.' },
+  { day: 'day0', name: 'Mameru', text: 'On both sides, the mama (maternal uncle) showers his bhanej or bhanji with gifts and blessings: for Shrishti, that includes the panetar saree and chudo.' },
+  { day: 'wedding', name: 'Jaan', text: 'The groom’s procession. Expect dhol, dancing and absolutely no punctuality.' },
+  { day: 'wedding', name: 'Ponkhvu', text: 'The bride’s mother welcomes the groom — and playfully tries to catch his nose. He must stay humble!' },
+  { day: 'wedding', name: 'Hast Melap', text: 'Their hands are joined and tied together — the actual moment of marriage.' },
+  { day: 'wedding', name: 'Mangal Fera', text: 'Four rounds of the sacred fire for Dharma, Artha, Kama & Moksha.' },
+  { day: 'wedding', name: 'Kansar', text: 'They feed each other kansar, a sweet — the first meal as a married couple.' },
+  { day: 'wedding', name: 'Aeki Beki', text: 'A ring is hidden in a bowl of water & milk. Whoever finds it first rules the house. Place your bets.' },
 ]
 
 export const FAQ = [
