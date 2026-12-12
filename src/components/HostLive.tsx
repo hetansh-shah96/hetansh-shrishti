@@ -16,6 +16,7 @@ export function HostLive({ hostKey, families }: { hostKey: string; families: Fam
     <>
       <Coordinators hostKey={hostKey} />
       <Announce hostKey={hostKey} />
+      <SongRequests hostKey={hostKey} />
       <StatusControl hostKey={hostKey} />
       <Checkins hostKey={hostKey} families={families} />
       <PhotoModeration hostKey={hostKey} />
@@ -29,8 +30,41 @@ export function HostLive({ hostKey, families }: { hostKey: string; families: Fam
   )
 }
 
-function Announce({ hostKey }: { hostKey: string }) {
+/** Clipboard with a plain answer either way. */
+function useCopy() {
   const toast = useToast()
+  return async (text: string, done: string) => { try { await navigator.clipboard.writeText(text); toast(done) } catch { toast('Could not copy on this browser') } }
+}
+/** WhatsApp formatting: *bold* title, details, then the app link. */
+const forWhatsApp = (a: Announcement) => [`*${a.title.trim()}*`, a.body?.trim(), `Everything in the wedding app: ${SITE_URL}`].filter(Boolean).join('\n\n')
+
+type SongRow = { id: string; title: string; name: string; family: string; votes: number }
+function SongRequests({ hostKey }: { hostKey: string }) {
+  const toast = useToast(), copy = useCopy()
+  const [nonce, setNonce] = useState(0)
+  const songs = usePoll(async () => { const r = await sb.rpc('host_songs', { p_key: hostKey }); if (r.error) throw r.error; return (r.data ?? []) as SongRow[] }, 60000, [nonce])
+  const hide = async (id: string) => { const { error } = await sb.rpc('host_song_hide', { p_key: hostKey, p_id: id }); if (error) return toast('Could not hide that'); setNonce(n => n + 1) }
+  return (
+    <Card>
+      <div className="flex items-center justify-between gap-2">
+        <Eyebrow>🎧 DJ Night songs ({songs?.length ?? '…'})</Eyebrow>
+        {!!songs?.length && <Btn variant="ghost" onClick={() => copy(['DJ Night, 28 May: most wanted first', ...songs.map((s, i) => `${i + 1}. ${s.title} (${s.votes})`)].join('\n'), 'List copied, paste it to the DJ')}>Copy for the DJ</Btn>}
+      </div>
+      {songs && !songs.length && <p className="mt-2 text-sm text-muted">No requests yet. Guests add them from DJ Night songs.</p>}
+      <ul className="mt-2 max-h-96 divide-y divide-line overflow-y-auto text-sm">
+        {(songs ?? []).map(s => (
+          <li key={s.id} className="flex items-center justify-between gap-2 py-2">
+            <span className="min-w-0"><b className="break-words">{s.title}</b><br /><span className="text-xs text-muted">{s.votes} {s.votes === 1 ? 'vote' : 'votes'}, {s.name} ({s.family})</span></span>
+            <button className="min-h-10 shrink-0 rounded-full border border-line px-3 text-xs font-bold text-muted" onClick={() => hide(s.id)}>Hide</button>
+          </li>
+        ))}
+      </ul>
+    </Card>
+  )
+}
+
+function Announce({ hostKey }: { hostKey: string }) {
+  const toast = useToast(), copy = useCopy()
   const [title, setTitle] = useState(''), [body, setBody] = useState(''), [pinned, setPinned] = useState(false), [push, setPush] = useState(true)
   const [nonce, setNonce] = useState(0)
   const stats = usePoll(async () => (await sb.rpc('host_push_stats', { p_key: hostKey })).data as { active: number; recent: { title: string; sent: number; failed: number; created_at: string }[] }, 60000, [nonce])
@@ -63,9 +97,10 @@ function Announce({ hostKey }: { hostKey: string }) {
       <button type="button" className="mt-2 py-2 text-xs font-bold text-lotus underline" onClick={async () => { try { const r = await sendPush(hostKey, 'Test alert from Hetansh & Shrishti 🔔', 'If you see this, alerts work!'); toast(`Test sent to ${r.sent} phone(s)`); setNonce(n => n + 1) } catch { toast('Test push failed') } }}>Send a test alert to all subscribed phones</button>
       <ul className="mt-3 divide-y divide-line text-sm">
         {(list ?? []).slice(0, 8).map(a => (
-          <li key={a.id} className="flex items-start justify-between gap-2 py-2">
-            <span className="min-w-0"><b>{a.pinned ? '📌 ' : ''}{a.title}</b><br /><span className="text-xs text-muted">{new Date(a.created_at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}</span></span>
-            <span className="flex shrink-0 gap-1">
+          <li key={a.id} className="space-y-2 py-3">
+            <span className="block"><b>{a.pinned ? '📌 ' : ''}{a.title}</b><br /><span className="text-xs text-muted">{new Date(a.created_at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}</span></span>
+            <span className="flex flex-wrap gap-1.5">
+              <button className="rounded-full border border-palm px-3 py-1.5 text-xs font-bold text-palm" onClick={() => copy(forWhatsApp(a), 'Copied, now paste it in WhatsApp')}>Copy for WhatsApp</button>
               <button className="rounded-full border border-line px-3 py-1.5 text-xs font-bold" onClick={() => set(a.id, { pinned: !a.pinned })}>{a.pinned ? 'Unpin' : 'Pin'}</button>
               <button className="rounded-full border border-line px-3 py-1.5 text-xs font-bold text-muted" onClick={() => set(a.id, { hidden: true })}>Hide</button>
             </span>

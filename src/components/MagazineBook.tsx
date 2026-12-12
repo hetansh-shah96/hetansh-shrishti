@@ -195,7 +195,7 @@ export function MagazineBook() {
             <Kicker>Play along</Kicker>
             <p className="font-display text-[2.3rem] font-bold leading-[.95]">Team Hetansh<br /><span className="italic font-normal text-lotus">vs</span> Team Shrishti</p>
             <ul className="mt-4 divide-y divide-ink/15 border-y border-ink/15">
-              {[['How well do you know us?', 'Ten questions, one leaderboard', '#/quiz'], ['Scavenger hunt', 'Snap it to score it', '#/hunt'], ['Time capsule', 'A letter we open in 2028', '#/capsule']].map(([t, s, h]) => (
+              {[['How well do you know us?', 'Ten questions, one leaderboard', '#/quiz'], ['DJ Night songs', 'Ask for one, vote for the rest', '#/songs'], ['Scavenger hunt', 'Snap it to score it', '#/hunt'], ['Time capsule', 'A letter we open in 2028', '#/capsule']].map(([t, s, h]) => (
                 <li key={t}><a href={h} className="flex items-center justify-between py-2.5"><span><span className="block font-display text-lg font-bold leading-tight">{t}</span><span className="text-[12.5px] text-muted">{s}</span></span><span className="text-lotus">→</span></a></li>
               ))}
             </ul>

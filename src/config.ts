@@ -207,7 +207,7 @@ export type Team = keyof typeof TEAMS
 export const CHANNELS = [
   { id: 'general', name: 'General', emoji: '💬', about: 'Say hi to everyone' },
   { id: 'travel', name: 'Travel', emoji: '🚕', about: 'Cab shares, flights, trains' },
-  { id: 'sangeet', name: 'DJ Night', emoji: '🎧', about: 'Song requests & dance plans' }, // id kept for the database
+  { id: 'sangeet', name: 'DJ Night', emoji: '🎧', about: 'Dance plans for 28 May. Song requests have their own page now: More, then DJ Night songs.' }, // id kept for the database
   { id: 'help', name: 'Help', emoji: '🙋', about: 'Questions for the organisers' },
 ] as const
 

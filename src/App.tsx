@@ -25,6 +25,7 @@ const Hunt = lazyRetry(() => import('./pages/Hunt'))
 const Live = lazyRetry(() => import('./pages/Live'))
 const CheckIn = lazyRetry(() => import('./pages/CheckIn'))
 const Wall = lazyRetry(() => import('./pages/Wall'))
+const Songs = lazyRetry(() => import('./pages/Songs'))
 const Capsule = lazyRetry(() => import('./pages/Capsule'))
 const OgCard = lazyRetry(() => import('./pages/Exports').then(m => ({ default: m.OgCard })))
 const PrintCard = lazyRetry(() => import('./pages/Exports').then(m => ({ default: m.PrintCard })))
@@ -107,6 +108,7 @@ function Shell() {
             <Route path="/live" element={<Live />} />
             <Route path="/checkin/:event/:code" element={<CheckIn />} />
             <Route path="/wall" element={<Wall />} />
+            <Route path="/songs" element={<Songs />} />
             <Route path="/capsule" element={<Capsule />} />
             <Route path="/og" element={<OgCard />} />
             <Route path="/print-card" element={<PrintCard />} />

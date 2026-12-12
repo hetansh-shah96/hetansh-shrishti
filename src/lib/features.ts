@@ -17,6 +17,7 @@ export const FEATURES: Feature[] = [
   { to: '/travel', icon: 'car', title: 'Travel desk', blurb: 'Arrivals, pickups, cab buddies, where to stay', group: 'plan' },
   { to: '/family', icon: 'tree', title: 'Family tree', blurb: 'Who’s who across both Shah families', group: 'plan' },
   { to: '/chat', icon: 'chat', title: 'Chat & updates', short: 'Chat', blurb: 'Group chat and announcements from us', group: 'plan' },
+  { to: '/songs', icon: 'music', title: 'DJ Night songs', short: 'DJ songs', blurb: 'Ask for a song, vote for your favourites', group: 'play' },
   { to: '/quiz', icon: 'target', title: 'Couple quiz', blurb: 'How well do you know us? Scores for your team', group: 'play' },
   { to: '/pureblood', icon: 'flask', title: 'Pilvai Pureblood test', short: 'Pureblood test', blurb: 'Your blood status and snack house', group: 'play' },
   { to: '/capsule', icon: 'letter', title: 'Time capsule', blurb: 'A letter we open on our first anniversary', group: 'play' },

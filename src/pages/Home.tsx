@@ -14,6 +14,9 @@ import { inviteCode } from '../lib/guest'
 import { getInvite, type Invite } from '../lib/supabase'
 
 // Home = the magazine front door, then every feature as a tile. The RSVP ask sits on top only until it's answered.
+// RSVP has its own spot on Home and a tab, so the tiles are everything else (12, a full grid).
+const tiles = FEATURES.filter(f => f.to !== '/rsvp')
+
 export default function Home() {
   const phase = currentPhase()
   const liveNow = dayOfOpen()
@@ -30,7 +33,7 @@ export default function Home() {
       <section>
         <h3 className="mb-2 px-1 text-sm font-bold text-palm">Everything in the app</h3>
         <div className="grid grid-cols-3 gap-2">
-          {FEATURES.map((f, i) => (
+          {tiles.map((f, i) => (
             <motion.div key={f.to} className="h-full" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.025, duration: 0.2 }}>
               <Link to={f.to} className="relative flex h-full min-h-24 flex-col items-center justify-center gap-1.5 rounded-2xl border border-line bg-paper px-1.5 py-3 text-center active:scale-95 active:bg-cream">
                 <span className="grid size-10 place-items-center rounded-xl bg-petal/60 text-palm"><Icon name={f.icon} className="size-[22px]" /></span>
