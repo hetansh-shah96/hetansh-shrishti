@@ -26,7 +26,7 @@ export function TeamScore({ compact = false }: { compact?: boolean }) {
     <div className="rounded-3xl border border-line bg-paper p-4 shadow-[0_18px_40px_-28px_rgba(18,56,47,.55)]">
       <div className="flex justify-center gap-1">
         {(['teams', 'players'] as const).map(v => (
-          <button key={v} onClick={() => setView(v)} className={`min-h-10 rounded-full px-4 py-2 text-sm font-bold ${view === v ? 'bg-ink text-cream' : 'text-palm'}`}>
+          <button key={v} onClick={() => setView(v)} className={`min-h-10 rounded-full px-4 py-2 text-sm font-bold ${view === v ? 'bg-action text-on-action' : 'text-palm'}`}>
             {v === 'teams' ? 'Team battle' : 'Top players'}
           </button>
         ))}
@@ -69,7 +69,7 @@ export function TeamScore({ compact = false }: { compact?: boolean }) {
               ))}
             </ol>
           ) : <p className="py-4 text-center text-sm text-muted">No points yet. Play the quiz or the hunt to get on the board!</p>}
-          {myRank >= top.length && <p className="mt-2 text-center text-xs font-bold text-lotus">You’re #{myRank + 1} with {players![myRank].points} points</p>}
+          {myRank >= top.length && <p className="mt-2 text-center text-xs font-bold text-action">You’re #{myRank + 1} with {players![myRank].points} points</p>}
         </div>
       )}
     </div>

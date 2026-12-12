@@ -25,10 +25,10 @@ export default function Schedule() {
       <div role="tablist" aria-label="Choose a day" className="grid grid-cols-2 gap-2.5">
         {DAYS.map(d => (
           <button key={d.id} role="tab" aria-selected={id === d.id} onClick={() => setId(d.id)}
-            className={`flex items-center gap-3 rounded-2xl border px-3.5 py-3 text-left transition-colors ${id === d.id ? 'border-peacock bg-peacock text-cream' : 'border-line bg-paper text-ink'}`}>
-            <span className={`font-display text-4xl font-bold leading-none ${id === d.id ? 'text-[#e6bd55]' : 'text-gold-deep'}`}>{Number(d.date.slice(8))}</span>
+            className={`flex items-center gap-3 rounded-2xl border px-3.5 py-3 text-left transition-colors ${id === d.id ? 'border-action bg-action text-on-action' : 'border-line bg-paper text-ink'}`}>
+            <span className={`font-display text-4xl font-bold leading-none ${id === d.id ? 'text-[#f0d080]' : 'text-gold-deep'}`}>{Number(d.date.slice(8))}</span>
             <span className="min-w-0 text-sm leading-tight"><span className="block font-bold">{weekday(d)}</span>
-              <span className={`mt-0.5 block text-xs font-medium ${id === d.id ? 'text-cream/80' : 'text-muted'}`}>{d.tentative ? 'May, tentative' : 'May 2027'}</span></span>
+              <span className={`mt-0.5 block text-xs font-medium ${id === d.id ? 'text-white/85' : 'text-muted'}`}>{d.tentative ? 'May, tentative' : 'May 2027'}</span></span>
           </button>
         ))}
       </div>
@@ -53,7 +53,7 @@ function DayPlan({ day }: { day: Day }) {
             const note = [more && more[0].toUpperCase() + more.slice(1), 'family' in e && e.family && 'Family event'].filter(Boolean).join(', ')
             return (
               <li key={e.id} className="grid grid-cols-[5.25rem_1fr] gap-3 py-3">
-                <span className="pt-px text-sm font-semibold text-lotus">{when || 'Time soon'}</span>
+                <span className="pt-px text-sm font-semibold text-gold-deep">{when || 'Time soon'}</span>
                 <span><span className="block font-bold leading-snug">{e.title}</span>{note && <span className="mt-0.5 block text-sm text-muted">{note}</span>}</span>
               </li>
             )
@@ -83,7 +83,7 @@ function Rituals({ dayId }: { dayId: string }) {
       <div className="mt-2 divide-y divide-line">
         {RITUALS.filter(r => r.day === dayId).map(r => (
           <details key={r.name} className="group py-1">
-            <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 font-bold"><span className="flex-1">{r.name}</span><span className="text-xl text-lotus transition-transform group-open:rotate-45">+</span></summary>
+            <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 font-bold"><span className="flex-1">{r.name}</span><span className="text-xl text-action transition-transform group-open:rotate-45">+</span></summary>
             <p className="pb-3 text-sm text-ink-soft">{r.text}</p>
           </details>
         ))}

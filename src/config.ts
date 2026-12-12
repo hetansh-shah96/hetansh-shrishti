@@ -59,10 +59,10 @@ export type VenueId = keyof typeof VENUES
 export const DAYS = [
   { id: 'day0', date: '2027-05-28', label: 'Friday, 28 May 2027', title: 'Mameru, Mehendi & DJ Night', venue: 'hall' as VenueId, tentative: true,
     teaser: 'Hetansh’s Mameru, henna in the afternoon, then a DJ night to dance it all off. Details coming soon.',
-    dress: 'Festive and colourful, easy to dance in', swatches: ['#6a9a5b', '#f2a93b', '#d42a6b'] },
+    dress: 'Colourful or dark, dressed for the night', swatches: ['#0f5c4a', '#7a1631', '#1c3f94', '#d42a6b'] },
   { id: 'wedding', date: '2027-05-29', label: 'Saturday, 29 May 2027', title: 'The Wedding', venue: 'flags' as VenueId, tentative: false,
     teaser: 'An evening wedding: Jaan around 4 PM, Hast Melap & Mangal Fera, then dinner. Wraps up by 11 PM.',
-    dress: 'Traditional, in reds, pinks and gold', swatches: ['#7a1631', '#d42a6b', '#c9a227'] },
+    dress: 'Traditional, in soft pastels', swatches: ['#f5cfd0', '#cfe5d4', '#f8e6b4', '#d9d0ee'] },
 ]
 
 // Full itinerary — revealed in Phase 2. TODO: real times.
@@ -92,6 +92,7 @@ export const RITUALS = [
 export const FAQ = [
   { q: 'Wait — you’re both Shahs?', a: 'Yes! Two Shah families, one wedding — and zero surname-change paperwork.' },
   { q: 'What food will be served?', a: 'Pure vegetarian. Tell us about Jain / no onion-garlic needs in your RSVP.' },
+  { q: 'What should I wear?', a: '28 May: colourful or dark, dressed for the night. 29 May: traditional, in soft pastels. One outfit each day is all you need.' },
   { q: 'Is 28 May confirmed?', a: 'Not yet — it’s tentative. We’ll post an update here and notify you.' },
   { q: 'When will the full schedule be out?', a: 'The plan for both days is in Schedule now. Exact times and the muhurat will be added as soon as they’re fixed, and we’ll send an alert.' },
   { q: 'Who do I call?', a: 'Coordinator contacts coming soon.' }, // TODO

@@ -58,7 +58,7 @@ export function InstallPrompt() {
               native ? (
                 <div className="mt-5 grid grid-cols-2 gap-2.5">
                   <button onClick={close} className="rounded-full border border-line bg-paper py-3.5 font-bold text-ink-soft">Not now</button>
-                  <button onClick={install} className="rounded-full bg-lotus py-3.5 font-bold text-white">Install</button>
+                  <button onClick={install} className="rounded-full bg-action py-3.5 font-bold text-on-action">Install</button>
                 </div>
               ) : (
                 <>
@@ -91,7 +91,7 @@ export function InstallPrompt() {
         </div>
         <div className="mt-5 grid grid-cols-2 gap-2.5">
           <button onClick={close} className="rounded-full border border-line bg-paper py-3.5 font-bold text-ink-soft">Not now</button>
-          <button onClick={() => copy(link, 'Link copied, paste it into Safari')} className="rounded-full bg-lotus py-3.5 font-bold text-white">Copy link</button>
+          <button onClick={() => copy(link, 'Link copied, paste it into Safari')} className="rounded-full bg-action py-3.5 font-bold text-on-action">Copy link</button>
         </div>
       </>
     )
@@ -116,7 +116,7 @@ export function InstallPrompt() {
         {code && (
           <div className="mt-4 flex items-center gap-3 rounded-2xl border border-line bg-paper p-3">
             <div className="min-w-0 flex-1 text-sm">
-              <p className="font-bold">Your invite code: <span className="font-mono text-lotus">{code}</span></p>
+              <p className="font-bold">Your invite code: <span className="font-mono text-action">{code}</span></p>
               <p className="text-muted">iPhone apps start fresh, so the app will ask for this once.</p>
             </div>
             <button onClick={() => copy(code, 'Invite code copied')} className="shrink-0 rounded-full border border-line px-3 py-2 text-sm font-bold">Copy</button>
@@ -124,10 +124,10 @@ export function InstallPrompt() {
         )}
         <div className="mt-5 grid grid-cols-2 gap-2.5">
           <button onClick={close} className="rounded-full border border-line bg-paper py-3.5 font-bold text-ink-soft">Not now</button>
-          <button onClick={() => { localStorage.setItem(DISMISS_KEY, 'installed'); setOpen(false) }} className="rounded-full bg-lotus py-3.5 font-bold text-white">I’ve added it</button>
+          <button onClick={() => { localStorage.setItem(DISMISS_KEY, 'installed'); setOpen(false) }} className="rounded-full bg-action py-3.5 font-bold text-on-action">I’ve added it</button>
         </div>
         {browser === 'safari' && (
-          <motion.div aria-hidden className="pointer-events-none mt-2 text-center text-2xl text-lotus" animate={{ y: [0, 6, 0] }} transition={{ duration: 1.2, repeat: Infinity }}>↓</motion.div>
+          <motion.div aria-hidden className="pointer-events-none mt-2 text-center text-2xl text-action" animate={{ y: [0, 6, 0] }} transition={{ duration: 1.2, repeat: Infinity }}>↓</motion.div>
         )}
       </>
     )
@@ -137,7 +137,7 @@ export function InstallPrompt() {
 function Step({ n, children }: { n: number; children: React.ReactNode }) {
   return (
     <li className="flex items-start gap-3">
-      <span className="grid size-7 shrink-0 place-items-center rounded-full bg-lotus text-sm font-extrabold text-white">{n}</span>
+      <span className="grid size-7 shrink-0 place-items-center rounded-full bg-action text-sm font-extrabold text-on-action">{n}</span>
       <span className="pt-0.5">{children}</span>
     </li>
   )

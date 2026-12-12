@@ -24,7 +24,7 @@ export function PushToggle({ compact = false, dark = false }: { compact?: boolea
 
   if (compact) {
     if (state === 'on') return <button onClick={turnOff} disabled={busy} className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line bg-paper px-3 py-1.5 text-xs font-bold"><Icon name="bell" className="size-4" />Alerts on</button>
-    if (state === 'off') return <button onClick={turnOn} disabled={busy} className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-lotus px-3 py-1.5 text-xs font-bold text-white"><Icon name="bell" className="size-4" />Turn on alerts</button>
+    if (state === 'off') return <button onClick={turnOn} disabled={busy} className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-action px-3 py-1.5 text-xs font-bold text-on-action"><Icon name="bell" className="size-4" />Turn on alerts</button>
     return null
   }
 
@@ -38,7 +38,7 @@ export function PushToggle({ compact = false, dark = false }: { compact?: boolea
         {state === 'denied' && <><p className="font-bold">Alerts are blocked</p><p className={`text-xs ${dark ? 'text-white/70' : 'text-muted'}`}>Allow notifications for this site in your browser settings, then come back.</p></>}
         {state === 'ios-needs-install' && <><p className="font-bold">iPhone? Add us to your Home Screen</p><p className={`text-xs ${dark ? 'text-white/70' : 'text-muted'}`}>Tap Share <b>⎙</b> → <b>Add to Home Screen</b>, open the app from there, then turn on alerts. (Apple only allows alerts for home-screen apps.)</p></>}
       </div>
-      {state === 'off' && <button onClick={turnOn} disabled={busy} className="shrink-0 rounded-full bg-lotus px-4 py-2.5 text-sm font-bold text-white">{busy ? '…' : 'Turn on'}</button>}
+      {state === 'off' && <button onClick={turnOn} disabled={busy} className="shrink-0 rounded-full bg-action px-4 py-2.5 text-sm font-bold text-on-action">{busy ? '…' : 'Turn on'}</button>}
       {state === 'on' && <button onClick={turnOff} disabled={busy} className={`shrink-0 text-xs font-semibold underline ${dark ? 'text-white/70' : 'text-muted'}`}>Turn off</button>}
     </motion.div>
   )

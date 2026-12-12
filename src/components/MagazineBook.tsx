@@ -25,7 +25,7 @@ const Page = ({ children, hard, dark, n, className = '' }: { children: ReactNode
 )
 const Kicker = ({ children, light }: { children: ReactNode; light?: boolean }) => <p className={`kicker ${light ? 'text-cream/80' : 'text-lotus'}`}>{children}</p>
 const Go = ({ href, children }: { href: string; children: ReactNode }) =>
-  <a href={href} className="inline-flex items-center gap-2 bg-peacock px-4 py-2.5 text-[11px] font-extrabold uppercase tracking-[.16em] text-cream">{children} →</a>
+  <a href={href} className="inline-flex items-center gap-2 bg-action px-4 py-2.5 text-[11px] font-extrabold uppercase tracking-[.16em] text-on-action">{children} →</a>
 
 function BackCover() {
   const c = useCountdown()
@@ -107,7 +107,7 @@ export function MagazineBook() {
                 <li key={t}><button data-flip={n} className="flex w-full items-baseline gap-2 text-left">
                   <span className="font-display text-xl font-bold">{t}</span>
                   <span className="flex-1 translate-y-[-3px] border-b-2 border-dotted border-ink/40" />
-                  <span className="font-display text-xl font-bold text-lotus">{String(n + 1).padStart(2, '0')}</span>
+                  <span className="font-display text-xl font-bold text-action">{String(n + 1).padStart(2, '0')}</span>
                 </button></li>
               ))}
             </ul>
@@ -196,7 +196,7 @@ export function MagazineBook() {
             <p className="font-display text-[2.3rem] font-bold leading-[.95]">Team Hetansh<br /><span className="italic font-normal text-lotus">vs</span> Team Shrishti</p>
             <ul className="mt-4 divide-y divide-ink/15 border-y border-ink/15">
               {[['How well do you know us?', 'Ten questions, one leaderboard', '#/quiz'], ['DJ Night songs', 'Ask for one, vote for the rest', '#/songs'], ['Scavenger hunt', 'Snap it to score it', '#/hunt'], ['Time capsule', 'A letter we open in 2028', '#/capsule']].map(([t, s, h]) => (
-                <li key={t}><a href={h} className="flex items-center justify-between py-2.5"><span><span className="block font-display text-lg font-bold leading-tight">{t}</span><span className="text-[12.5px] text-muted">{s}</span></span><span className="text-lotus">→</span></a></li>
+                <li key={t}><a href={h} className="flex items-center justify-between py-2.5"><span><span className="block font-display text-lg font-bold leading-tight">{t}</span><span className="text-[12.5px] text-muted">{s}</span></span><span className="text-action">→</span></a></li>
               ))}
             </ul>
           </div>

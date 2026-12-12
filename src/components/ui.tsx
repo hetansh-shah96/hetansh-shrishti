@@ -26,8 +26,8 @@ export function Btn({ children, onClick, href, variant = 'primary', className = 
 }) {
   const cls = {
     // One primary recipe everywhere; 'gold' is kept as an alias so older call sites stay valid.
-    primary: 'bg-lotus text-white',
-    gold: 'bg-lotus text-white',
+    primary: 'bg-action text-on-action',
+    gold: 'bg-action text-on-action',
     ghost: 'border border-ink/20 bg-paper text-palm',
   }[variant]
   const base = `inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold transition-colors disabled:cursor-not-allowed disabled:border-transparent disabled:bg-line disabled:text-muted ${cls} ${className}`
@@ -80,7 +80,7 @@ export function ComesAlive({ icon, title, teaser }: { icon: IconName; title: str
         <p className="mx-auto mt-2 max-w-xs text-[15px] text-ink-soft">{teaser}</p>
         <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-cream px-4 py-2 text-sm font-bold text-palm"><Icon name="clock" className="size-4" />Comes alive on 28–29 May</p>
       </div>
-      <a href="#/fun" className="mt-4 block py-3 text-center text-sm font-bold text-lotus">Back to everything in the app</a>
+      <a href="#/fun" className="mt-4 block py-3 text-center text-sm font-bold text-action">Back to everything in the app</a>
     </div>
   )
 }

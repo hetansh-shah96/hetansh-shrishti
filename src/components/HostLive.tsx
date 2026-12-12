@@ -8,7 +8,7 @@ import { sendPush } from '../lib/push'
 import { Btn, Card, Eyebrow, useToast } from './ui'
 
 type Fam = { id: string; display_name: string; archived: boolean; rsvp: { events: Record<string, { coming: boolean; count: number }> } | null }
-const input = 'w-full rounded-xl border border-line bg-white px-3 py-2.5 text-[15px] outline-none focus:border-lotus'
+const input = 'w-full rounded-xl border border-line bg-white px-3 py-2.5 text-[15px] outline-none focus:border-action'
 
 /** Wedding-week controls for the host console. */
 export function HostLive({ hostKey, families }: { hostKey: string; families: Fam[] }) {
@@ -88,13 +88,13 @@ function Announce({ hostKey }: { hostKey: string }) {
         <textarea id="ann-body" className={`${input} h-20`} value={body} onChange={e => setBody(e.target.value)} placeholder="Details (optional)" maxLength={2000} />
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="space-y-1">
-            <label className="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" className="size-4 accent-lotus" checked={pinned} onChange={e => setPinned(e.target.checked)} /> Pin to top</label>
-            <label className="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" className="size-4 accent-lotus" checked={push} onChange={e => setPush(e.target.checked)} /> 🔔 Also send to phones ({stats?.active ?? '…'} subscribed)</label>
+            <label className="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" className="size-4 accent-action" checked={pinned} onChange={e => setPinned(e.target.checked)} /> Pin to top</label>
+            <label className="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" className="size-4 accent-action" checked={push} onChange={e => setPush(e.target.checked)} /> 🔔 Also send to phones ({stats?.active ?? '…'} subscribed)</label>
           </div>
           <Btn type="submit" disabled={!title.trim()}>Post</Btn></div>
       </form>
       {!!stats?.recent?.length && <p className="mt-2 text-xs text-muted">Last push: “{stats.recent[0].title}” → {stats.recent[0].sent} delivered{stats.recent[0].failed ? `, ${stats.recent[0].failed} failed` : ''}</p>}
-      <button type="button" className="mt-2 py-2 text-xs font-bold text-lotus underline" onClick={async () => { try { const r = await sendPush(hostKey, 'Test alert from Hetansh & Shrishti 🔔', 'If you see this, alerts work!'); toast(`Test sent to ${r.sent} phone(s)`); setNonce(n => n + 1) } catch { toast('Test push failed') } }}>Send a test alert to all subscribed phones</button>
+      <button type="button" className="mt-2 py-2 text-xs font-bold text-action underline" onClick={async () => { try { const r = await sendPush(hostKey, 'Test alert from Hetansh & Shrishti 🔔', 'If you see this, alerts work!'); toast(`Test sent to ${r.sent} phone(s)`); setNonce(n => n + 1) } catch { toast('Test push failed') } }}>Send a test alert to all subscribed phones</button>
       <ul className="mt-3 divide-y divide-line text-sm">
         {(list ?? []).slice(0, 8).map(a => (
           <li key={a.id} className="space-y-2 py-3">
@@ -127,7 +127,7 @@ export function StatusControl({ hostKey, allowPush = true }: { hostKey: string; 
     <Card>
       <Eyebrow>📡 Happening now (ritual tracker)</Eyebrow>
       <p className="mt-1 text-sm">Currently: <b>{status?.text ?? 'nothing set'}</b>{status?.sub ? ` · ${status.sub}` : ''}</p>
-      {allowPush && <label className="mt-2 flex items-center gap-2 text-sm font-semibold"><input type="checkbox" className="size-4 accent-lotus" checked={push} onChange={e => setPush(e.target.checked)} /> 🔔 Also send each change to phones</label>}
+      {allowPush && <label className="mt-2 flex items-center gap-2 text-sm font-semibold"><input type="checkbox" className="size-4 accent-action" checked={push} onChange={e => setPush(e.target.checked)} /> 🔔 Also send each change to phones</label>}
       <div className="mt-3 flex flex-wrap gap-1.5">
         {STATUS_PRESETS.map(([t, s]) => <button key={t} onClick={() => save(t, s)} className="rounded-full border border-line bg-paper px-3 py-1.5 text-xs font-bold">{t}</button>)}
       </div>
@@ -159,7 +159,7 @@ export function Checkins({ hostKey, families }: { hostKey: string; families: Fam
   return (
     <Card>
       <Eyebrow>📍 Check-in & arrivals</Eyebrow>
-      <div className="mt-2 flex gap-2">{DAYS.map(d => <button key={d.id} onClick={() => setDay(d.id)} className={`rounded-full border px-3 py-1.5 text-xs font-bold ${day === d.id ? 'border-lotus bg-lotus text-white' : 'border-line'}`}>{Number(d.date.slice(8))} May</button>)}</div>
+      <div className="mt-2 flex gap-2">{DAYS.map(d => <button key={d.id} onClick={() => setDay(d.id)} className={`rounded-full border px-3 py-1.5 text-xs font-bold ${day === d.id ? 'border-action bg-action text-on-action' : 'border-line'}`}>{Number(d.date.slice(8))} May</button>)}</div>
       <p className="mt-3 font-display text-3xl font-bold tabular-nums text-palm">{heads}<span className="text-base text-muted"> / {expHeads} guests arrived</span></p>
       <p className="text-xs text-muted">{arrived.size} of {expected.length} families who said yes</p>
       {qr && (
@@ -198,7 +198,7 @@ function PhotoModeration({ hostKey }: { hostKey: string }) {
     <Card>
       <Eyebrow>🖼️ Photo moderation</Eyebrow>
       <div className="mt-2 flex gap-2">{(['visible', 'removed', 'hidden'] as const).map(s => (
-        <button key={s} onClick={() => setShow(s)} className={`rounded-full border px-3 py-1.5 text-xs font-bold ${show === s ? 'border-lotus bg-lotus text-white' : 'border-line'}`}>
+        <button key={s} onClick={() => setShow(s)} className={`rounded-full border px-3 py-1.5 text-xs font-bold ${show === s ? 'border-action bg-action text-on-action' : 'border-line'}`}>
           {s === 'visible' ? 'Live' : s === 'removed' ? 'Removed by guest' : 'Hidden by you'} · {count(s)}</button>))}</div>
       <div className="mt-3 grid max-h-[28rem] grid-cols-2 gap-2 overflow-auto">
         {list.map(p => (

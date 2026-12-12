@@ -15,7 +15,7 @@ type Filter = 'all' | 'unopened' | 'opened' | 'replied' | 'archived'
 
 const KEY = 'hs-host-key'
 const SENT = 'hs-host-sent'
-const input = 'w-full rounded-xl border border-line bg-white px-3 py-2.5 text-[15px] outline-none focus:border-lotus'
+const input = 'w-full rounded-xl border border-line bg-white px-3 py-2.5 text-[15px] outline-none focus:border-action'
 const SIDE_LABEL = { groom: 'Hetansh’s side', bride: 'Shrishti’s side', both: 'Both sides' }
 
 const linkFor = (code: string) => `${SITE_URL}#/i/${code}`
@@ -138,7 +138,7 @@ function Console({ dash, hostKey, reload, signOut }: { dash: Dash; hostKey: stri
       <div className="grid grid-cols-2 gap-3">
         {DAYS.map(d => (
           <Card key={d.id} className="!p-4">
-            <p className="text-[11px] font-extrabold uppercase tracking-widest text-lotus">{d.date.slice(8)} May{d.tentative ? ' · tentative' : ''}</p>
+            <p className="text-[11px] font-extrabold uppercase tracking-widest text-gold-deep">{d.date.slice(8)} May{d.tentative ? ' · tentative' : ''}</p>
             <p className="mt-1 font-display text-4xl font-bold tabular-nums text-palm">{stats.perDay[d.id].heads}</p>
             <p className="text-xs font-semibold text-muted">guests coming · {stats.perDay[d.id].yes} families yes, {stats.perDay[d.id].no} no</p>
           </Card>
@@ -184,7 +184,7 @@ function Console({ dash, hostKey, reload, signOut }: { dash: Dash; hostKey: stri
         <input className={`${input} mt-3`} placeholder="Search families" value={q} onChange={e => setQ(e.target.value)} />
         <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto pb-1">
           {(['all', 'unopened', 'opened', 'replied', 'archived'] as Filter[]).map(k => (
-            <button key={k} onClick={() => setFilter(k)} className={`shrink-0 rounded-full border px-3 py-1.5 text-xs font-bold ${filter === k ? 'border-lotus bg-lotus text-white' : 'border-line bg-paper text-ink-soft'}`}>
+            <button key={k} onClick={() => setFilter(k)} className={`shrink-0 rounded-full border px-3 py-1.5 text-xs font-bold ${filter === k ? 'border-action bg-action text-on-action' : 'border-line bg-paper text-ink-soft'}`}>
               {k === 'all' ? 'All' : STATUS_TEXT[k]} · {counts[k]}
             </button>
           ))}
@@ -283,12 +283,12 @@ function FamilyForm({ hostKey, family, onDone }: { hostKey: string; family: Fami
         <input id="fam-phone" inputMode="tel" className={`${input} mt-1`} value={f.phone} onChange={e => setF({ ...f, phone: e.target.value })} placeholder="98xxxxxxxx" />
         <p className="mt-3 text-xs font-bold">Side</p>
         <div className="mt-1 flex flex-wrap gap-2">{(['groom', 'bride', 'both'] as const).map(s => (
-          <button type="button" key={s} onClick={() => setF({ ...f, side: s })} className={`rounded-full border px-3 py-1.5 text-xs font-bold ${f.side === s ? 'border-lotus bg-lotus text-white' : 'border-line'}`}>{SIDE_LABEL[s]}</button>))}</div>
+          <button type="button" key={s} onClick={() => setF({ ...f, side: s })} className={`rounded-full border px-3 py-1.5 text-xs font-bold ${f.side === s ? 'border-action bg-action text-on-action' : 'border-line'}`}>{SIDE_LABEL[s]}</button>))}</div>
         <p className="mt-3 text-xs font-bold">Invited to</p>
         <div className="mt-1 flex flex-wrap gap-2">{DAYS.map(d => {
           const on = f.events.includes(d.id)
           return <button type="button" key={d.id} onClick={() => setF({ ...f, events: on ? f.events.filter(x => x !== d.id) : [...f.events, d.id] })}
-            className={`rounded-full border px-3 py-1.5 text-xs font-bold ${on ? 'border-peacock bg-peacock text-white' : 'border-line'}`}>{d.date.slice(8)} May · {d.title}</button>
+            className={`rounded-full border px-3 py-1.5 text-xs font-bold ${on ? 'border-action bg-action text-on-action' : 'border-line'}`}>{d.date.slice(8)} May · {d.title}</button>
         })}</div>
         <div className="mt-3 flex items-center justify-between"><span className="text-xs font-bold">Max guests</span>
           <div className="flex items-center gap-3">
@@ -358,17 +358,17 @@ function TravelHost({ hostKey }: { hostKey: string }) {
     <Card>
       <div className="flex items-baseline justify-between"><Eyebrow>Travel desk</Eyebrow><span className="text-xs text-muted">{rows.length} plans · {people} people · {pickups.length} pickups</span></div>
       <div className="mt-3 flex gap-2">
-        {[false, true].map(v => <button key={String(v)} onClick={() => setPickupsOnly(v)} className={`rounded-full border px-3 py-1.5 text-xs font-bold ${pickupsOnly === v ? 'border-lotus bg-lotus text-white' : 'border-line'}`}>{v ? `Pickups · ${pickups.length}` : `All arrivals · ${rows.length}`}</button>)}
+        {[false, true].map(v => <button key={String(v)} onClick={() => setPickupsOnly(v)} className={`rounded-full border px-3 py-1.5 text-xs font-bold ${pickupsOnly === v ? 'border-action bg-action text-on-action' : 'border-line'}`}>{v ? `Pickups · ${pickups.length}` : `All arrivals · ${rows.length}`}</button>)}
       </div>
       {!shown.length && <p className="mt-3 text-center text-sm text-muted">No travel plans yet. They’ll appear here once Phase 2 unlocks.</p>}
       <div className="mt-3 space-y-3">
         {Object.entries(byDay).sort(([a], [b]) => a.localeCompare(b)).map(([day, list]) => (
           <div key={day}>
-            <p className="text-xs font-extrabold uppercase tracking-widest text-lotus">{new Date(day + 'T00:00:00+05:30').toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })}</p>
+            <p className="text-xs font-extrabold uppercase tracking-widest text-gold-deep">{new Date(day + 'T00:00:00+05:30').toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })}</p>
             <ul className="mt-1 divide-y divide-line text-sm">{list.map(r => (
               <li key={r.id} className="py-2">
                 <b>{r.arrive_time || '—'}</b> {MODE_ICON[r.mode]} <b>{r.traveller}</b>{r.people > 1 ? ` +${r.people - 1}` : ''} <span className="text-muted">({r.family})</span>
-                {r.need_pickup && <span className="ml-1 rounded-full bg-lotus/15 px-2 py-0.5 text-[10.5px] font-extrabold text-lotus">PICKUP</span>}
+                {r.need_pickup && <span className="ml-1 rounded-full bg-action/15 px-2 py-0.5 text-[10.5px] font-extrabold text-action">PICKUP</span>}
                 <p className="text-xs text-muted">{[r.from_city && `from ${r.from_city}`, r.ref, r.staying_at && `stay: ${r.staying_at}`, r.depart_date && `leaves ${fmt(r.depart_date)}`, r.family_phone && `📞 ${r.family_phone}`].filter(Boolean).join(' · ')}</p>
               </li>))}</ul>
           </div>

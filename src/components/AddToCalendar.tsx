@@ -30,7 +30,7 @@ export function AddToCalendar({ className = '', label = 'Save to my calendar', d
                       <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white text-palm shadow-sm"><Icon name="calendar" className="size-5" /></span>
                       <span className="min-w-0 flex-1"><span className="block">Google Calendar · {Number(d.date.slice(8))} May</span>
                         <span className="block text-xs font-medium text-muted">{d.title}{d.tentative ? ' (tentative)' : ''}</span></span>
-                      <span className="text-lotus">›</span>
+                      <span className="text-action">›</span>
                     </a>
                   ))}
                   <button type="button" onClick={() => { downloadIcs(); setOpen(false) }}
@@ -38,7 +38,7 @@ export function AddToCalendar({ className = '', label = 'Save to my calendar', d
                     <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white text-palm shadow-sm"><Icon name="download" className="size-5" /></span>
                     <span className="min-w-0 flex-1"><span className="block">Apple / Outlook / other</span>
                       <span className="block text-xs font-medium text-muted">Both days in one file, with reminders a week and a day before</span></span>
-                    <span className="text-lotus">↓</span>
+                    <span className="text-action">↓</span>
                   </button>
                 </div>
                 <p className="mt-4 text-center text-xs text-muted">Timings will be updated in the app; your calendar entry links back here.</p>

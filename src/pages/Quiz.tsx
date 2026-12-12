@@ -60,7 +60,7 @@ function QuizGame({ guest }: { guest: Guest }) {
         )}
         {q && (
           <motion.div key={`q${i}`} initial={{ opacity: 0, x: 50 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -50, pointerEvents: 'none' }}>
-            <div className="mb-3 flex gap-1">{COUPLE_QUIZ.map((_, n) => <div key={n} className={`h-1.5 flex-1 rounded-full ${n <= i ? 'bg-lotus' : 'bg-line'}`} />)}</div>
+            <div className="mb-3 flex gap-1">{COUPLE_QUIZ.map((_, n) => <div key={n} className={`h-1.5 flex-1 rounded-full ${n <= i ? 'bg-action' : 'bg-line'}`} />)}</div>
             <Card>
               <Eyebrow>Question {i + 1} of {total}, score {score}</Eyebrow>
               <h2 className="mt-2 font-display text-2xl font-bold leading-snug">{q.q}</h2>

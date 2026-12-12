@@ -84,7 +84,7 @@ function SongList() {
                     <p className="text-xs text-muted">{s.mine ? <>Your song<button onClick={() => remove(s)} className="ml-1 min-h-8 px-2 font-semibold underline">remove</button></> : `Asked by ${s.name}`}</p>
                   </div>
                   <button onClick={() => vote(s, !on)} aria-pressed={on} aria-label={`${on ? 'Take back your vote' : 'Vote'} for ${s.title}, ${votes} ${votes === 1 ? 'vote' : 'votes'}`}
-                    className={`flex min-h-11 min-w-16 shrink-0 items-center justify-center gap-1.5 rounded-full border px-3 text-sm font-bold tabular-nums ${on ? 'border-lotus bg-lotus text-white' : 'border-line bg-paper text-palm'}`}>
+                    className={`flex min-h-11 min-w-16 shrink-0 items-center justify-center gap-1.5 rounded-full border px-3 text-sm font-bold tabular-nums ${on ? 'border-action bg-action text-on-action' : 'border-line bg-paper text-palm'}`}>
                     <Icon name="heart" className="size-4" />{votes}
                   </button>
                 </motion.li>

@@ -11,6 +11,8 @@
   --color-peacock: #12382f;
   --color-peacock-2: #1d5244;
   --color-lotus: #b83254;
+  --color-action: #1f5a41; /* the one colour for anything you tap or have selected */
+  --color-on-action: #ffffff;
   --color-palm: #1f5a41;
   --color-gold: #c9971f;
   --color-gold-deep: #80600f;
@@ -38,10 +40,10 @@ body {
 :focus-visible { outline: 2px solid var(--color-peacock); outline-offset: 2px; box-shadow: 0 0 0 5px var(--color-paper); }
 .night :focus-visible, .bg-peacock :focus-visible, .bg-ink :focus-visible { outline-color: var(--color-gold); box-shadow: none; }
 ::selection { background: var(--color-petal); color: var(--color-ink); }
-input, textarea { caret-color: var(--color-lotus); }
+input, textarea { caret-color: var(--color-action); }
 /* text fields: a visible edge (3:1) on paper */
 input:not([type=checkbox]):not([type=radio]):not([type=range]), textarea, select { border-color: rgb(31 40 35 / .5); }
-input:focus, textarea:focus, select:focus { border-color: var(--color-lotus); }
+input:focus, textarea:focus, select:focus { border-color: var(--color-action); }
 
 /* paper grain on cream pages */
 .paper {
@@ -57,6 +59,9 @@ input:focus, textarea:focus, select:focus { border-color: var(--color-lotus); }
     radial-gradient(ellipse at 50% 120%, #0a231d 0%, transparent 60%),
     var(--color-peacock);
 }
+/* on dark green the action colour turns gold; paper inside it turns back */
+.night, .bg-peacock { --color-action: #e6bd55; --color-on-action: #12382f; }
+.on-paper { --color-action: #1f5a41; --color-on-action: #ffffff; }
 /* foil gold is too dark for text on green: lift it there */
 .night .text-gold { color: #e6bd55; }
 .wavy-frame {

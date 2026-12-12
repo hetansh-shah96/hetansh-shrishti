@@ -17,7 +17,7 @@ export default function Fun() {
         <button onClick={openInstall} className="flex w-full items-center gap-4 rounded-3xl bg-peacock p-4 text-left text-cream">
           <img src={`${import.meta.env.BASE_URL}icon-192.png`} alt="" className="size-12 shrink-0 rounded-2xl" />
           <span className="min-w-0 flex-1"><span className="block font-bold">Install the app</span><span className="block text-sm text-cream/75">On your home screen, with live alerts</span></span>
-          <span className="rounded-full bg-lotus px-4 py-2 text-sm font-bold">Install</span>
+          <span className="rounded-full bg-action text-on-action px-4 py-2 text-sm font-bold">Install</span>
         </button>
       )}
       {(Object.keys(GROUPS) as Group[]).map((g, gi) => (
@@ -30,7 +30,7 @@ export default function Fun() {
                 <Link to={f.to} className="flex min-h-16 items-center gap-4 px-4 py-3 active:bg-cream">
                   <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-petal/60 text-palm"><Icon name={f.icon} className="size-[22px]" /></span>
                   <span className="min-w-0 flex-1"><span className="block font-bold">{f.title}</span><span className="block text-sm text-muted">{f.blurb}</span></span>
-                  <Icon name="arrow" className="size-5 shrink-0 text-lotus" />
+                  <Icon name="arrow" className="size-5 shrink-0 text-action" />
                 </Link>
               </motion.li>
             ))}

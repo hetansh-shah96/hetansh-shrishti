@@ -63,7 +63,7 @@ function Gallery({ guest }: { guest: Guest }) {
         <input ref={cam} type="file" accept="image/*" capture="environment" hidden onChange={e => { onFiles(e.target.files); e.target.value = '' }} />
         <input ref={lib} type="file" accept="image/*" multiple hidden onChange={e => { onFiles(e.target.files); e.target.value = '' }} />
         {busy && (
-          <div className="mt-2"><div className="h-2 overflow-hidden rounded-full bg-line"><motion.div className="h-full bg-lotus" animate={{ width: `${(busy.done / busy.total) * 100}%` }} /></div>
+          <div className="mt-2"><div className="h-2 overflow-hidden rounded-full bg-line"><motion.div className="h-full bg-action" animate={{ width: `${(busy.done / busy.total) * 100}%` }} /></div>
             <p className="mt-1 text-center text-xs text-muted">Uploading {busy.done}/{busy.total}…</p></div>
         )}
       </div>
@@ -71,9 +71,9 @@ function Gallery({ guest }: { guest: Guest }) {
       {/* filters */}
       <div className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-2">
         {[null, ...ALBUMS].map(a => (
-          <button key={a ?? 'all'} onClick={() => setAlbum(a)} className={`shrink-0 rounded-full border px-3 py-1.5 text-xs font-bold ${album === a ? 'border-lotus bg-lotus text-white' : 'border-line bg-paper'}`}>{a ?? 'All'}</button>
+          <button key={a ?? 'all'} onClick={() => setAlbum(a)} className={`shrink-0 rounded-full border px-3 py-1.5 text-xs font-bold ${album === a ? 'border-action bg-action text-on-action' : 'border-line bg-paper'}`}>{a ?? 'All'}</button>
         ))}
-        <button onClick={() => setMineOnly(m => !m)} className={`shrink-0 rounded-full border px-3 py-1.5 text-xs font-bold ${mineOnly ? 'border-peacock bg-peacock text-white' : 'border-line bg-paper'}`}>Mine</button>
+        <button onClick={() => setMineOnly(m => !m)} className={`shrink-0 rounded-full border px-3 py-1.5 text-xs font-bold ${mineOnly ? 'border-action bg-action text-on-action' : 'border-line bg-paper'}`}>Mine</button>
       </div>
 
       <div className="mt-1 grid grid-cols-3 gap-1 overflow-hidden rounded-2xl">
@@ -122,7 +122,7 @@ function Lightbox({ photo, onClose }: { photo: Photo; guest: Guest; onClose: (ch
         <motion.button whileTap={{ scale: 1.3 }} onClick={like} className="rounded-full bg-white/15 px-4 py-2.5 font-bold">{liked ? '❤️' : '🤍'} {likes}</motion.button>
         <a href={photoUrl(photo.path)} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-white/15 px-4 py-2.5 font-bold"><Icon name="download" className="size-[18px]" />Save</a>
         {photo.mine && (confirm
-          ? <button onClick={remove} className="rounded-full bg-lotus px-4 py-2.5 font-bold">Yes, remove</button>
+          ? <button onClick={remove} className="rounded-full bg-lotus px-4 py-2.5 font-bold text-white">Yes, remove</button>
           : <button onClick={() => setConfirm(true)} className="min-h-11 rounded-full bg-white/15 px-4 py-2.5 font-bold">Remove</button>)}
       </div>
     </motion.div>

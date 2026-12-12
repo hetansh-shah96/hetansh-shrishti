@@ -15,7 +15,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode; resetKey?: s
         <p className="text-4xl">🪔</p>
         <h2 className="mt-2 font-display text-2xl text-ink">A tiny hiccup</h2>
         <p className="mt-2 text-sm text-muted">The app has a fresh update. Tap below to load it.</p>
-        <button type="button" onClick={() => location.reload()} className="mt-4 rounded-full bg-lotus px-6 py-3 font-bold text-white">Reload</button>
+        <button type="button" onClick={() => location.reload()} className="mt-4 rounded-full bg-action px-6 py-3 font-bold text-on-action">Reload</button>
       </div>
     )
   }

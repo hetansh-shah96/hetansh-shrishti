@@ -96,7 +96,7 @@ function TravelDesk() {
                 </div>
                 <p className="text-sm text-ink-soft">{dayLabel(p.arrive_date)}{p.arrive_time ? `, ${p.arrive_time}` : ''}{p.from_city ? ` · from ${p.from_city}` : ''}{p.ref ? ` · ${p.ref}` : ''}</p>
                 <p className="mt-1 flex flex-wrap gap-1.5 text-xs font-bold">
-                  {p.need_pickup && <span className="rounded-full bg-lotus/15 px-2 py-0.5 text-lotus">pickup requested</span>}
+                  {p.need_pickup && <span className="rounded-full bg-action/15 px-2 py-0.5 text-action">pickup requested</span>}
                   {p.share_cab && <span className="rounded-full bg-leaf/20 px-2 py-0.5 text-[#2f6b3a]">open to cab-share</span>}
                   {p.staying_at && <span className="rounded-full bg-line px-2 py-0.5 text-muted">staying: {p.staying_at}</span>}
                 </p>
@@ -122,7 +122,7 @@ function TravelDesk() {
           <div className="mt-3 space-y-4">
             {byDay.map(([day, rows]) => (
               <div key={day}>
-                <p className="text-sm font-bold text-lotus">{dayLabel(day)}</p>
+                <p className="text-sm font-bold text-gold-deep">{dayLabel(day)}</p>
                 <ul className="mt-1.5 space-y-1.5">
                   {rows.map((b, i) => (
                     <motion.li key={b.id} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.03 }}
@@ -148,9 +148,9 @@ function TravelDesk() {
             <li key={h.name}>
               <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.name + ' ' + h.area + ' Mumbai')}`} target="_blank" rel="noreferrer"
                 className="flex items-start gap-3 py-3">
-                <span className={`mt-0.5 shrink-0 rounded-full px-2 py-0.5 text-xs font-bold ${h.tier === 'Closest' ? 'bg-lotus text-white' : h.tier === 'Premium' ? 'bg-gold text-peacock' : 'bg-line text-ink-soft'}`}>{h.tier}</span>
+                <span className={`mt-0.5 shrink-0 rounded-full px-2 py-0.5 text-xs font-bold ${h.tier === 'Closest' ? 'bg-action text-on-action' : h.tier === 'Premium' ? 'bg-gold text-peacock' : 'bg-line text-ink-soft'}`}>{h.tier}</span>
                 <span className="min-w-0 flex-1"><span className="block font-bold">{h.name}</span><span className="block text-xs text-muted">{h.area}</span><span className="mt-0.5 block text-sm text-ink-soft">{h.note}</span></span>
-                <Icon name="pin" className="size-[18px] shrink-0 text-lotus" />
+                <Icon name="pin" className="size-[18px] shrink-0 text-action" />
               </a>
             </li>
           ))}
@@ -192,7 +192,7 @@ function PlanForm({ code, plan, onDone }: { code: string; plan: Plan | null; onD
             <input id="t-people" type="number" min={1} max={30} className={`${input} mt-1 w-20`} value={f.people} onChange={e => set('people', Number(e.target.value))} /></div>
         </div>
         <div className="flex flex-wrap gap-1.5">{MODES.map(m => (
-          <button type="button" key={m.id} onClick={() => set('mode', m.id)} className={`rounded-full border px-3 py-1.5 text-xs font-bold ${f.mode === m.id ? 'border-lotus bg-lotus text-white' : 'border-line bg-paper'}`}>{m.icon} {m.label}</button>))}</div>
+          <button type="button" key={m.id} onClick={() => set('mode', m.id)} className={`rounded-full border px-3 py-1.5 text-xs font-bold ${f.mode === m.id ? 'border-action bg-action text-on-action' : 'border-line bg-paper'}`}>{m.icon} {m.label}</button>))}</div>
         <div className="grid grid-cols-2 gap-2">
           <div><label className="text-xs font-bold" htmlFor="t-date">Arriving on</label><input id="t-date" type="date" className={`${input} mt-1`} value={f.arrive_date} onChange={e => set('arrive_date', e.target.value)} required /></div>
           <div><label className="text-xs font-bold" htmlFor="t-time">At (approx.)</label><input id="t-time" type="time" className={`${input} mt-1`} value={f.arrive_time} onChange={e => set('arrive_time', e.target.value)} /></div>
@@ -209,8 +209,8 @@ function PlanForm({ code, plan, onDone }: { code: string; plan: Plan | null; onD
         </div>
         {f.mode !== 'local' && (
           <div className="space-y-1.5">
-            <label className="check flex items-center gap-2 text-sm font-semibold"><input type="checkbox" className="size-4 accent-lotus" checked={f.need_pickup} onChange={e => set('need_pickup', e.target.checked)} /> Please arrange a pickup for us</label>
-            <label className="check flex items-center gap-2 text-sm font-semibold"><input type="checkbox" className="size-4 accent-lotus" checked={f.share_cab} onChange={e => set('share_cab', e.target.checked)} /> Happy to share a cab with others</label>
+            <label className="check flex items-center gap-2 text-sm font-semibold"><input type="checkbox" className="size-4 accent-action" checked={f.need_pickup} onChange={e => set('need_pickup', e.target.checked)} /> Please arrange a pickup for us</label>
+            <label className="check flex items-center gap-2 text-sm font-semibold"><input type="checkbox" className="size-4 accent-action" checked={f.share_cab} onChange={e => set('share_cab', e.target.checked)} /> Happy to share a cab with others</label>
           </div>
         )}
         <div className="grid grid-cols-2 gap-2"><Btn type="submit" disabled={busy}>{busy ? 'Saving…' : 'Save'}</Btn><Btn variant="ghost" onClick={() => onDone(false)}>Cancel</Btn></div>

@@ -39,7 +39,7 @@ function LiveScreen() {
 
       {latest && (
         <Card><Eyebrow>Latest update</Eyebrow><H3 className="mt-1">{latest.title}</H3>{latest.body && <p className="mt-1 whitespace-pre-line text-sm text-ink-soft">{latest.body}</p>}
-          <a href="#/chat" className="mt-1 inline-block py-2 text-sm font-bold text-lotus">All updates ›</a></Card>
+          <a href="#/chat" className="mt-1 inline-block py-2 text-sm font-bold text-action">All updates ›</a></Card>
       )}
 
       <JoinGate why="Reactions">{() => <ReactionPad />}</JoinGate>

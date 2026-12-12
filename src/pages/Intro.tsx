@@ -55,7 +55,7 @@ export default function Intro({ next = '/home' }: { next?: string }) {
         transition={open ? { type: 'spring', stiffness: 80, damping: 16 } : { duration: 4, repeat: Infinity, ease: 'easeInOut' }}>
         <Rod />
         {/* parchment: grows from a sliver to full height */}
-        <motion.div className="relative mx-auto w-[84%] overflow-hidden bg-[linear-gradient(90deg,#efe6d3,#fbf8f3_12%,#fffefb_50%,#fbf8f3_88%,#efe6d3)] text-peacock shadow-[inset_0_10px_14px_-10px_rgba(0,0,0,.35),inset_0_-10px_14px_-10px_rgba(0,0,0,.35)]"
+        <motion.div className="on-paper relative mx-auto w-[84%] overflow-hidden bg-[linear-gradient(90deg,#efe6d3,#fbf8f3_12%,#fffefb_50%,#fbf8f3_88%,#efe6d3)] text-peacock shadow-[inset_0_10px_14px_-10px_rgba(0,0,0,.35),inset_0_-10px_14px_-10px_rgba(0,0,0,.35)]"
           initial={{ height: 34 }} animate={{ height: open ? 'min(80vh, 600px)' : 34 }}
           transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1], delay: open ? 0.35 : 0 }}>
           <div className="absolute inset-2 rounded-sm border-2 border-double border-gold/70" />
@@ -73,7 +73,7 @@ export default function Intro({ next = '/home' }: { next?: string }) {
               <motion.div {...line(2.8)} className="mt-auto w-full space-y-2">
                 <AddToCalendar className="w-full !py-2.5" />
                 <motion.button onClick={() => setStage('story')} whileTap={{ scale: 0.95 }} animate={{ scale: [1, 1.03, 1] }} transition={{ duration: 1.8, repeat: Infinity, delay: 3.2 }}
-                  className="w-full rounded-full bg-lotus px-6 py-3 text-sm font-extrabold text-white shadow-[0_10px_24px_-10px_rgba(184,50,84,.8)]">
+                  className="w-full rounded-full bg-action px-6 py-3 text-sm font-extrabold text-on-action shadow-[0_10px_24px_-10px_rgba(18,56,47,.7)]">
                   Watch our story ✨
                 </motion.button>
                 <button onClick={done} className="px-4 py-2.5 text-xs font-semibold text-muted underline underline-offset-4">Skip to the details</button>

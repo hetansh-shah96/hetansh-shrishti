@@ -15,7 +15,7 @@ function Avatar({ p, side }: { p: Person; side: Side }) {
       {side === 'groom' ? <Hetansh outfit="festive" className="-mt-0.5 w-11" /> : <Shrishti outfit="festive" className="-mt-0.5 w-11" />}
     </div>
   )
-  return <div className={`mx-auto grid size-11 place-items-center rounded-full font-display text-lg font-bold text-white ${side === 'groom' ? 'bg-lotus' : 'bg-palm'}`}>{p.name.slice(0, 1)}</div>
+  return <div className={`mx-auto grid size-11 place-items-center rounded-full font-display text-lg font-bold text-white bg-palm`}>{p.name.slice(0, 1)}</div>
 }
 
 function PersonCard({ p, side, onOpen }: { p: Person; side: Side; onOpen: (p: Person) => void }) {
@@ -60,7 +60,7 @@ function Tree() {
       <div className="relative grid grid-cols-2 rounded-full border border-line bg-paper p-1">
         {(['groom', 'bride'] as Side[]).map(s => (
           <button key={s} onClick={() => setSide(s)} className="relative z-10 py-2 text-sm font-bold">
-            {side === s && <motion.span layoutId="side-pill" className="absolute inset-0 -z-10 rounded-full bg-lotus" transition={{ type: 'spring', stiffness: 400, damping: 30 }} />}
+            {side === s && <motion.span layoutId="side-pill" className="absolute inset-0 -z-10 rounded-full bg-action" transition={{ type: 'spring', stiffness: 400, damping: 30 }} />}
             <span className={side === s ? 'text-white' : 'text-ink-soft'}>{FAMILY_TREE[s].label}</span>
           </button>
         ))}

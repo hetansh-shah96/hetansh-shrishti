@@ -73,7 +73,7 @@ function AskRsvp({ inv, to }: { inv: Invite | null; to: string }) {
     <div>
       {inv && <p className="mb-2 px-1 font-display text-2xl font-bold">Kem cho, {inv.display_name}</p>}
       <div className="grid grid-cols-2 gap-2.5">
-        <Link to={to} className="flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-lotus px-4 py-3 text-center font-bold text-white"><Icon name="envelope" className="size-5" />RSVP</Link>
+        <Link to={to} className="flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-action px-4 py-3 text-center font-bold text-on-action"><Icon name="envelope" className="size-5" />RSVP</Link>
         <Link to="/schedule" className="flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-line bg-paper px-4 py-3 text-center font-bold text-palm"><Icon name="calendar" className="size-5" />Dates & venue</Link>
       </div>
     </div>
@@ -102,7 +102,7 @@ function Faq() {
         {FAQ.map((f, i) => (
           <div key={f.q}>
             <button className="flex min-h-12 w-full items-center justify-between gap-3 py-3 text-left font-bold" onClick={() => setOpen(open === i ? null : i)} aria-expanded={open === i}>
-              {f.q}<motion.span animate={{ rotate: open === i ? 45 : 0 }} className="text-xl text-lotus">+</motion.span>
+              {f.q}<motion.span animate={{ rotate: open === i ? 45 : 0 }} className="text-xl text-action">+</motion.span>
             </button>
             <AnimatePresence initial={false}>
               {open === i && (

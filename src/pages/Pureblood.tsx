@@ -83,7 +83,7 @@ export default function Pureblood() {
         {step === 'quiz' && (
           <motion.div key={`q${qi}`} initial={{ opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -60, pointerEvents: 'none' }} transition={{ type: 'spring', stiffness: 200, damping: 22 }}>
             <div className="mb-3 flex gap-1.5">
-              {PUREBLOOD_QUIZ.map((_, i) => <div key={i} className={`h-1.5 flex-1 rounded-full ${i <= qi ? 'bg-lotus' : 'bg-line'}`} />)}
+              {PUREBLOOD_QUIZ.map((_, i) => <div key={i} className={`h-1.5 flex-1 rounded-full ${i <= qi ? 'bg-action' : 'bg-line'}`} />)}
             </div>
             <Card>
               <Eyebrow>Question {qi + 1} of {PUREBLOOD_QUIZ.length}</Eyebrow>
@@ -93,7 +93,7 @@ export default function Pureblood() {
                   <motion.button key={o.label} onClick={() => answer(o.value)}
                     initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06 }}
                     whileHover={{ x: 4 }} whileTap={{ scale: 0.97 }}
-                    className="rounded-2xl border border-line bg-cream px-4 py-3.5 text-left font-semibold hover:border-lotus">
+                    className="rounded-2xl border border-line bg-cream px-4 py-3.5 text-left font-semibold hover:border-action">
                     {o.label}
                   </motion.button>
                 ))}

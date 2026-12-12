@@ -48,7 +48,7 @@ function ChatRoom({ guest }: { guest: Guest }) {
       </div>
       <div className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-2">
         {[{ id: 'news', name: 'Updates' } as const, ...CHANNELS].map(c => (
-          <button key={c.id} onClick={() => setChannel(c.id)} className={`relative min-h-11 shrink-0 rounded-full border px-4 py-2 text-sm font-bold ${channel === c.id ? 'border-lotus bg-lotus text-white' : 'border-line bg-paper text-ink-soft'}`}>
+          <button key={c.id} onClick={() => setChannel(c.id)} className={`relative min-h-11 shrink-0 rounded-full border px-4 py-2 text-sm font-bold ${channel === c.id ? 'border-action bg-action text-on-action' : 'border-line bg-paper text-ink-soft'}`}>
             {c.name}
             {c.id === 'news' && unread > 0 && channel !== 'news' && <span className="absolute -right-1 -top-1 rounded-full bg-lotus px-1.5 text-xs font-bold text-white">{unread}</span>}
           </button>
@@ -87,7 +87,7 @@ function ChatRoom({ guest }: { guest: Guest }) {
             <div className="flex w-full max-w-[528px] gap-2">
               <input id="chat-input" value={text} onChange={e => setText(e.target.value)} maxLength={1000} placeholder={`Message ${CHANNELS.find(c => c.id === channel)?.name ?? 'everyone'}`}
                 className="min-w-0 flex-1 rounded-full border border-line bg-paper px-4 py-3 text-[15px]" />
-              <motion.button whileTap={{ scale: 0.9 }} type="submit" className="grid size-12 shrink-0 place-items-center rounded-full bg-lotus text-lg text-white" aria-label="Send"><Icon name="send" className="size-5" /></motion.button>
+              <motion.button whileTap={{ scale: 0.9 }} type="submit" className="grid size-12 shrink-0 place-items-center rounded-full bg-action text-lg text-on-action" aria-label="Send"><Icon name="send" className="size-5" /></motion.button>
             </div>
           </form>
         </>

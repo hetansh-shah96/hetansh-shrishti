@@ -2,6 +2,8 @@
 name: Hetansh & Shrishti
 description: The guest app for a Gujarati Vaishnav wedding, 28–29 May 2027, Mumbai
 colors:
+  action: "#1f5a41"
+  action-on-dark: "#e6bd55"
   lotus: "#b83254"
   palm: "#1f5a41"
   peacock: "#12382f"
@@ -61,7 +63,7 @@ spacing:
   section: "24px"
 components:
   button-primary:
-    backgroundColor: "{colors.lotus}"
+    backgroundColor: "{colors.action}"
     textColor: "#ffffff"
     rounded: "{rounded.pill}"
     padding: "12px 20px"
@@ -96,7 +98,7 @@ components:
     rounded: "{rounded.md}"
     size: "40px"
   chip-selected:
-    backgroundColor: "{colors.lotus}"
+    backgroundColor: "{colors.action}"
     textColor: "#ffffff"
     rounded: "{rounded.pill}"
     height: "44px"
@@ -115,7 +117,7 @@ The celebration lives in specific places, not everywhere. The opening invitation
 This is a phone app first. It runs in a 560px column, installs to the home screen, and respects the iPhone notch and home indicator.
 
 **Key Characteristics:**
-- Cream paper ground, green-black ink, a single lotus accent for action
+- Cream paper ground, green-black ink, a single green for action
 - Bodoni Moda headlines over Manrope body text
 - Line icons for navigation and features; emoji only as content or play
 - Sentence-case labels; no spaced-out capitals on everyday screens
@@ -123,10 +125,15 @@ This is a phone app first. It runs in a 560px column, installs to the home scree
 
 ## Colors
 
-A warm wedding-card palette: cream and paper grounds, green-black ink, one lotus rose for action, gold reserved for foil and ceremony.
+A warm wedding-card palette: cream and paper grounds, green-black ink, one green for action, gold reserved for foil and ceremony.
 
 ### Primary
-- **Lotus Rose** (#b83254): every primary action (RSVP, Send, Install, Continue), the active tab line, selected chips, links. A deepened lotus pink from the crest; 5.4:1 on cream.
+- **Action Green** (#1f5a41, `bg-action text-on-action`): every button, selected chip or tab, link and arrow. On dark green surfaces (`.night`, `.bg-peacock`) the same token turns **gold** (#e6bd55) with dark green text, automatically.
+
+**One action colour.** Never mix pink and green buttons.
+
+### Accent
+- **Lotus Rose** (#b83254): the flower note only: the hand-written lines, magazine accents, hearts, the ribbon and wax seal, unread and live dots, errors and "Yes, remove". Never an ordinary button.
 
 ### Secondary
 - **Palm Green** (#1f5a41): ghost-button text, section labels ("Plan your visit", "Next up"), icon strokes in feature tiles.
@@ -149,7 +156,7 @@ A warm wedding-card palette: cream and paper grounds, green-black ink, one lotus
 - **Team Hetansh green** (#1f6b45) works as both fill and text.
 - **Team Shrishti gold** (#d4a20f) is a fill colour only. Its text uses **#7d5e12**.
 
-**The One Ink Rule.** Lotus is the only colour that means "tap here". Gold decorates; it never marks an action.
+**The One Ink Rule.** Action green (gold on dark) is the only colour that means "tap here". Gold decorates; it never marks an action.
 
 **The Foil Rule.** Gold-on-cream text is decoration, not information. Anything a guest must read in gold uses Antique Gold (#80600f) or darker.
 
@@ -196,13 +203,13 @@ Soft, generous rounding that echoes a die-cut card: 24px on cards and grouped li
 
 ### Buttons
 - **Shape:** full pill (9999px), at least 44px tall.
-- **Primary:** lotus fill, white 14px bold text, 12px × 20px padding. One recipe everywhere; the old gold button maps to it.
+- **Primary:** action green fill, white 14px bold text, 12px × 20px padding. One recipe everywhere; the old gold button maps to it.
 - **Ghost:** paper fill, ink border at 20%, palm green text.
 - **Disabled:** line-coloured fill with muted text and a not-allowed cursor. Never just faded opacity.
 - **Press:** scales to 0.95. **Focus:** 2px deep green outline with a 5px paper halo; gold outline on dark green.
 
 ### Chips
-- **Style:** pills at least 44px tall. Unselected: paper with a line border and ink-soft text. Selected: lotus fill with white text (deep green for secondary groups such as "Travelling from").
+- **Style:** pills at least 44px tall. Unselected: paper with a line border and ink-soft text. Selected: action green fill with white text (deep green for secondary groups such as "Travelling from").
 
 ### Cards / Containers
 - **Corner Style:** 24px.
@@ -212,12 +219,12 @@ Soft, generous rounding that echoes a die-cut card: 24px on cards and grouped li
 - **Internal Padding:** 20px.
 
 ### Inputs / Fields
-- **Style:** paper background, ink border at 28%, 12px radius, 12px padding, 16px text, lotus caret.
-- **Focus:** border turns lotus, plus the deep green focus ring.
-- **Error:** inline message with `role="alert"` under the field group; unanswered RSVP days get a 2px lotus ring.
+- **Style:** paper background, ink border at 28%, 12px radius, 12px padding, 16px text, action green caret.
+- **Focus:** border turns action green, plus the deep green focus ring.
+- **Error:** inline message with `role="alert"` under the field group; unanswered RSVP days get a 2px action green ring.
 
 ### Navigation
-- **Tab bar:** five tabs (Home, Schedule, RSVP, Chat, More), paper at 95% with blur, top border ink at 15%. 24px line icons with a 1.8 stroke and 12px bold labels. Inactive tabs are muted; the active tab is ink with a 3px lotus line that slides between tabs. Unread is a small lotus dot.
+- **Tab bar:** five tabs (Home, Schedule, RSVP, Chat, More), paper at 95% with blur, top border ink at 15%. 24px line icons with a 1.8 stroke and 12px bold labels. Inactive tabs are muted; the active tab is ink with a 3px action green line that slides between tabs. Unread is a small action green dot.
 - **More:** one grouped list: Plan your visit / Games & keepsakes / On the wedding days.
 
 ### Top bar
@@ -227,7 +234,7 @@ Every guest screen (not the host console or check-in) opens with a slim bar: the
 Two tiles, 28 and 29. The chosen one is peacock green with a gold numeral. Plan, outfit, venue and rituals below all follow the chosen day; never stack both days. One dress code per day, because guests don't change between events.
 
 ### Feature row (signature)
-A 64px row: a 40px petal icon tile with a palm green line icon, a bold title, a muted one-line blurb, and a lotus arrow. Rows sit inside one 24px-rounded paper group, separated by line dividers.
+A 64px row: a 40px petal icon tile with a palm green line icon, a bold title, a muted one-line blurb, and a action green arrow. Rows sit inside one 24px-rounded paper group, separated by line dividers.
 
 ### Feature tile (Home)
 A paper tile with 16px corners, line border, a 40px petal icon tile, and a 13px bold short name, at least 96px tall, three per row. Wedding-day features add a muted "from 28 May" line until wedding week.
@@ -236,7 +243,7 @@ A paper tile with 16px corners, line border, a 40px petal icon tile, and a 13px 
 Wedding-day features opened before wedding week show a card with a large icon tile, a display title, a one-line teaser and a "Comes alive on 28–29 May" pill. Never an empty screen or a padlock.
 
 ### Install sheet
-An Android-style bottom sheet: cream, 28px top corners, a drag handle, the app icon, and a "Not now" plus lotus primary pair. It never opens over the invite or the RSVP.
+An Android-style bottom sheet: cream, 28px top corners, a drag handle, the app icon, and a "Not now" plus action green primary pair. It never opens over the invite or the RSVP.
 
 ### Logo (final, Dec 2026)
 - **Crest** (`src/assets/crest.webp`): gold SH in a lotus wreath with peacocks and mandapa. Ivory or paper grounds only: its white flowers and pavilion are not cut for dark. On photos or dark, seat it in an ivory, gold-ringed circle.
@@ -247,7 +254,7 @@ An Android-style bottom sheet: cream, 28px top corners, a drag handle, the app i
 ## Do's and Don'ts
 
 ### Do:
-- **Do** use lotus (#b83254) for every primary action and nothing decorative.
+- **Do** use action green (#1f5a41) for everything tappable.
 - **Do** use the shared line icons (24px, 1.8 stroke) for navigation, features and buttons.
 - **Do** keep emoji to content and play: chat messages, team badges, quiz answers, house results.
 - **Do** keep text at 12px or larger, inputs at 16px, and tap targets at 44px or larger.

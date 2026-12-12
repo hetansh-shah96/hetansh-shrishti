@@ -118,7 +118,7 @@ export default function Rsvp() {
                 <button onClick={openInstall} className="mt-3 flex w-full items-center gap-3 rounded-2xl border border-white/20 bg-white/10 p-3 text-left">
                   <img src={`${import.meta.env.BASE_URL}icon-192.png`} alt="" className="size-11 shrink-0 rounded-xl" />
                   <span className="min-w-0 flex-1"><span className="block font-bold">Get the app on your phone</span><span className="block text-xs text-white/70">Live updates on the day, works with poor signal</span></span>
-                  <span className="shrink-0 rounded-full bg-lotus px-4 py-2 text-sm font-bold">Install</span>
+                  <span className="shrink-0 rounded-full bg-action text-on-action px-4 py-2 text-sm font-bold">Install</span>
                 </button>
               )}
               {anyYes && <div className="mt-3 text-left"><PushToggle dark /></div>}
@@ -141,14 +141,14 @@ export default function Rsvp() {
                 const ev = f.events[d.id]
                 return (
                   <div key={d.id} className={`mt-5 border-t border-line pt-4 ${error && ev.coming == null ? '-mx-2 rounded-2xl px-2 pb-2 ring-2 ring-lotus' : ''}`}>
-                    <p className="text-sm font-bold text-lotus">{d.label}</p>
+                    <p className="text-sm font-bold text-gold-deep">{d.label}</p>
                     <p className="font-bold">{d.title} {d.tentative && <span className="text-xs font-semibold text-muted">(tentative)</span>}</p>
                     <div className="mt-2 grid grid-cols-2 gap-2">
                       {[true, false].map(v => (
                         <motion.button type="button" key={String(v)} whileTap={{ scale: 0.95 }}
                           aria-pressed={ev.coming === v}
                           onClick={() => setDay(d.id, { coming: v, count: v ? ev.count ?? Math.min(2, max) : ev.count })}
-                          className={`min-h-11 rounded-xl border py-2.5 text-sm font-bold transition ${ev.coming === v ? (v ? 'border-lotus bg-lotus text-white' : 'border-ink bg-ink text-white') : 'border-line bg-paper text-ink-soft'}`}>
+                          className={`min-h-11 rounded-xl border py-2.5 text-sm font-bold transition ${ev.coming === v ? (v ? 'border-action bg-action text-on-action' : 'border-action bg-action text-on-action') : 'border-line bg-paper text-ink-soft'}`}>
                           {v ? 'Joyfully yes' : 'Sadly no'}
                         </motion.button>
                       ))}
@@ -171,14 +171,14 @@ export default function Rsvp() {
               <div className="flex flex-wrap gap-2">
                 {DIETS.map(d => (
                   <button type="button" key={d} onClick={() => setF({ ...f, dietary: d })}
-                    className={`rounded-full border px-3 py-1.5 text-xs font-bold ${f.dietary === d ? 'border-lotus bg-lotus text-white' : 'border-line bg-paper'}`}>{d}</button>
+                    className={`rounded-full border px-3 py-1.5 text-xs font-bold ${f.dietary === d ? 'border-action bg-action text-on-action' : 'border-line bg-paper'}`}>{d}</button>
                 ))}
               </div>
               <label className={label}>Travelling from</label>
               <div className="flex flex-wrap gap-2">
                 {FROM.map(d => (
                   <button type="button" key={d} onClick={() => setF({ ...f, coming_from: d })}
-                    className={`rounded-full border px-3 py-1.5 text-xs font-bold ${f.coming_from === d ? 'border-peacock bg-peacock text-white' : 'border-line bg-paper'}`}>{d}</button>
+                    className={`rounded-full border px-3 py-1.5 text-xs font-bold ${f.coming_from === d ? 'border-action bg-action text-on-action' : 'border-line bg-paper'}`}>{d}</button>
                 ))}
               </div>
               <label className={label} htmlFor="song">A song for the DJ night (optional)</label>

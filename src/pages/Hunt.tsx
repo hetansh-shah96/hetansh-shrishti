@@ -48,7 +48,7 @@ function HuntList({ guest }: { guest: Guest }) {
         <p className="mt-1 text-sm text-muted">Each photo also goes into the “Scavenger Hunt” album for everyone to see.</p></div>
       <Card className="!p-4">
         <div className="flex items-baseline justify-between"><span className="text-sm font-bold">Your points</span><span className="font-display text-3xl font-bold text-palm tabular-nums">{points}<span className="text-base text-muted">/{max}</span></span></div>
-        <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-line"><motion.div className="h-full bg-lotus" animate={{ width: `${(points / max) * 100}%` }} /></div>
+        <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-line"><motion.div className="h-full bg-action" animate={{ width: `${(points / max) * 100}%` }} /></div>
       </Card>
       <input ref={input} type="file" accept="image/*" capture="environment" hidden onChange={e => { onFile(e.target.files?.[0]); e.target.value = '' }} />
       <div className="grid gap-2.5">
