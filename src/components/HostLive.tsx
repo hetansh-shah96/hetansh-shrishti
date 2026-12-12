@@ -94,7 +94,7 @@ function Announce({ hostKey }: { hostKey: string }) {
           <Btn type="submit" disabled={!title.trim()}>Post</Btn></div>
       </form>
       {!!stats?.recent?.length && <p className="mt-2 text-xs text-muted">Last push: “{stats.recent[0].title}” → {stats.recent[0].sent} delivered{stats.recent[0].failed ? `, ${stats.recent[0].failed} failed` : ''}</p>}
-      <button type="button" className="mt-2 py-2 text-xs font-bold text-action underline" onClick={async () => { try { const r = await sendPush(hostKey, 'Test alert from Hetansh & Shrishti 🔔', 'If you see this, alerts work!'); toast(`Test sent to ${r.sent} phone(s)`); setNonce(n => n + 1) } catch { toast('Test push failed') } }}>Send a test alert to all subscribed phones</button>
+      <button type="button" className="mt-2 py-2 text-xs font-bold text-action underline" onClick={async () => { try { const r = await sendPush(hostKey, 'Test alert from Shrishti & Hetansh 🔔', 'If you see this, alerts work!'); toast(`Test sent to ${r.sent} phone(s)`); setNonce(n => n + 1) } catch { toast('Test push failed') } }}>Send a test alert to all subscribed phones</button>
       <ul className="mt-3 divide-y divide-line text-sm">
         {(list ?? []).slice(0, 8).map(a => (
           <li key={a.id} className="space-y-2 py-3">

@@ -64,7 +64,7 @@ export default function Intro({ next = '/home' }: { next?: string }) {
               <motion.img {...line(1.2)} src={crest} alt="SH, with love from the Shahs" width={752} height={612} className="h-[clamp(56px,calc(30vh-132px),130px)] w-auto" />
               <motion.p {...line(1.45)} className="mt-1 font-hand text-3xl text-lotus">Save the Date</motion.p>
               <motion.h2 {...line(1.7)} className="mt-1 font-display text-[2.6rem] font-bold leading-[0.95]">
-                {COUPLE.groom}<br /><span className="gold-text italic font-normal">&amp;</span> {COUPLE.bride}
+                {COUPLE.bride}<br /><span className="gold-text italic font-normal">&amp;</span> {COUPLE.groom}
               </motion.h2>
               <motion.p {...line(2)} className="mt-2 font-hand text-2xl text-ink-soft">are getting married!</motion.p>
               <motion.div {...line(2.25)} className="my-3 h-px w-16 bg-gold" />

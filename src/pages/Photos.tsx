@@ -86,7 +86,7 @@ function Gallery({ guest }: { guest: Guest }) {
         ))}
       </div>
       {photos && !shown.length && <p className="py-12 text-center text-sm text-muted">No photos here yet. Be the first to add one!</p>}
-      <p className="mt-3 text-center text-xs text-muted">You can remove your own photos. Only Hetansh & Shrishti can hide or move others’.</p>
+      <p className="mt-3 text-center text-xs text-muted">You can remove your own photos. Only Shrishti & Hetansh can hide or move others’.</p>
 
       {createPortal(<AnimatePresence>{open && <Lightbox key={open.id} photo={open} guest={guest} onClose={changed => { setOpen(null); if (changed) setNonce(n => n + 1) }} />}</AnimatePresence>, document.body)}
     </div>
@@ -106,7 +106,7 @@ function Lightbox({ photo, onClose }: { photo: Photo; guest: Guest; onClose: (ch
   const remove = async () => {
     const { error } = await sb.rpc('photo_remove_own', { p_token: guestToken(), p_id: photo.id })
     if (error) return toast('Could not remove, try again')
-    toast('Removed. Ask Hetansh or Shrishti if you need it back'); onClose(true)
+    toast('Removed. Ask Shrishti or Hetansh if you need it back'); onClose(true)
   }
   return (
     <motion.div className="fixed inset-0 z-[70] flex flex-col bg-black/95 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-white" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>

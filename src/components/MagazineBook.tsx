@@ -82,7 +82,7 @@ export function MagazineBook() {
         <Page hard>
           {/* The photo sits lower so the masthead stays clear of both faces; a second copy continues the curtain above it. */}
           <img src={engagement} alt="" className="absolute inset-0 h-full w-full object-cover object-top" />
-          <img src={engagement} alt="Hetansh and Shrishti" className="absolute inset-x-0 bottom-0 h-[92%] w-full object-cover object-bottom [mask-image:linear-gradient(transparent,#000_9%)]" />
+          <img src={engagement} alt="Shrishti and Hetansh" className="absolute inset-x-0 bottom-0 h-[92%] w-full object-cover object-bottom [mask-image:linear-gradient(transparent,#000_9%)]" />
           <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,.45),transparent_32%,transparent_52%,rgba(0,0,0,.82))]" />
           <div className="absolute inset-x-0 top-0 p-5 text-cream">
             <div className="flex justify-between kicker text-cream/85"><span>Issue 01</span><span>May 2027 · Mumbai</span></div>
@@ -90,7 +90,7 @@ export function MagazineBook() {
           </div>
           <span className="absolute right-3 top-[43%] grid size-24 place-items-center rounded-full border-2 border-gold bg-cream shadow-xl"><img src={crest} alt="SH crest" className="w-[74px]" /></span>
           <div className="absolute inset-x-0 bottom-0 p-5 text-cream">
-            <p className="font-display text-[2.6rem] font-bold leading-[.92]">{COUPLE.groom}<br /><span className="italic font-normal text-[#e9bf52]">&amp;</span> {COUPLE.bride}</p>
+            <p className="font-display text-[2.6rem] font-bold leading-[.92]">{COUPLE.bride}<br /><span className="italic font-normal text-[#e9bf52]">&amp;</span> {COUPLE.groom}</p>
             <p className="mt-1 font-hand text-2xl">are getting married</p>
             <p className="mt-3 border-t border-cream/40 pt-2 text-xs font-bold text-cream/90">Inside: Our story · The Pilvai Pureblood test · The couple quiz · Where to stay</p>
             <p className="mt-2 text-xs text-cream/85">Drag the corner to turn the page ↗</p>
@@ -209,7 +209,7 @@ export function MagazineBook() {
               <Kicker>Kindly reply</Kicker>
               <p className="font-display text-[3rem] font-bold leading-none">R.S.V.P.</p>
               <p className="mt-2 text-[14px]">by 31 March 2027</p>
-              <img src={selfie} alt="Hetansh and Shrishti" className="bloom mx-auto mt-4 aspect-[8/9] w-36 rounded-2xl object-cover object-top" />
+              <img src={selfie} alt="Shrishti and Hetansh" className="bloom mx-auto mt-4 aspect-[8/9] w-36 rounded-2xl object-cover object-top" />
               <div className="mt-5 flex flex-col items-center gap-2"><Go href="#/rsvp">Fill the reply card</Go><a href="#/capsule" className="text-[12px] font-bold underline">or write us a letter</a></div>
             </div></div>
           </div>

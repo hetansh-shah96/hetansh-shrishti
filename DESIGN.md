@@ -1,5 +1,5 @@
 ---
-name: Hetansh & Shrishti
+name: Shrishti & Hetansh
 description: The guest app for a Gujarati Vaishnav wedding, 28–29 May 2027, Mumbai
 colors:
   action: "#1f5a41"
@@ -104,7 +104,7 @@ components:
     height: "44px"
 ---
 
-# Design System: Hetansh & Shrishti
+# Design System: Shrishti & Hetansh
 
 ## Overview
 

@@ -122,7 +122,7 @@ export const PUREBLOOD_QUIZ: { q: string; kind: 'blood' | 'house'; options: { la
   { q: 'A relative greets you with “Jai Shri Krishna”. You…', kind: 'blood', options: [
     { label: 'Reply “Jai Shri Krishna” before they finish', value: 3 }, { label: 'Fold hands & smile', value: 2 }, { label: 'Say “Hi uncle!”', value: 1 }, { label: 'Look around for Krishna', value: 0 } ] },
   { q: 'How many Pilvai relatives can you name without help?', kind: 'blood', options: [
-    { label: '20+ (with nicknames)', value: 3 }, { label: '5–20', value: 2 }, { label: 'Just the ones at this wedding', value: 1 }, { label: 'Hetansh & Shrishti count?', value: 0 } ] },
+    { label: '20+ (with nicknames)', value: 3 }, { label: '5–20', value: 2 }, { label: 'Just the ones at this wedding', value: 1 }, { label: 'Shrishti & Hetansh count?', value: 0 } ] },
   { q: 'Pick your Sunday breakfast', kind: 'house', options: [
     { label: 'Khaman with green chutney', value: 'khaman' }, { label: 'Thepla & chai', value: 'thepla' },
     { label: 'Fafda-jalebi, no debate', value: 'fafda' }, { label: 'Khandvi, rolled perfectly', value: 'khandvi' } ] },
@@ -148,11 +148,11 @@ export const STORY: { scene: 'shrishti' | 'hetansh' | 'houses' | 'montage' | 'da
 export const SITE_URL = 'https://hetansh-shah96.github.io/hetansh-shrishti/'
 // The one message everybody can forward. Each person who replies gets their own entry on the guest list.
 export const WHATSAPP_SHARE =
-  'Kem cho! 💌\n\nHetansh & Shrishti are getting married on *29 May 2027* in Mumbai, and we would love to have you with us.\n\nOpen the invite and RSVP: {link}\n\nPlease reply by 31 March 2027. One reply per family is enough. 🙏'
+  'Kem cho! 💌\n\nShrishti & Hetansh are getting married on *29 May 2027* in Mumbai, and we would love to have you with us.\n\nOpen the invite and RSVP: {link}\n\nPlease reply by 31 March 2027. One reply per family is enough. 🙏'
 
 // Personal WhatsApp invite text, for families added by hand. {name} = family name, {link} = their personal link. Edit freely.
 export const WHATSAPP_TEMPLATE =
-  'Kem cho {name}! 💌\n\nHetansh & Shrishti are getting married on *29 May 2027* in Mumbai, and we would love to have you with us.\n\nYour personal invite (tap to open): {link}\n\nPlease RSVP by 31 March 2027. 🙏'
+  'Kem cho {name}! 💌\n\nShrishti & Hetansh are getting married on *29 May 2027* in Mumbai, and we would love to have you with us.\n\nYour personal invite (tap to open): {link}\n\nPlease RSVP by 31 March 2027. 🙏'
 
 // ── Phase 2: travel desk ───────────────────────────────────────────────
 // Approximate guidance for outstation guests. Please sanity-check before Feb.
@@ -212,7 +212,7 @@ export const CHANNELS = [
   { id: 'help', name: 'Help', emoji: '🙋', about: 'Questions for the organisers' },
 ] as const
 
-// "How well do you know us?" TODO(Hetansh & Shrishti): set the real answers (answer = index of the correct option).
+// "How well do you know us?" TODO(Shrishti & Hetansh): set the real answers (answer = index of the correct option).
 export const COUPLE_QUIZ: { q: string; options: string[]; answer: number; reveal?: string }[] = [
   { q: 'What is Shrishti’s all-time favourite dish?', options: ['Pav bhaji', 'Japanese blue rice', 'Dhokla', 'Pasta'], answer: 1 },
   { q: 'Which Harry Potter house is Hetansh?', options: ['Gryffindor', 'Hufflepuff', 'Ravenclaw', 'Slytherin'], answer: 3 },
@@ -260,7 +260,7 @@ export const PUSH_PUBLIC_KEY = 'BIG7q1ANS7u-ZvSZyCWNRQ25zswVA__U62Z0aao7R-Tf4qLP
 
 // WhatsApp reminder for families who haven't replied. {name} and {link} are filled in.
 export const WHATSAPP_REMINDER =
-  'Hi {name}! 🙏 Just a gentle reminder to RSVP for Hetansh & Shrishti’s wedding on *29 May 2027*. It takes 30 seconds: {link}\n\nThank you! 💌'
+  'Hi {name}! 🙏 Just a gentle reminder to RSVP for Shrishti & Hetansh’s wedding on *29 May 2027*. It takes 30 seconds: {link}\n\nThank you! 💌'
 
 // ── Where to stay (Phase 2 travel desk) ── researched 28 Nov 2026; confirm before Feb. No prices: they change daily.
 // TODO(Hetansh): if you book a room block / family rate somewhere, add it here with a note.

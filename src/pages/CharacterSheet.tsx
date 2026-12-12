@@ -121,7 +121,7 @@ export default function CharacterSheet() {
           </div>
         </Panel>
       </div>
-      <p className="mt-6 text-center text-sm font-semibold text-muted">Drawn for the Hetansh & Shrishti wedding app · 29 · 05 · 2027</p>
+      <p className="mt-6 text-center text-sm font-semibold text-muted">Drawn for the Shrishti & Hetansh wedding app · 29 · 05 · 2027</p>
     </div>
   )
 }

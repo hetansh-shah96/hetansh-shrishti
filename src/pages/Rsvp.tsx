@@ -15,7 +15,7 @@ type DayAnswer = { coming: boolean | null; count: number | null }
 type Form = { side: string; name: string; phone: string; dietary: string; coming_from: string; message: string; song: string; events: Record<string, DayAnswer> }
 
 const DIETS = ['Regular veg', 'Jain', 'No onion-garlic', 'Swaminarayan', 'Other (tell us below)']
-const SIDES = [['groom', 'Hetansh'], ['bride', 'Shrishti'], ['both', 'Both']] as const
+const SIDES = [['bride', 'Shrishti'], ['groom', 'Hetansh'], ['both', 'Both']] as const
 const FROM = ['Mumbai', 'Elsewhere in India', 'Abroad']
 const input = 'w-full rounded-xl border border-line bg-paper px-3 py-3 text-[15px]'
 const label = 'mb-1 mt-4 block text-xs font-bold tracking-wide text-ink-soft'
@@ -214,7 +214,7 @@ export default function Rsvp() {
               </div>
               <label className={label} htmlFor="song">A song for the DJ night (optional)</label>
               <input id="song" maxLength={200} className={input} value={f.song} onChange={e => setF({ ...f, song: e.target.value })} placeholder="Something soulful… or surprise us" />
-              <label className={label} htmlFor="msg">A note for Hetansh & Shrishti (optional)</label>
+              <label className={label} htmlFor="msg">A note for Shrishti & Hetansh (optional)</label>
               <textarea id="msg" maxLength={1000} rows={3} className={input} value={f.message} onChange={e => setF({ ...f, message: e.target.value })} placeholder="Wishes, advice, embarrassing stories…" />
 
               {error && <p ref={errorRef} role="alert" className="mt-5 rounded-xl border border-lotus/40 bg-petal/50 p-3 text-sm font-semibold text-palm">{error}</p>}

@@ -13,7 +13,7 @@ const PROMPTS = [
 ]
 const UNLOCK = new Date('2028-05-29T00:00:00+05:30')
 
-/** Letters to Hetansh & Shrishti, sealed (by the database) until their first anniversary. */
+/** Letters to Shrishti & Hetansh, sealed (by the database) until their first anniversary. */
 export default function Capsule() {
   const toast = useToast()
   const [author, setAuthor] = useState('')
@@ -64,11 +64,11 @@ export default function Capsule() {
                 {PROMPTS.map(p => <button type="button" key={p} onClick={() => setBody(b => (b ? b + '\n\n' : '') + p + ': ')} className="rounded-full border border-line bg-cream px-3 py-1.5 text-left text-xs font-semibold">{p}</button>)}
               </div>
               <label className="mt-4 block text-xs font-bold" htmlFor="cap-body">Your letter</label>
-              <textarea id="cap-body" required maxLength={4000} rows={8} value={body} onChange={e => setBody(e.target.value)} placeholder="Dear Hetansh & Shrishti…"
+              <textarea id="cap-body" required maxLength={4000} rows={8} value={body} onChange={e => setBody(e.target.value)} placeholder="Dear Shrishti & Hetansh…"
                 className="mt-1 w-full rounded-xl border border-line bg-paper px-3 py-3 font-hand text-xl leading-snug" />
               <p className="mt-1 text-right text-xs text-muted">{body.length}/4000</p>
               <Btn type="submit" disabled={busy} className="mt-2 w-full py-4">{busy ? 'Sealing…' : 'Seal my letter 💌'}</Btn>
-              <p className="mt-2 text-center text-xs text-muted">Only Hetansh & Shrishti can read letters, and only from 29 May 2028.</p>
+              <p className="mt-2 text-center text-xs text-muted">Only Shrishti & Hetansh can read letters, and only from 29 May 2028.</p>
             </Card>
           </motion.form>
         )}

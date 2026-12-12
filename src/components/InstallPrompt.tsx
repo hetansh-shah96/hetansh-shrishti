@@ -28,7 +28,7 @@ export function InstallPrompt() {
   async function install() {
     const ok = await nativeInstall()
     setOpen(false)
-    if (ok) toast('Installing… find H & S on your home screen 🎉')
+    if (ok) toast('Installing… find S & H on your home screen 🎉')
   }
 
   const ios = isIOS()
@@ -48,8 +48,8 @@ export function InstallPrompt() {
             <div className="flex items-center gap-4">
               <img src={icon} alt="" className="size-16 shrink-0 rounded-[18px] shadow-md" />
               <div className="min-w-0 flex-1">
-                <p className="text-lg font-extrabold leading-tight">Install H & S</p>
-                <p className="text-sm text-muted">Hetansh & Shrishti · 29 May 2027</p>
+                <p className="text-lg font-extrabold leading-tight">Install S & H</p>
+                <p className="text-sm text-muted">Shrishti & Hetansh · 29 May 2027</p>
               </div>
             </div>
             <p className="mt-4 text-[15px] text-ink-soft">Get the wedding app on your home screen: opens full-screen, works with poor signal, and gets live alerts on the day.</p>

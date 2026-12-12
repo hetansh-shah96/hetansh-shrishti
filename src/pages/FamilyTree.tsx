@@ -96,7 +96,7 @@ function Tree() {
           <Hetansh outfit="festive" pose="love" className="w-28" />
           <Shrishti outfit="festive" pose="love" flip className="-ml-6 w-28" />
         </div>
-        <p className="font-display text-2xl font-bold">Hetansh <span className="gold-text italic font-normal">&amp;</span> Shrishti</p>
+        <p className="font-display text-2xl font-bold">Shrishti <span className="gold-text italic font-normal">&amp;</span> Hetansh</p>
         <p className="text-sm text-white/70">29 May 2027 · two Pilvai families become one</p>
       </Card>
 

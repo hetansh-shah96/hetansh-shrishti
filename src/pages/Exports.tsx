@@ -12,7 +12,7 @@ export function OgCard() {
       <div className="absolute inset-5 border-2 border-gold" /><div className="absolute inset-8 border border-gold/60" />
       <div className="relative z-10 flex-1">
         <p className="text-lg font-extrabold uppercase tracking-[.35em] text-gold-deep">Save the Date</p>
-        <h1 className="mt-4 font-display text-[88px] font-bold leading-[0.95]">{COUPLE.groom}<br /><span className="gold-text italic font-normal">&amp;</span> {COUPLE.bride}</h1>
+        <h1 className="mt-4 font-display text-[88px] font-bold leading-[0.95]">{COUPLE.bride}<br /><span className="gold-text italic font-normal">&amp;</span> {COUPLE.groom}</h1>
         <p className="mt-6 font-display text-5xl font-bold tracking-wide text-palm">29 · 05 · 2027</p>
         <p className="mt-2 text-2xl text-ink-soft">Mumbai · tap to open your invite 💌</p>
       </div>
@@ -31,7 +31,7 @@ export function PrintCard() {
       <img src={crest} alt="" className="w-[400px]" />
       <p className="mt-2 text-2xl font-extrabold uppercase tracking-[.4em] text-[#80600f]">With love from the Shahs</p>
       <p className="mt-4 font-hand text-7xl text-[#b83254]">Save the Date</p>
-      <h1 className="mt-4 font-display text-[124px] font-bold leading-[0.95]">{COUPLE.groom}<br /><span className="italic font-normal text-[#b83254]">&amp;</span> {COUPLE.bride}</h1>
+      <h1 className="mt-4 font-display text-[124px] font-bold leading-[0.95]">{COUPLE.bride}<br /><span className="italic font-normal text-[#b83254]">&amp;</span> {COUPLE.groom}</h1>
       <div className="mt-6 w-[420px]"><Couple outfit="festive" hearts={false} /></div>
       <p className="mt-2 font-hand text-6xl text-[#42504a]">are getting married!</p>
       <p className="mt-4 text-3xl font-semibold text-[#66706a]">{VENUES.flags.name} · Malad, Mumbai</p>

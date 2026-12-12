@@ -32,7 +32,7 @@ export function SaveTheDate({ onEnter }: { onEnter?: () => void }) {
         <motion.h2 initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.3 }} className="mt-4 font-hand text-4xl font-bold text-petal">Save the Date</motion.h2>
         <motion.h1 initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.6, type: 'spring' }}
           className="mt-1 font-display text-5xl font-bold leading-none">
-          {COUPLE.groom} <span className="gold-text italic font-normal">&amp;</span><br />{COUPLE.bride}
+          {COUPLE.bride} <span className="gold-text italic font-normal">&amp;</span><br />{COUPLE.groom}
         </motion.h1>
         <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }} className="mt-2 font-hand text-2xl text-white/80">are getting married!</motion.p>
         <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.1, type: 'spring' }} className="relative mt-auto w-[78%]">

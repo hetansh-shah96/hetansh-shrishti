@@ -13,7 +13,7 @@ import { sb } from '../lib/supabase'
 type Row = { name: string; team: Team; family: string; score: number; total: number }
 
 export default function Quiz() {
-  if (!isUnlocked(3)) return <LockedPage emoji="🎯" title="How well do you know us?" when={fmtDate(phaseInfo(3).unlock)} teaser="Ten questions about Hetansh & Shrishti. Every right answer scores for your team." />
+  if (!isUnlocked(3)) return <LockedPage emoji="🎯" title="How well do you know us?" when={fmtDate(phaseInfo(3).unlock)} teaser="Ten questions about Shrishti & Hetansh. Every right answer scores for your team." />
   return <JoinGate why="Couple quiz">{g => <QuizGame guest={g} />}</JoinGate>
 }
 

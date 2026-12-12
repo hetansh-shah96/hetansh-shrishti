@@ -1,6 +1,6 @@
 import { motion } from 'motion/react'
 
-// Cartoon Hetansh & Shrishti — chibi style, flat fills, plum outlines, brand palette.
+// Cartoon Shrishti & Hetansh — chibi style, flat fills, plum outlines, brand palette.
 // Drawn on a 200×300 canvas each. Poses: idle | wave | love (arm out toward partner).
 
 const OUT = '#3b0f3a'

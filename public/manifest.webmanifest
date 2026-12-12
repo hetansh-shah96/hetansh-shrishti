@@ -1,7 +1,7 @@
 {
-  "name": "Hetansh & Shrishti · 29.05.2027",
-  "short_name": "H & S",
-  "description": "Schedule, RSVP, chat, photos and games for Hetansh & Shrishti's wedding.",
+  "name": "Shrishti & Hetansh · 29.05.2027",
+  "short_name": "S & H",
+  "description": "Schedule, RSVP, chat, photos and games for Shrishti & Hetansh's wedding.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -1,4 +1,4 @@
-# Hetansh & Shrishti — wedding guest app
+# Shrishti & Hetansh — wedding guest app
 
 Save-the-date, RSVP and guest app for 28–29 May 2027, Mumbai.
 

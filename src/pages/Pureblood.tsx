@@ -51,7 +51,7 @@ export default function Pureblood() {
   const restart = () => { setAnswers([]); setQi(0); setStep('quiz') }
   const share = async () => {
     if (!result) return
-    const text = `I'm a ${BLOOD[result.blood].title} of ${HOUSES[result.house].name} ${HOUSES[result.house].emoji}! Take the Pilvai Pureblood test for Hetansh & Shrishti's wedding:`
+    const text = `I'm a ${BLOOD[result.blood].title} of ${HOUSES[result.house].name} ${HOUSES[result.house].emoji}! Take the Pilvai Pureblood test for Shrishti & Hetansh's wedding:`
     try {
       if (navigator.share) await navigator.share({ title: 'Pilvai Pureblood Test', text, url: location.href })
       else { await navigator.clipboard.writeText(`${text} ${location.href}`); toast('Copied — paste it in the family group 😄') }

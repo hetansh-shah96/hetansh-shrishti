@@ -66,7 +66,7 @@ export default function Wall() {
       <div className="relative flex min-w-0 flex-col gap-5">
         <div className="text-center">
           <img src={monogram} alt="" className="mx-auto mb-2 w-28" />
-          <h1 className="font-display text-5xl font-bold leading-none">{COUPLE.groom} <span className="gold-text italic font-normal">&amp;</span> {COUPLE.bride}</h1>
+          <h1 className="font-display text-5xl font-bold leading-none">{COUPLE.bride} <span className="gold-text italic font-normal">&amp;</span> {COUPLE.groom}</h1>
           <p className="mt-2 font-hand text-3xl text-petal">29 · 05 · 2027</p>
         </div>
         <div className="rounded-3xl bg-white/10 p-5 text-center">
