@@ -10,7 +10,7 @@ import { fetchStatus, useAnnouncements, usePoll } from '../lib/live'
 import { currentPhase, datePhase, dayOfOpen } from '../lib/phase'
 import { Icon } from '../components/Icon'
 import { FEATURES } from '../lib/features'
-import { inviteCode } from '../lib/guest'
+import { inviteCode, isMine } from '../lib/guest'
 import { getInvite, type Invite } from '../lib/supabase'
 
 // Home = the magazine front door, then every feature as a tile. The RSVP ask sits on top only until it's answered.
@@ -64,7 +64,9 @@ function useMyInvite() {
   const code = inviteCode()
   const [inv, setInv] = useState<Invite | null | undefined>(code ? undefined : null)
   useEffect(() => { if (code) getInvite(code).then(setInv).catch(() => setInv(null)) }, [code])
-  return { inv, rsvpTo: code ? `/i/${code}/rsvp` : '/rsvp' }
+  // A forwarded link may carry someone else's reply: don't show it here until this phone says it's theirs.
+  if (inv?.rsvp && !isMine()) return { inv: null, rsvpTo: '/rsvp' }
+  return { inv, rsvpTo: '/rsvp' }
 }
 
 /** Top of Home, only until the family has replied: greet them and ask. */

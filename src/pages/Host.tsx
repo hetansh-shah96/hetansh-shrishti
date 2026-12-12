@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from 'motion/react'
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
-import { DAYS, HOUSES, SITE_URL, WHATSAPP_REMINDER, WHATSAPP_TEMPLATE, type House } from '../config'
+import { DAYS, HOUSES, SITE_URL, WHATSAPP_REMINDER, WHATSAPP_SHARE, WHATSAPP_TEMPLATE, type House } from '../config'
 import { Btn, Card, Eyebrow, H2, useToast } from '../components/ui'
 import { sb } from '../lib/supabase'
 import { Checkins, HostLive, StatusControl } from '../components/HostLive'
@@ -9,7 +9,7 @@ import { Checkins, HostLive, StatusControl } from '../components/HostLive'
 
 type DayRsvp = { coming: boolean; count: number }
 type Rsvp = { id: string; name: string; phone: string | null; events: Record<string, DayRsvp>; dietary: string | null; coming_from: string | null; message: string | null; song: string | null; created_at: string; updated_at: string }
-type Family = { id: string; code: string; display_name: string; side: 'groom' | 'bride' | 'both'; events: string[]; max_guests: number; phone: string | null; notes: string | null; created_at: string; opened_at: string | null; archived: boolean; rsvp: Rsvp | null }
+type Family = { id: string; code: string; display_name: string; side: 'groom' | 'bride' | 'both'; events: string[]; max_guests: number; phone: string | null; notes: string | null; created_at: string; opened_at: string | null; archived: boolean; source?: 'host' | 'link'; rsvp: Rsvp | null }
 type Dash = { families: Family[]; open_rsvps: Rsvp[]; houses: Record<string, number> }
 type Filter = 'all' | 'unopened' | 'opened' | 'replied' | 'archived'
 
@@ -102,6 +102,17 @@ function Console({ dash, hostKey, reload, signOut }: { dash: Dash; hostKey: stri
     return { perDay, diet, from }
   }, [dash]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Same phone number or same name twice: probably one family replying twice. Only a hint; the host decides.
+  const twin = new Set<string>()
+  const seen = new Map<string, string>()
+  for (const f of live) for (const k of [waNumber(f.phone), f.display_name.trim().toLowerCase()]) {
+    if (!k) continue
+    const other = seen.get(k)
+    if (other && other !== f.id) { twin.add(f.id); twin.add(other) } else seen.set(k, f.id)
+  }
+  const bySide = (s: Family['side']) => live.filter(f => f.side === s).reduce((n, f) => { const e = f.rsvp?.events?.wedding; return n + (e?.coming ? e.count || 0 : 0) }, 0)
+  const shareText = WHATSAPP_SHARE.replace('{link}', SITE_URL)
+
   const counts = { all: live.length, unopened: 0, opened: 0, replied: 0, archived: 0 } as Record<Filter, number>
   dash.families.forEach(f => counts[status(f)]++)
   const shown = dash.families.filter(f => (filter === 'all' ? !f.archived : status(f) === filter) && f.display_name.toLowerCase().includes(q.toLowerCase()))
@@ -134,22 +145,32 @@ function Console({ dash, hostKey, reload, signOut }: { dash: Dash; hostKey: stri
         <div className="flex shrink-0 gap-1.5"><Btn variant="ghost" className="!px-3 !py-2 text-xs" onClick={() => reload().then(() => toast('Refreshed'))}>↻ Refresh</Btn><Btn variant="ghost" className="!px-3 !py-2 text-xs" onClick={signOut}>Sign out</Btn></div>
       </div>
 
+      <Card>
+        <h3 className="font-display text-2xl font-bold">One link for everyone</h3>
+        <p className="mt-1 text-sm text-muted">Send it to groups and let people forward it. Everyone who replies shows up below as their own entry.</p>
+        <div className="mt-4 grid grid-cols-2 gap-2">
+          <Btn href={`https://wa.me/?text=${encodeURIComponent(shareText)}`}>WhatsApp</Btn>
+          <Btn variant="ghost" onClick={() => copy(shareText, 'Message copied')}>Copy message</Btn>
+        </div>
+      </Card>
+
       {/* overview */}
       <div className="grid grid-cols-2 gap-3">
         {DAYS.map(d => (
           <Card key={d.id} className="!p-4">
             <p className="text-[11px] font-extrabold uppercase tracking-widest text-gold-deep">{d.date.slice(8)} May{d.tentative ? ' · tentative' : ''}</p>
             <p className="mt-1 font-display text-4xl font-bold tabular-nums text-palm">{stats.perDay[d.id].heads}</p>
-            <p className="text-xs font-semibold text-muted">guests coming · {stats.perDay[d.id].yes} families yes, {stats.perDay[d.id].no} no</p>
+            <p className="text-xs font-semibold text-muted">guests coming · {stats.perDay[d.id].yes} yes, {stats.perDay[d.id].no} no</p>
           </Card>
         ))}
       </div>
       <Card className="!p-4">
         <div className="grid grid-cols-4 gap-2 text-center">
-          {([['all', 'Invited'], ['replied', 'Replied'], ['opened', 'Opened'], ['unopened', 'Not opened']] as const).map(([k, l]) => (
+          {([['all', 'On the list'], ['replied', 'Replied'], ['opened', 'Opened'], ['unopened', 'Not opened']] as const).map(([k, l]) => (
             <div key={k}><p className="font-display text-2xl font-bold tabular-nums">{counts[k]}</p><p className="text-[11px] font-semibold text-muted">{l}</p></div>
           ))}
         </div>
+        <p className="mt-3 text-center text-xs font-semibold text-ink-soft">Coming on 29 May: Hetansh’s side {bySide('groom')} · Shrishti’s side {bySide('bride')} · Both {bySide('both')}</p>
         {counts.all > 0 && (
           <div className="mt-3 flex h-2.5 overflow-hidden rounded-full bg-line">
             <div className="bg-leaf" style={{ width: `${(counts.replied / counts.all) * 100}%` }} />
@@ -201,6 +222,7 @@ function Console({ dash, hostKey, reload, signOut }: { dash: Dash; hostKey: stri
                   </div>
                   <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10.5px] font-extrabold ${STATUS_STYLE[st]}`}>{STATUS_TEXT[st]}{st === 'opened' ? ` ${fmt(f.opened_at)}` : ''}</span>
                 </div>
+                {twin.has(f.id) && !f.archived && <p className="mt-1 text-xs font-bold text-gold-deep">Same name or number as another entry. Archive one if it’s a repeat.</p>}
                 {f.rsvp && (
                   <p className="mt-1 text-sm text-ink-soft">
                     {DAYS.filter(d => f.rsvp!.events?.[d.id]).map(d => { const e = f.rsvp!.events[d.id]; return `${d.date.slice(8)} May: ${e.coming ? `✅ ${e.count}` : '❌'}` }).join(' · ')}
@@ -210,10 +232,10 @@ function Console({ dash, hostKey, reload, signOut }: { dash: Dash; hostKey: stri
                 {f.rsvp?.message && <p className="mt-1 rounded-lg bg-cream px-2 py-1 text-xs italic text-ink-soft">“{f.rsvp.message}”</p>}
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {!f.archived && <>
-                    <a href={waLink(f)} target="_blank" rel="noreferrer" onClick={() => markSent(f.id)}
+                    {f.source !== 'link' && <a href={waLink(f)} target="_blank" rel="noreferrer" onClick={() => markSent(f.id)}
                       className={`rounded-full px-3 py-1.5 text-xs font-bold text-white ${sent.has(f.id) ? 'bg-leaf/70' : 'bg-[#25a35a]'}`}>
                       {sent.has(f.id) ? '✓ WhatsApp again' : 'WhatsApp invite'}
-                    </a>
+                    </a>}
                     {!f.rsvp && sent.has(f.id) && <a href={waLink(f, WHATSAPP_REMINDER)} target="_blank" rel="noreferrer" className="rounded-full border border-[#25a35a] px-3 py-1.5 text-xs font-bold text-[#1d7a44]">⏰ Nudge</a>}
                     <button onClick={() => copy(linkFor(f.code), 'Link copied')} className="rounded-full border border-line px-3 py-1.5 text-xs font-bold">Copy link</button>
                     <button onClick={() => setEditing(f)} className="rounded-full border border-line px-3 py-1.5 text-xs font-bold">Edit</button>

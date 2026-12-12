@@ -12,5 +12,8 @@ export type Invite = { display_name: string; side: string; events: string[]; max
 export async function getInvite(code: string): Promise<Invite | null> {
   const { data, error } = await sb.rpc('get_invite', { p_code: code })
   if (error) throw error
-  return (data as Invite[])[0] ?? null
+  const inv = (data as Invite[])[0] ?? null
+  // The saved invite was cleared by the hosts: forget it, so this phone can RSVP fresh instead of being stuck.
+  if (!inv && localStorage.getItem('hs-invite') === code) ['hs-invite', 'hs-replied', 'hs-client', 'hs-guest-token'].forEach(k => localStorage.removeItem(k))
+  return inv
 }

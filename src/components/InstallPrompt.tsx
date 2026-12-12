@@ -5,7 +5,7 @@ import {
   DISMISS_KEY, canNativeInstall, dismissInstall, iosBrowser, iosMajor, isAndroid, isIOS, isStandalone,
   nativeInstall, onOpenInstall, shouldAutoShow, subscribeInstall,
 } from '../lib/install'
-import { inviteCode } from '../lib/guest'
+import { inviteCode, isMine } from '../lib/guest'
 import { useToast } from './ui'
 
 const icon = `${import.meta.env.BASE_URL}icon-192.png`
@@ -32,7 +32,7 @@ export function InstallPrompt() {
   }
 
   const ios = isIOS()
-  const code = inviteCode()
+  const code = isMine() ? inviteCode() : ''
   const link = code ? `${location.origin}${location.pathname}#/i/${code}` : `${location.origin}${location.pathname}`
 
   return createPortal(
@@ -116,10 +116,10 @@ export function InstallPrompt() {
         {code && (
           <div className="mt-4 flex items-center gap-3 rounded-2xl border border-line bg-paper p-3">
             <div className="min-w-0 flex-1 text-sm">
-              <p className="font-bold">Your invite code: <span className="font-mono text-action">{code}</span></p>
+              <p className="font-bold">Your guest code: <span className="font-mono text-action">{code}</span></p>
               <p className="text-muted">iPhone apps start fresh, so the app will ask for this once.</p>
             </div>
-            <button onClick={() => copy(code, 'Invite code copied')} className="shrink-0 rounded-full border border-line px-3 py-2 text-sm font-bold">Copy</button>
+            <button onClick={() => copy(code, 'Guest code copied')} className="shrink-0 rounded-full border border-line px-3 py-2 text-sm font-bold">Copy</button>
           </div>
         )}
         <div className="mt-5 grid grid-cols-2 gap-2.5">

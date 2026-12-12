@@ -1,7 +1,7 @@
 import { motion } from 'motion/react'
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { TEAMS, type Team } from '../config'
-import { inviteCode, useGuest, type Guest } from '../lib/guest'
+import { inviteCode, isMine, saveReplied, useGuest, type Guest } from '../lib/guest'
 import { getInvite } from '../lib/supabase'
 import { Btn, Card, H2, useToast } from './ui'
 import { Hetansh, Shrishti } from './Characters'
@@ -18,12 +18,12 @@ export function JoinGate({ children, why }: { children: (g: Guest) => ReactNode;
   // Pre-pick the team from the family's side of the invite: one less decision.
   useEffect(() => {
     const c = inviteCode()
-    if (c) getInvite(c).then(inv => { if (inv?.side === 'groom' || inv?.side === 'bride') setTeam(t => t ?? inv.side as Team) }).catch(() => {})
+    if (c) getInvite(c).then(inv => { if (!inv) setCodeSaved(v => !v); if (inv?.side === 'groom' || inv?.side === 'bride') setTeam(t => t ?? inv.side as Team) }).catch(() => {})
   }, [codeSaved])
 
   if (guest === undefined) return <p className="pt-20 text-center font-hand text-2xl text-lotus">One moment…</p>
   if (guest) return <>{children(guest)}</>
-  if (!inviteCode()) return <InviteCodeEntry why={why} onDone={() => setCodeSaved(true)} />
+  if (!isMine()) return <InviteCodeEntry why={why} onDone={() => setCodeSaved(v => !v)} />
 
   async function submit(e: FormEvent) {
     e.preventDefault()
@@ -61,13 +61,14 @@ export function JoinGate({ children, why }: { children: (g: Guest) => ReactNode;
 const parseInviteCode = (text: string) => (/\/i\/([A-Za-z0-9_-]+)/.exec(text)?.[1] ?? text.trim()).toLowerCase()
 
 /**
- * Shown when this phone has no invite yet. Common on iPhone: an app added to the Home Screen
- * starts with empty storage, so it doesn't know the invite link that was opened in Safari.
+ * Shown when this phone hasn't replied yet: RSVP first, or bring an earlier reply over with its code.
+ * Common on iPhone, where an app added to the Home Screen starts with empty storage.
  */
-export function InviteCodeEntry({ why, onDone, title = true }: { why: string; onDone: () => void; title?: boolean }) {
+export function InviteCodeEntry({ why, onDone, title = true, codeOnly = false }: { why: string; onDone: () => void; title?: boolean; codeOnly?: boolean }) {
   const toast = useToast()
   const [text, setText] = useState('')
   const [busy, setBusy] = useState(false)
+  const [open, setOpen] = useState(codeOnly)
   async function save(e: FormEvent) {
     e.preventDefault()
     const code = parseInviteCode(text)
@@ -75,30 +76,35 @@ export function InviteCodeEntry({ why, onDone, title = true }: { why: string; on
     setBusy(true)
     try {
       const inv = await getInvite(code)
-      if (!inv) { toast('That code didn’t match. Check the link from WhatsApp 🙂'); setBusy(false); return }
-      localStorage.setItem('hs-invite', code)
+      if (!inv) { toast('That code didn’t match, please check it'); setBusy(false); return }
+      saveReplied(code)
       toast(`Kem cho, ${inv.display_name}! 🙏`)
       onDone()
     } catch { toast('Could not check the code, please try again') }
     setBusy(false)
   }
-  async function paste() {
-    try { setText(await navigator.clipboard.readText()) } catch { toast('Long-press the box and tap Paste') }
-  }
   return (
-    <form onSubmit={save} className={title ? 'pt-6' : ''}>
+    <div className={title ? 'pt-6' : ''}>
       {title && <H2>{why}</H2>}
       <Card className="mt-4 text-center">
         <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-petal/60 text-palm"><Icon name="envelope" className="size-7" /></span>
-        <p className="mt-2 font-bold">Add your invite once</p>
-        <p className="mt-1 text-sm text-muted">To use {why.startsWith('DJ') ? why : why.toLowerCase()}, paste the personal invite link we sent you on WhatsApp (or just the code at the end of it).</p>
-        <div className="mt-4 flex gap-2">
-          <input aria-label="Invite link or code" value={text} onChange={e => setText(e.target.value)} placeholder="Invite link or code" autoCapitalize="none" autoCorrect="off"
-            className="min-w-0 flex-1 rounded-xl border border-line bg-paper px-3 py-3" />
-          <button type="button" onClick={paste} className="shrink-0 rounded-xl border border-line px-3 font-bold">Paste</button>
-        </div>
-        <Btn type="submit" disabled={busy || !text.trim()} className="mt-3 w-full">{busy ? 'Checking…' : 'Continue'}</Btn>
+        {!codeOnly && <>
+          <p className="mt-2 font-bold">RSVP first, then this opens</p>
+          <p className="mt-1 text-sm text-muted">It takes 30 seconds, and it tells everyone who you are.</p>
+          <Btn href="#/rsvp" className="mt-4 w-full">RSVP now</Btn>
+          {!open && <button onClick={() => setOpen(true)} className="mt-2 min-h-11 text-sm font-bold text-palm underline decoration-gold underline-offset-4">I’ve already replied</button>}
+        </>}
+        {open && (
+          <form onSubmit={save} className={codeOnly ? '' : 'mt-4 border-t border-line pt-4'}>
+            <p className="mt-2 text-sm text-muted">Enter the guest code you saw after replying. It’s also under <b>Install</b> on the phone you replied from.</p>
+            <div className="mt-3 flex gap-2">
+              <input aria-label="Guest code" value={text} onChange={e => setText(e.target.value)} placeholder="Guest code" autoCapitalize="none" autoCorrect="off"
+                className="min-w-0 flex-1 rounded-xl border border-line bg-paper px-3 py-3" />
+              <Btn type="submit" disabled={busy || !text.trim()}>{busy ? 'Checking…' : 'Open'}</Btn>
+            </div>
+          </form>
+        )}
       </Card>
-    </form>
+    </div>
   )
 }

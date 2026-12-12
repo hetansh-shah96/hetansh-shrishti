@@ -146,7 +146,11 @@ export const STORY: { scene: 'shrishti' | 'hetansh' | 'houses' | 'montage' | 'da
 
 // ── Host console ───────────────────────────────────────────────────────
 export const SITE_URL = 'https://hetansh-shah96.github.io/hetansh-shrishti/'
-// WhatsApp invite text. {name} = family name, {link} = their personal link. Edit freely.
+// The one message everybody can forward. Each person who replies gets their own entry on the guest list.
+export const WHATSAPP_SHARE =
+  'Kem cho! 💌\n\nHetansh & Shrishti are getting married on *29 May 2027* in Mumbai, and we would love to have you with us.\n\nOpen the invite and RSVP: {link}\n\nPlease reply by 31 March 2027. One reply per family is enough. 🙏'
+
+// Personal WhatsApp invite text, for families added by hand. {name} = family name, {link} = their personal link. Edit freely.
 export const WHATSAPP_TEMPLATE =
   'Kem cho {name}! 💌\n\nHetansh & Shrishti are getting married on *29 May 2027* in Mumbai, and we would love to have you with us.\n\nYour personal invite (tap to open): {link}\n\nPlease RSVP by 31 March 2027. 🙏'
 

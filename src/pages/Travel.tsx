@@ -1,4 +1,5 @@
 import { motion, AnimatePresence } from 'motion/react'
+import { forgetInvite, inviteCode, isMine } from '../lib/guest'
 import { Icon } from '../components/Icon'
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
 import { STAYS, TRAVEL_TIPS } from '../config'
@@ -29,7 +30,7 @@ export default function Travel() {
 
 function TravelDesk() {
   const toast = useToast()
-  const code = localStorage.getItem('hs-invite') ?? ''
+  const code = isMine() ? inviteCode() : ''
   const [data, setData] = useState<{ mine: Plan[]; board: BoardRow[] } | null>(null)
   const [err, setErr] = useState('')
   const [editing, setEditing] = useState<Plan | 'new' | null>(null)
@@ -37,7 +38,8 @@ function TravelDesk() {
   const load = useCallback(async () => {
     if (!code) return setErr('noinvite')
     const { data, error } = await sb.rpc('travel_board', { p_code: code })
-    if (error) return setErr('badinvite')
+    if (error?.message.includes('recognised')) { forgetInvite(); return setErr('noinvite') }
+    if (error) return setErr('failed')
     setData(data as { mine: Plan[]; board: BoardRow[] })
   }, [code])
   useEffect(() => { load() }, [load])
@@ -71,8 +73,8 @@ function TravelDesk() {
       {err === 'noinvite' ? <InviteCodeEntry why="Travel desk" title={false} onDone={() => location.reload()} /> : err ? (
         <Card className="text-center">
           <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-petal/60 text-palm"><Icon name="envelope" className="size-7" /></span>
-          <p className="mt-2 font-bold">We couldn’t find your invite</p>
-          <p className="mt-1 text-sm text-muted">The travel desk works from the personal link we sent you on WhatsApp. Tap it once on this phone and come back here.</p>
+          <p className="mt-2 font-bold">We couldn’t load the travel desk</p>
+          <p className="mt-1 text-sm text-muted">Check your signal and open this page again.</p>
         </Card>
       ) : !data ? <p className="py-10 text-center font-hand text-2xl text-lotus">Checking the arrivals board…</p> : <>
         {/* my plans */}

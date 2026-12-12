@@ -7,6 +7,21 @@ const TOKEN = 'hs-guest-token'
 export const guestToken = () => localStorage.getItem(TOKEN) ?? ''
 export const inviteCode = () => localStorage.getItem('hs-invite') ?? ''
 
+/** Everyone gets the same link; replying gives this phone its own private code. */
+export function saveReplied(code: string) {
+  localStorage.setItem('hs-invite', code)
+  localStorage.setItem('hs-replied', code)
+}
+/** True when the saved invite belongs to this phone (it replied, or typed the code), not just a forwarded link. */
+export const isMine = () => !!inviteCode() && localStorage.getItem('hs-replied') === inviteCode()
+export const forgetInvite = () => ['hs-invite', 'hs-replied', 'hs-client', 'hs-guest-token'].forEach(k => localStorage.removeItem(k))
+/** Random id for this phone's first reply, so tapping Send twice on bad signal never counts twice. */
+export function clientId() {
+  let id = localStorage.getItem('hs-client')
+  if (!id) { id = crypto.randomUUID(); localStorage.setItem('hs-client', id) }
+  return id
+}
+
 /** Current guest on this phone (null = not joined yet, undefined = loading). */
 export function useGuest() {
   const [guest, setGuest] = useState<Guest | null | undefined>(undefined)

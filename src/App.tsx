@@ -1,8 +1,10 @@
 import { AnimatePresence, motion } from 'motion/react'
+import { isMine } from './lib/guest'
 import { Suspense } from 'react'
 import { lazyRetry } from './lib/lazyRetry'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { HashRouter, Link, Navigate, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { InviteCodeEntry } from './components/JoinGate'
 import { ToastProvider } from './components/ui'
 import { OfflineBanner } from './components/OfflineBanner'
 import { InstallPrompt } from './components/InstallPrompt'
@@ -106,8 +108,9 @@ function Shell() {
             <Route path="/home" element={<Home />} />
             <Route path="/schedule" element={<Schedule />} />
             <Route path="/rsvp" element={<Rsvp />} />
+            <Route path="/code" element={<CodePage />} />
             <Route path="/i/:code" element={<InviteEntry />} />
-            <Route path="/i/:code/rsvp" element={<Rsvp />} />
+            <Route path="/i/:code/rsvp" element={<InviteEntry />} />
             <Route path="/pureblood" element={<Pureblood />} />
             <Route path="/characters" element={<CharacterSheet />} />
             <Route path="/stickers" element={<Stickers />} />
@@ -140,12 +143,18 @@ function Shell() {
   )
 }
 
-/** Personal invite link: show the envelope + story first, then land on their RSVP. */
+/** Open an earlier reply on a new phone, or in the iPhone app, which starts empty. */
+function CodePage() {
+  const go = useNavigate()
+  return <InviteCodeEntry why="Open my reply" codeOnly onDone={() => go('/rsvp', { replace: true })} />
+}
+
+/** Personal invite link: show the envelope + story first, then land on their RSVP. A forwarded link never replaces this phone's own reply. */
 function InviteEntry() {
   const loc = useLocation()
   const code = loc.pathname.split('/')[2]
-  localStorage.setItem('hs-invite', code)
-  return localStorage.getItem(INTRO_KEY) ? <Navigate to={`/i/${code}/rsvp`} replace /> : <Intro next={`/i/${code}/rsvp`} />
+  if (!isMine()) localStorage.setItem('hs-invite', code)
+  return localStorage.getItem(INTRO_KEY) ? <Navigate to="/rsvp" replace /> : <Intro next="/rsvp" />
 }
 
 export default function App() {
