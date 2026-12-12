@@ -6,12 +6,17 @@ import { VitePWA } from 'vite-plugin-pwa'
 // Shown at the bottom of Home so a phone can tell which version it is running.
 const BUILD = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false })
 
+// The public address, used in the WhatsApp preview. Cloudflare Pages sets CF_PAGES while it builds.
+const GITHUB = 'https://hetansh-shah96.github.io/hetansh-shrishti/'
+const SITE = process.env.SITE_URL ?? (process.env.CF_PAGES ? 'https://shrishti-hetansh.pages.dev/' : GITHUB)
+
 export default defineConfig({
   base: './',
-  define: { __BUILD__: JSON.stringify(BUILD) },
+  define: { __BUILD__: JSON.stringify(BUILD), __SITE__: JSON.stringify(SITE) },
   plugins: [
     react(),
     tailwindcss(),
+    { name: 'site-address', transformIndexHtml: html => html.replaceAll(GITHUB, SITE) },
     // Offline mode: after the first visit the whole app (schedule, venue, story, cartoons, photos) opens without signal.
     VitePWA({
       registerType: 'autoUpdate', // new deploys replace the cached copy on next open

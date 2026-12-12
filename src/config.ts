@@ -145,7 +145,8 @@ export const STORY: { scene: 'shrishti' | 'hetansh' | 'houses' | 'montage' | 'da
 ]
 
 // ── Host console ───────────────────────────────────────────────────────
-export const SITE_URL = 'https://hetansh-shah96.github.io/hetansh-shrishti/'
+// Links always use the address the app is opened from, so it works on any host.
+export const SITE_URL = import.meta.env.PROD ? location.origin + location.pathname : __SITE__
 // The one message everybody can forward. Each person who replies gets their own entry on the guest list.
 export const WHATSAPP_SHARE =
   'Kem cho! 💌\n\nShrishti & Hetansh are getting married on *29 May 2027* in Mumbai, and we would love to have you with us.\n\nOpen the invite and RSVP: {link}\n\nPlease reply by 31 March 2027. One reply per family is enough. 🙏'
