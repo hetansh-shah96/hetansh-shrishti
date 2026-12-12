@@ -21,7 +21,7 @@ export function JoinGate({ children, why }: { children: (g: Guest) => ReactNode;
     if (c) getInvite(c).then(inv => { if (inv?.side === 'groom' || inv?.side === 'bride') setTeam(t => t ?? inv.side as Team) }).catch(() => {})
   }, [codeSaved])
 
-  if (guest === undefined) return <p className="pt-20 text-center font-hand text-2xl text-rani">One moment…</p>
+  if (guest === undefined) return <p className="pt-20 text-center font-hand text-2xl text-lotus">One moment…</p>
   if (guest) return <>{children(guest)}</>
   if (!inviteCode()) return <InviteCodeEntry why={why} onDone={() => setCodeSaved(true)} />
 
@@ -41,11 +41,11 @@ export function JoinGate({ children, why }: { children: (g: Guest) => ReactNode;
         <p className="mt-1 text-sm text-muted">So everyone knows who’s chatting, posting and winning.</p>
         <input id="join-name" required maxLength={60} value={name} onChange={e => setName(e.target.value)} placeholder="Your first name"
           aria-label="Your first name" className="mt-4 w-full rounded-xl border border-ink/25 bg-paper px-3 py-3 text-center" />
-        <p className="mt-5 text-sm font-bold text-maroon">Your side{team ? ' (change it if you like)' : ''}</p>
+        <p className="mt-5 text-sm font-bold text-palm">Your side{team ? ' (change it if you like)' : ''}</p>
         <div className="mt-2 grid grid-cols-2 gap-3">
           {(Object.keys(TEAMS) as Team[]).map(t => (
             <motion.button type="button" key={t} onClick={() => setTeam(t)} whileTap={{ scale: 0.95 }}
-              className={`rounded-2xl border-2 p-2 pb-3 transition ${team === t ? 'bg-blush/40' : 'border-line bg-paper'}`} style={team === t ? { borderColor: TEAMS[t].color } : undefined}>
+              className={`rounded-2xl border-2 p-2 pb-3 transition ${team === t ? 'bg-petal/40' : 'border-line bg-paper'}`} style={team === t ? { borderColor: TEAMS[t].color } : undefined}>
               <div className="mx-auto h-24 w-20 overflow-hidden">{t === 'groom' ? <Hetansh pose={team === t ? 'wave' : 'idle'} /> : <Shrishti pose={team === t ? 'wave' : 'idle'} />}</div>
               <p className="text-sm font-extrabold">{TEAMS[t].emoji} {TEAMS[t].name}</p>
             </motion.button>
@@ -89,7 +89,7 @@ export function InviteCodeEntry({ why, onDone, title = true }: { why: string; on
     <form onSubmit={save} className={title ? 'pt-6' : ''}>
       {title && <H2>{why}</H2>}
       <Card className="mt-4 text-center">
-        <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-blush/60 text-maroon"><Icon name="envelope" className="size-7" /></span>
+        <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-petal/60 text-palm"><Icon name="envelope" className="size-7" /></span>
         <p className="mt-2 font-bold">Add your invite once</p>
         <p className="mt-1 text-sm text-muted">To use {why.toLowerCase()}, paste the personal invite link we sent you on WhatsApp (or just the code at the end of it).</p>
         <div className="mt-4 flex gap-2">

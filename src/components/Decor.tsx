@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from 'motion/react'
 import { useEffect, useMemo, useState } from 'react'
 import { WEDDING_DATE } from '../config'
-import logoGold from '../assets/logo-gold.png'
+import monogram from '../assets/monogram.webp'
 
 /** Twinkling doodle stars & hearts, like hand-drawn confetti. */
 export function Sparkles({ count = 14, color = '#f2c14e', seed = 1 }: { count?: number; color?: string; seed?: number }) {
@@ -31,7 +31,7 @@ export function Sparkles({ count = 14, color = '#f2c14e', seed = 1 }: { count?: 
 export function Petals({ count = 16 }: { count?: number }) {
   const petals = useMemo(() => Array.from({ length: count }, (_, i) => ({
     left: (i * 61) % 100, delay: (i * 0.53) % 6, dur: 7 + (i % 5), dx: (i % 2 ? 1 : -1) * (20 + (i % 4) * 15),
-    color: ['#f2a93b', '#f2c14e', '#d42a6b', '#f08a9b'][i % 4], size: 10 + (i % 3) * 4,
+    color: ['#f2a93b', '#f2c14e', '#b83254', '#f08a9b'][i % 4], size: 10 + (i % 3) * 4,
   })), [count])
   return (
     <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden>
@@ -46,7 +46,7 @@ export function Petals({ count = 16 }: { count?: number }) {
 }
 
 /** Paint-brush strokes that sweep across the screen (scene transition). Re-plays when `k` changes. */
-export function BrushWipe({ k, color = '#f3d6de' }: { k: number; color?: string }) {
+export function BrushWipe({ k, color = '#f7dfdc' }: { k: number; color?: string }) {
   const strokes = [
     'M-60 120 C120 40 260 220 480 90',
     'M-60 300 C140 220 240 420 480 260',
@@ -75,14 +75,14 @@ export function WaxSeal({ size = 96 }: { size?: number }) {
     <svg viewBox="0 0 100 100" width={size} height={size} aria-hidden>
       <defs>
         <radialGradient id="wax" cx="40%" cy="35%" r="70%">
-          <stop offset="0%" stopColor="#e0457f" />
-          <stop offset="70%" stopColor="#a3134a" />
-          <stop offset="100%" stopColor="#6e0c33" />
+          <stop offset="0%" stopColor="#d65a76" />
+          <stop offset="70%" stopColor="#a12a48" />
+          <stop offset="100%" stopColor="#6b1730" />
         </radialGradient>
       </defs>
       <path d="M50 3 C62 6 66 2 74 9 C82 15 90 16 92 28 C95 38 99 44 96 56 C93 68 96 74 86 83 C77 91 70 96 56 96 C44 97 36 99 25 91 C14 84 8 80 5 66 C2 54 1 48 5 36 C9 24 12 16 24 10 C34 4 40 1 50 3 Z" fill="url(#wax)" />
       <circle cx={50} cy={50} r={30} fill="none" stroke="#f6c3d6" strokeOpacity={0.5} strokeWidth={1.5} />
-      <image href={logoGold} x={8} y={8} width={84} height={84} />
+      <image href={monogram} x={27} y={28} width={46} height={44} />
     </svg>
   )
 }
@@ -100,10 +100,10 @@ export function Countdown({ dark = false }: { dark?: boolean }) {
   return (
     <div className="grid grid-cols-4 gap-2" role="timer" aria-label={`${c.days} days to go`}>
       {cells.map(([v, l]) => (
-        <div key={l} className={`rounded-2xl border py-2.5 text-center ${dark ? 'border-white/15 bg-white/5' : 'border-line bg-paper shadow-[0_10px_24px_-18px_rgba(59,15,58,.6)]'}`}>
+        <div key={l} className={`rounded-2xl border py-2.5 text-center ${dark ? 'border-white/15 bg-white/5' : 'border-line bg-paper shadow-[0_10px_24px_-18px_rgba(18,56,47,.6)]'}`}>
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.b key={v} initial={{ y: -14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 14, opacity: 0 }}
-              className={`block font-display text-3xl tabular-nums ${dark ? 'text-gold' : 'text-maroon'}`}>{v}</motion.b>
+              className={`block font-display text-3xl tabular-nums ${dark ? 'text-gold' : 'text-palm'}`}>{v}</motion.b>
           </AnimatePresence>
           <span className={`text-xs font-semibold ${dark ? 'text-white/60' : 'text-muted'}`}>{l}</span>
         </div>

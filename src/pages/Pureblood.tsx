@@ -42,7 +42,7 @@ export default function Pureblood() {
     const r = { ...score(next), name: name.trim() }
     setTimeout(async () => {
       setResult(r); localStorage.setItem(SAVED, JSON.stringify(r)); setStep('result')
-      confetti({ particleCount: 120, spread: 90, origin: { y: 0.5 }, colors: [HOUSES[r.house].color, '#c9a227', '#fbf6ee'] })
+      confetti({ particleCount: 120, spread: 90, origin: { y: 0.5 }, colors: [HOUSES[r.house].color, '#c9a227', '#fbf8f3'] })
       await sb.rpc('submit_pureblood', { p_name: r.name, p_blood: r.blood, p_house: r.house })
       loadStandings()
     }, 2600)
@@ -83,7 +83,7 @@ export default function Pureblood() {
         {step === 'quiz' && (
           <motion.div key={`q${qi}`} initial={{ opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -60, pointerEvents: 'none' }} transition={{ type: 'spring', stiffness: 200, damping: 22 }}>
             <div className="mb-3 flex gap-1.5">
-              {PUREBLOOD_QUIZ.map((_, i) => <div key={i} className={`h-1.5 flex-1 rounded-full ${i <= qi ? 'bg-rani' : 'bg-line'}`} />)}
+              {PUREBLOOD_QUIZ.map((_, i) => <div key={i} className={`h-1.5 flex-1 rounded-full ${i <= qi ? 'bg-lotus' : 'bg-line'}`} />)}
             </div>
             <Card>
               <Eyebrow>Question {qi + 1} of {PUREBLOOD_QUIZ.length}</Eyebrow>
@@ -93,7 +93,7 @@ export default function Pureblood() {
                   <motion.button key={o.label} onClick={() => answer(o.value)}
                     initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06 }}
                     whileHover={{ x: 4 }} whileTap={{ scale: 0.97 }}
-                    className="rounded-2xl border border-line bg-cream px-4 py-3.5 text-left font-semibold hover:border-rani">
+                    className="rounded-2xl border border-line bg-cream px-4 py-3.5 text-left font-semibold hover:border-lotus">
                     {o.label}
                   </motion.button>
                 ))}
@@ -119,17 +119,17 @@ export default function Pureblood() {
             <div className="relative overflow-hidden rounded-3xl border-[6px] border-double border-gold bg-paper px-6 pb-6 pt-16 text-center shadow-xl">
               <div className="absolute inset-0 opacity-[0.07]" style={{ background: `radial-gradient(circle, ${HOUSES[result.house].color} 0%, transparent 70%)` }} />
               <Eyebrow>Official certificate of</Eyebrow>
-              <h2 className="mt-2 font-display text-[2rem] font-bold leading-tight text-maroon">{BLOOD[result.blood].title}</h2>
+              <h2 className="mt-2 font-display text-[2rem] font-bold leading-tight text-palm">{BLOOD[result.blood].title}</h2>
               {result.name && <p className="mt-2 font-hand text-3xl text-ink">awarded to {result.name}</p>}
               <motion.div initial={{ scale: 0 }} animate={{ scale: 1, rotate: [0, -10, 10, 0] }} transition={{ delay: 0.4, type: 'spring' }}
                 className="mx-auto mt-4 grid size-28 place-items-center rounded-full border-4 text-5xl shadow-inner" style={{ borderColor: HOUSES[result.house].color, background: `${HOUSES[result.house].color}22` }}>
                 {HOUSES[result.house].emoji}
               </motion.div>
-              <p className="mt-3 font-display text-2xl font-bold" style={{ color: HOUSES[result.house].color === '#f2c14e' ? '#8a6a1f' : HOUSES[result.house].color }}>{HOUSES[result.house].name}</p>
+              <p className="mt-3 font-display text-2xl font-bold" style={{ color: HOUSES[result.house].color === '#f2c14e' ? '#80600f' : HOUSES[result.house].color }}>{HOUSES[result.house].name}</p>
               <p className="mx-auto mt-2 max-w-xs text-sm text-ink-soft">{HOUSES[result.house].trait}</p>
               <p className="mx-auto mt-3 max-w-xs text-sm italic text-muted">{BLOOD[result.blood].blurb}</p>
               <motion.div initial={{ scale: 2.5, opacity: 0, rotate: -40 }} animate={{ scale: 1, opacity: 1, rotate: -14 }} transition={{ delay: 0.9, type: 'spring', stiffness: 300, damping: 15 }}
-                className="absolute right-3 top-3 rounded-lg border-2 border-maroon px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-maroon">
+                className="absolute right-3 top-3 rounded-lg border-2 border-palm px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-palm">
                 Verified by<br />the elders
               </motion.div>
             </div>

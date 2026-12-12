@@ -38,7 +38,7 @@ function QuizGame({ guest }: { guest: Guest }) {
       if (i + 1 < total) return setI(i + 1)
       const final = score + (right ? 1 : 0)
       setI(total)
-      if (final >= total * 0.7) confetti({ particleCount: 140, spread: 90, colors: ['#d42a6b', '#c9a227', TEAMS[guest.team].color] })
+      if (final >= total * 0.7) confetti({ particleCount: 140, spread: 90, colors: ['#b83254', '#c9a227', TEAMS[guest.team].color] })
       await sb.rpc('quiz_submit', { p_token: guestToken(), p_score: final, p_total: total })
       loadBoard()
     }, 1300)
@@ -60,13 +60,13 @@ function QuizGame({ guest }: { guest: Guest }) {
         )}
         {q && (
           <motion.div key={`q${i}`} initial={{ opacity: 0, x: 50 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -50, pointerEvents: 'none' }}>
-            <div className="mb-3 flex gap-1">{COUPLE_QUIZ.map((_, n) => <div key={n} className={`h-1.5 flex-1 rounded-full ${n <= i ? 'bg-rani' : 'bg-line'}`} />)}</div>
+            <div className="mb-3 flex gap-1">{COUPLE_QUIZ.map((_, n) => <div key={n} className={`h-1.5 flex-1 rounded-full ${n <= i ? 'bg-lotus' : 'bg-line'}`} />)}</div>
             <Card>
               <Eyebrow>Question {i + 1} of {total}, score {score}</Eyebrow>
               <h2 className="mt-2 font-display text-2xl font-bold leading-snug">{q.q}</h2>
               <div className="mt-4 grid gap-2.5">
                 {q.options.map((o, n) => {
-                  const state = picked === null ? '' : n === q.answer ? 'border-leaf bg-leaf/15' : n === picked ? 'border-rani bg-rani/10' : 'opacity-60'
+                  const state = picked === null ? '' : n === q.answer ? 'border-leaf bg-leaf/15' : n === picked ? 'border-lotus bg-lotus/10' : 'opacity-60'
                   return (
                     <motion.button key={o} onClick={() => pick(n)} whileTap={{ scale: 0.97 }}
                       animate={picked === n && n !== q.answer ? { x: [0, -8, 8, -5, 5, 0] } : {}}
@@ -76,15 +76,15 @@ function QuizGame({ guest }: { guest: Guest }) {
                   )
                 })}
               </div>
-              {picked !== null && q.reveal && <p className="mt-3 text-center font-hand text-xl text-rani">{q.reveal}</p>}
+              {picked !== null && q.reveal && <p className="mt-3 text-center font-hand text-xl text-lotus">{q.reveal}</p>}
             </Card>
           </motion.div>
         )}
         {i === total && (
           <motion.div key="end" initial={{ scale: 0.85, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>
             <Card className="text-center">
-              <p className="font-display text-6xl font-bold text-maroon">{score}/{total}</p>
-              <p className="mt-1 font-hand text-2xl text-rani">{score === total ? 'Basically family already 🙌' : score >= 7 ? 'You know us so well!' : score >= 4 ? 'Not bad at all!' : 'Time to hang out with us more 😄'}</p>
+              <p className="font-display text-6xl font-bold text-palm">{score}/{total}</p>
+              <p className="mt-1 font-hand text-2xl text-lotus">{score === total ? 'Basically family already 🙌' : score >= 7 ? 'You know us so well!' : score >= 4 ? 'Not bad at all!' : 'Time to hang out with us more 😄'}</p>
               <p className="mt-1 text-sm text-muted">+{score * 10} points for {TEAMS[guest.team].name} (best score counts)</p>
               <Btn variant="ghost" className="mt-4" onClick={() => { setScore(0); setI(0) }}>Play again</Btn>
             </Card>

@@ -44,7 +44,7 @@ export function useAnnouncements() {
   useEffect(() => {
     if (!list?.length || !('Notification' in window) || Notification.permission !== 'granted' || localStorage.getItem('hs-push-on') === '1') return
     const fresh = list.filter(a => new Date(a.created_at).getTime() > lastNotified.current)
-    if (fresh.length && lastNotified.current) fresh.slice(0, 2).forEach(a => new Notification(a.title, { body: a.body ?? '', icon: 'favicon.svg' }))
+    if (fresh.length && lastNotified.current) fresh.slice(0, 2).forEach(a => new Notification(a.title, { body: a.body ?? '', icon: 'icon-192.png' }))
     lastNotified.current = Math.max(lastNotified.current, ...list.map(a => new Date(a.created_at).getTime()))
   }, [list])
   const markSeen = () => localStorage.setItem(SEEN, String(Date.now()))

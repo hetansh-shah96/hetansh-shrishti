@@ -40,14 +40,14 @@ export default function Capsule() {
         <Eyebrow className="mt-3 text-gold">Time capsule</Eyebrow>
         <h1 className="mt-1 font-display text-3xl font-bold">A letter for our first anniversary</h1>
         <p className="mx-auto mt-2 max-w-xs text-sm text-white/75">Write to us now. It stays sealed, even from us, until <b>29 May 2028</b>. That’s {days} days away.</p>
-        {count !== null && count > 0 && <p className="mt-3 font-hand text-2xl text-blush">{count} letter{count === 1 ? '' : 's'} sealed so far 💌</p>}
+        {count !== null && count > 0 && <p className="mt-3 font-hand text-2xl text-petal">{count} letter{count === 1 ? '' : 's'} sealed so far 💌</p>}
       </Card>
 
       <AnimatePresence mode="wait">
         {sealed ? (
           <motion.div key="done" initial={{ scale: 0.6, opacity: 0, rotate: -8 }} animate={{ scale: 1, opacity: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 120, damping: 12 }}>
             <Card className="text-center">
-              <motion.div className="mx-auto grid size-24 place-items-center rounded-2xl bg-blush text-5xl" initial={{ y: -40 }} animate={{ y: 0 }} transition={{ type: 'spring', bounce: 0.6 }}>✉️</motion.div>
+              <motion.div className="mx-auto grid size-24 place-items-center rounded-2xl bg-petal text-5xl" initial={{ y: -40 }} animate={{ y: 0 }} transition={{ type: 'spring', bounce: 0.6 }}>✉️</motion.div>
               <h2 className="mt-3 font-display text-2xl font-bold">Sealed until 29 May 2028</h2>
               <p className="mt-1 text-sm text-muted">Thank you. We’ll open it on our first anniversary.</p>
               <Btn variant="ghost" className="mt-4" onClick={() => { setBody(''); setSealed(false) }}>Write another</Btn>

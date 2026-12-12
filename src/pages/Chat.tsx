@@ -48,9 +48,9 @@ function ChatRoom({ guest }: { guest: Guest }) {
       </div>
       <div className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-2">
         {[{ id: 'news', name: 'Updates' } as const, ...CHANNELS].map(c => (
-          <button key={c.id} onClick={() => setChannel(c.id)} className={`relative min-h-11 shrink-0 rounded-full border px-4 py-2 text-sm font-bold ${channel === c.id ? 'border-rani bg-rani text-white' : 'border-line bg-paper text-ink-soft'}`}>
+          <button key={c.id} onClick={() => setChannel(c.id)} className={`relative min-h-11 shrink-0 rounded-full border px-4 py-2 text-sm font-bold ${channel === c.id ? 'border-lotus bg-lotus text-white' : 'border-line bg-paper text-ink-soft'}`}>
             {c.name}
-            {c.id === 'news' && unread > 0 && channel !== 'news' && <span className="absolute -right-1 -top-1 rounded-full bg-rani px-1.5 text-xs font-bold text-white">{unread}</span>}
+            {c.id === 'news' && unread > 0 && channel !== 'news' && <span className="absolute -right-1 -top-1 rounded-full bg-lotus px-1.5 text-xs font-bold text-white">{unread}</span>}
           </button>
         ))}
       </div>
@@ -73,7 +73,7 @@ function ChatRoom({ guest }: { guest: Guest }) {
             <AnimatePresence initial={false}>
               {(msgs ?? []).map(m => (
                 <motion.div key={m.id} layout initial={{ opacity: 0, y: 10, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0 }}
-                  className={`max-w-[82%] rounded-2xl px-3 py-2 ${m.mine ? 'self-end rounded-br-md bg-blush' : 'rounded-bl-md border border-line bg-paper'}`}>
+                  className={`max-w-[82%] rounded-2xl px-3 py-2 ${m.mine ? 'self-end rounded-br-md bg-petal' : 'rounded-bl-md border border-line bg-paper'}`}>
                   {!m.mine && <p className="text-xs font-extrabold" style={{ color: TEAMS[m.team].ink }}>{m.name} <span className="font-semibold text-muted">({m.family})</span></p>}
                   <p className="whitespace-pre-line break-words text-[15px]">{m.body}</p>
                   <p className="mt-0.5 text-right text-xs text-muted">{time(m.created_at)}{m.mine && <button onClick={() => hide(m)} className="ml-1 inline-block min-h-8 px-2 underline">remove</button>}</p>
@@ -87,7 +87,7 @@ function ChatRoom({ guest }: { guest: Guest }) {
             <div className="flex w-full max-w-[528px] gap-2">
               <input id="chat-input" value={text} onChange={e => setText(e.target.value)} maxLength={1000} placeholder={`Message ${CHANNELS.find(c => c.id === channel)?.name ?? 'everyone'}`}
                 className="min-w-0 flex-1 rounded-full border border-line bg-paper px-4 py-3 text-[15px]" />
-              <motion.button whileTap={{ scale: 0.9 }} type="submit" className="grid size-12 shrink-0 place-items-center rounded-full bg-rani text-lg text-white" aria-label="Send"><Icon name="send" className="size-5" /></motion.button>
+              <motion.button whileTap={{ scale: 0.9 }} type="submit" className="grid size-12 shrink-0 place-items-center rounded-full bg-lotus text-lg text-white" aria-label="Send"><Icon name="send" className="size-5" /></motion.button>
             </div>
           </form>
         </>

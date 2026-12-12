@@ -1,28 +1,28 @@
 @import "tailwindcss";
 
-/* Shah² brand tokens — shared with the Shruti & Parth invite family style */
+/* Palette sampled from the final SH logo: ivory paper, gold letters, lotus pink, palm and peacock greens. */
 @theme {
-  --color-cream: #fbf6ee;
-  --color-paper: #fffdf9;
-  --color-line: #ede3d2;
-  --color-ink: #2a1420;
-  --color-ink-soft: #4a2f3b;
-  --color-muted: #7a6670;
-  --color-plum: #3b0f3a;
-  --color-plum-2: #5a1752;
-  --color-rani: #c9265f; /* a touch deeper than #d42a6b so small text passes 4.5:1 on cream */
-  --color-maroon: #7a1631;
-  --color-gold: #c9a227;
-  --color-gold-deep: #8a6a1f;
+  --color-cream: #fbf8f3;
+  --color-paper: #fffefb;
+  --color-line: #ebe3d2;
+  --color-ink: #1f2823;
+  --color-ink-soft: #42504a;
+  --color-muted: #66706a;
+  --color-peacock: #12382f;
+  --color-peacock-2: #1d5244;
+  --color-lotus: #b83254;
+  --color-palm: #1f5a41;
+  --color-gold: #c9971f;
+  --color-gold-deep: #80600f;
   --color-marigold: #f2a93b;
   --color-leaf: #6a9a5b;
-  --color-blush: #f3d6de;
+  --color-petal: #f7dfdc;
 
   --font-display: "Bodoni Moda", Georgia, serif;
   --font-sans: "Manrope", system-ui, sans-serif;
   --font-hand: "Caveat", "Comic Sans MS", cursive;
 
-  --shadow-card: 0 18px 40px -28px rgb(59 15 58 / .55);
+  --shadow-card: 0 18px 40px -28px rgb(18 56 47 / .55);
 }
 
 html, body, #root { min-height: 100%; }
@@ -34,37 +34,39 @@ body {
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior-y: none;
 }
-/* Plum ring with a paper halo: visible on cream, paper and photos. Gold only on dark plum surfaces. */
-:focus-visible { outline: 2px solid var(--color-plum); outline-offset: 2px; box-shadow: 0 0 0 5px var(--color-paper); }
-.night :focus-visible, .bg-plum :focus-visible, .bg-ink :focus-visible { outline-color: var(--color-gold); box-shadow: none; }
-::selection { background: var(--color-blush); color: var(--color-ink); }
-input, textarea { caret-color: var(--color-rani); }
+/* Dark green ring with a paper halo: visible on cream, paper and photos. Gold only on dark green surfaces. */
+:focus-visible { outline: 2px solid var(--color-peacock); outline-offset: 2px; box-shadow: 0 0 0 5px var(--color-paper); }
+.night :focus-visible, .bg-peacock :focus-visible, .bg-ink :focus-visible { outline-color: var(--color-gold); box-shadow: none; }
+::selection { background: var(--color-petal); color: var(--color-ink); }
+input, textarea { caret-color: var(--color-lotus); }
 /* text fields: a visible edge (3:1) on paper */
-input:not([type=checkbox]):not([type=radio]):not([type=range]), textarea, select { border-color: rgb(42 20 32 / .28); }
-input:focus, textarea:focus, select:focus { border-color: var(--color-rani); }
+input:not([type=checkbox]):not([type=radio]):not([type=range]), textarea, select { border-color: rgb(31 40 35 / .5); }
+input:focus, textarea:focus, select:focus { border-color: var(--color-lotus); }
 
 /* paper grain on cream pages */
 .paper {
   background-color: var(--color-cream);
   background-image:
     radial-gradient(circle at 20% 10%, rgb(201 162 39 / .07), transparent 40%),
-    radial-gradient(circle at 90% 80%, rgb(212 42 107 / .06), transparent 45%);
+    radial-gradient(circle at 90% 80%, rgb(224 112 130 / .06), transparent 45%);
 }
 /* night sky for story scenes */
 .night {
   background:
-    radial-gradient(ellipse at 50% 0%, #6b1d5f 0%, transparent 60%),
-    radial-gradient(ellipse at 50% 120%, #2a0a2a 0%, transparent 60%),
-    var(--color-plum);
+    radial-gradient(ellipse at 50% 0%, #23614f 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 120%, #0a231d 0%, transparent 60%),
+    var(--color-peacock);
 }
+/* foil gold is too dark for text on green: lift it there */
+.night .text-gold { color: #e6bd55; }
 .wavy-frame {
   border: 2px dashed transparent;
   background:
-    linear-gradient(var(--color-plum), var(--color-plum)) padding-box,
+    linear-gradient(var(--color-peacock), var(--color-peacock)) padding-box,
     repeating-linear-gradient(45deg, var(--color-gold) 0 6px, transparent 6px 12px) border-box;
 }
 .gold-text {
-  background: linear-gradient(100deg, #8a6a1f 0%, #e8c860 35%, #c9a227 50%, #f6e29a 65%, #8a6a1f 100%);
+  background: linear-gradient(100deg, #80600f 0%, #e8c860 35%, #c9a227 50%, #f6e29a 65%, #80600f 100%);
   background-size: 250% 100%;
   -webkit-background-clip: text; background-clip: text; color: transparent;
   animation: shimmer 6s ease-in-out infinite;
@@ -101,7 +103,7 @@ input, textarea, select { font-size: max(16px, 1em) !important; }
 /* no double-tap zoom delay on buttons and links */
 a, button, [role="button"], label, summary { touch-action: manipulation; }
 img { -webkit-touch-callout: none; }
-/* Installed app: paint the status-bar area like Android does (dark bar, white clock), content starts below it. */
-.status-bar { position: fixed; inset: 0 0 auto 0; height: env(safe-area-inset-top, 0px); background: #0f0e0e; z-index: 100; pointer-events: none; }
-.night input, .night textarea, .bg-plum input, .bg-plum textarea { border-color: rgb(255 255 255 / .35); }
+/* Installed app: paint the status-bar area like Android does (deep green bar, white clock), content starts below it. */
+.status-bar { position: fixed; inset: 0 0 auto 0; height: env(safe-area-inset-top, 0px); background: #0e2b24; z-index: 100; pointer-events: none; }
+.night input, .night textarea, .bg-peacock input, .bg-peacock textarea { border-color: rgb(255 255 255 / .35); }
 .night input:focus, .night textarea:focus { border-color: var(--color-gold); }

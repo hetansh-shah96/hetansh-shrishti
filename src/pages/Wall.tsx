@@ -4,7 +4,7 @@ import { COUPLE, TEAMS, SITE_URL } from '../config'
 import { Couple } from '../components/Characters'
 import { Sparkles } from '../components/Decor'
 import { photoUrl } from '../lib/guest'
-import logoGold from '../assets/logo-gold.png'
+import monogram from '../assets/monogram.webp'
 import { sb } from '../lib/supabase'
 
 // Projector wall (#/wall): open on the venue laptop after signing in to the host console once.
@@ -40,7 +40,7 @@ export default function Wall() {
   }, [key])
   useEffect(() => { const t = setInterval(() => setI(n => n + 1), 7000); return () => clearInterval(t) }, [])
 
-  if (denied || !key) return <div className="grid h-dvh place-items-center bg-plum p-8 text-center text-cream"><p>Sign in to the host console on this device first (#/host), then open #/wall.</p></div>
+  if (denied || !key) return <div className="grid h-dvh place-items-center bg-peacock p-8 text-center text-cream"><p>Sign in to the host console on this device first (#/host), then open #/wall.</p></div>
   const photo = feed?.photos.length ? feed.photos[i % feed.photos.length] : null
   const g = feed?.teams.groom ?? 0, b = feed?.teams.bride ?? 0, pct = g + b ? (g / (g + b)) * 100 : 50
 
@@ -55,7 +55,7 @@ export default function Wall() {
               initial={{ opacity: 0, scale: 1.08 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ opacity: { duration: 1.2 }, scale: { duration: 7, ease: 'linear' } }} />
           ) : (
             <motion.div key="empty" className="absolute inset-0 grid place-items-center text-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-              <div><div className="mx-auto w-80"><Couple /></div><p className="mt-4 font-hand text-4xl text-blush">Your photos will appear here!</p></div>
+              <div><div className="mx-auto w-80"><Couple /></div><p className="mt-4 font-hand text-4xl text-petal">Your photos will appear here!</p></div>
             </motion.div>
           )}
         </AnimatePresence>
@@ -65,9 +65,9 @@ export default function Wall() {
       {/* side panel */}
       <div className="relative flex min-w-0 flex-col gap-5">
         <div className="text-center">
-          <img src={logoGold} alt="" className="mx-auto mb-2 w-28" />
+          <img src={monogram} alt="" className="mx-auto mb-2 w-28" />
           <h1 className="font-display text-5xl font-bold leading-none">{COUPLE.groom} <span className="gold-text italic font-normal">&amp;</span> {COUPLE.bride}</h1>
-          <p className="mt-2 font-hand text-3xl text-blush">29 · 05 · 2027</p>
+          <p className="mt-2 font-hand text-3xl text-petal">29 · 05 · 2027</p>
         </div>
         <div className="rounded-3xl bg-white/10 p-5 text-center">
           <p className="text-sm font-extrabold uppercase tracking-[.3em] text-gold">Happening now</p>

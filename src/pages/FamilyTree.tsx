@@ -11,11 +11,11 @@ const GEN_LABEL = ['Grandparents', 'Parents, uncles & aunts', 'Our generation']
 
 function Avatar({ p, side }: { p: Person; side: Side }) {
   if (p.me) return (
-    <div className="mx-auto size-11 overflow-hidden rounded-full border-2 border-gold bg-blush">
+    <div className="mx-auto size-11 overflow-hidden rounded-full border-2 border-gold bg-petal">
       {side === 'groom' ? <Hetansh outfit="festive" className="-mt-0.5 w-11" /> : <Shrishti outfit="festive" className="-mt-0.5 w-11" />}
     </div>
   )
-  return <div className={`mx-auto grid size-11 place-items-center rounded-full font-display text-lg font-bold text-white ${side === 'groom' ? 'bg-rani' : 'bg-maroon'}`}>{p.name.slice(0, 1)}</div>
+  return <div className={`mx-auto grid size-11 place-items-center rounded-full font-display text-lg font-bold text-white ${side === 'groom' ? 'bg-lotus' : 'bg-palm'}`}>{p.name.slice(0, 1)}</div>
 }
 
 function PersonCard({ p, side, onOpen }: { p: Person; side: Side; onOpen: (p: Person) => void }) {
@@ -60,7 +60,7 @@ function Tree() {
       <div className="relative grid grid-cols-2 rounded-full border border-line bg-paper p-1">
         {(['groom', 'bride'] as Side[]).map(s => (
           <button key={s} onClick={() => setSide(s)} className="relative z-10 py-2 text-sm font-bold">
-            {side === s && <motion.span layoutId="side-pill" className="absolute inset-0 -z-10 rounded-full bg-rani" transition={{ type: 'spring', stiffness: 400, damping: 30 }} />}
+            {side === s && <motion.span layoutId="side-pill" className="absolute inset-0 -z-10 rounded-full bg-lotus" transition={{ type: 'spring', stiffness: 400, damping: 30 }} />}
             <span className={side === s ? 'text-white' : 'text-ink-soft'}>{FAMILY_TREE[s].label}</span>
           </button>
         ))}
@@ -78,7 +78,7 @@ function Tree() {
                     {groups.map((grp, i) => (
                       <motion.div key={grp[0].id} className="flex items-center gap-0.5" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: g * 0.25 + i * 0.06 }}>
                         <PersonCard p={grp[0]} side={side} onOpen={setOpen} />
-                        {grp[1] && <><span className="text-xs text-rani">♥</span><PersonCard p={grp[1]} side={side} onOpen={setOpen} /></>}
+                        {grp[1] && <><span className="text-xs text-lotus">♥</span><PersonCard p={grp[1]} side={side} onOpen={setOpen} /></>}
                       </motion.div>
                     ))}
                   </div>
@@ -106,14 +106,14 @@ function Tree() {
           {[['Kaka / Kaki', 'father’s brother / his wife'], ['Foi / Fuva', 'father’s sister / her husband'], ['Mama / Mami', 'mother’s brother / his wife'],
             ['Masi / Masa', 'mother’s sister / her husband'], ['Dada / Dadi', 'father’s parents'], ['Nana / Nani', 'mother’s parents'],
             ['Bhabhi', 'brother’s wife'], ['Jijaji / Banevi', 'sister’s husband']].map(([t, m]) => (
-            <div key={t} className="rounded-xl bg-cream p-2.5"><p className="font-bold text-maroon">{t}</p><p className="text-xs text-muted">{m}</p></div>
+            <div key={t} className="rounded-xl bg-cream p-2.5"><p className="font-bold text-palm">{t}</p><p className="text-xs text-muted">{m}</p></div>
           ))}
         </div>
       </Card>
 
       {createPortal(<AnimatePresence>
         {open && (
-          <motion.div className="fixed inset-0 z-[60] flex items-end justify-center bg-plum/60" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(null)}>
+          <motion.div className="fixed inset-0 z-[60] flex items-end justify-center bg-peacock/60" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(null)}>
             <motion.div className="w-full max-w-[560px] rounded-t-3xl bg-cream p-6 pb-[calc(2.5rem+env(safe-area-inset-bottom))] text-center" initial={{ y: 300 }} animate={{ y: 0 }} exit={{ y: 300 }} transition={{ type: 'spring', stiffness: 260, damping: 28 }} onClick={e => e.stopPropagation()}>
               <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-line" />
               <Avatar p={open} side={side} />

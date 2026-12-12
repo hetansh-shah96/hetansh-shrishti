@@ -180,7 +180,7 @@ export function FloatingHearts({ count = 5 }: { count?: number }) {
       {Array.from({ length: count }, (_, i) => (
         <motion.span
           key={i}
-          className="absolute bottom-0 text-rani"
+          className="absolute bottom-0 text-lotus"
           style={{ left: `${15 + ((i * 37) % 70)}%`, fontSize: 12 + (i % 3) * 6 }}
           initial={{ y: 0, opacity: 0 }}
           animate={{ y: -110, opacity: [0, 1, 0], x: [0, i % 2 ? 10 : -10, 0] }}

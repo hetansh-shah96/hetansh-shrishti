@@ -29,12 +29,12 @@ export function SceneShrishti() {
   return (
     <div className="absolute inset-0 overflow-hidden bg-[linear-gradient(#fbe3ec_0_66%,#e7b9c8_66%)]">
       {/* sofa */}
-      <div className="absolute bottom-[30%] left-[6%] h-[16%] w-[62%] rounded-t-[40px] border-[3px] border-plum bg-[#6a9a8f]" />
-      <div className="absolute bottom-[26%] left-[4%] h-[8%] w-[66%] rounded-2xl border-[3px] border-plum bg-[#5b877d]" />
+      <div className="absolute bottom-[30%] left-[6%] h-[16%] w-[62%] rounded-t-[40px] border-[3px] border-peacock bg-[#6a9a8f]" />
+      <div className="absolute bottom-[26%] left-[4%] h-[8%] w-[66%] rounded-2xl border-[3px] border-peacock bg-[#5b877d]" />
       {/* framed poster of hearts (K-drama night) */}
       <div className="absolute right-[10%] top-[30%] grid h-24 w-20 place-items-center rounded border-4 border-[#b98c5a] bg-paper text-3xl">💗</div>
       {[0, 1, 2, 3].map(i => (
-        <motion.span key={i} className="absolute text-xl text-rani" style={{ left: `${20 + i * 16}%`, top: '38%' }}
+        <motion.span key={i} className="absolute text-xl text-lotus" style={{ left: `${20 + i * 16}%`, top: '38%' }}
           animate={{ y: [0, -40], opacity: [0, 1, 0] }} transition={{ duration: 2.4, repeat: Infinity, delay: i * 0.6 }}>♥</motion.span>
       ))}
       <motion.div {...pop()} className="absolute bottom-[5%] left-[22%] w-[52%]">
@@ -71,7 +71,7 @@ export function SceneHetansh() {
         <Char who="h" pose="hold" prop={<Book className="w-20" />} at={[90, 62]} />
       </motion.div>
       <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 2.6 }}
-        className="absolute bottom-[9%] right-[4%] rotate-6 rounded-lg bg-paper px-2 py-1 font-hand text-lg font-bold text-maroon shadow">
+        className="absolute bottom-[9%] right-[4%] rotate-6 rounded-lg bg-paper px-2 py-1 font-hand text-lg font-bold text-palm shadow">
         scuba ×2 🤿
       </motion.div>
     </div>
@@ -87,9 +87,9 @@ export function SceneHouses() {
         <path d="M0 120 Q120 70 240 115 T400 100 V200 H0 Z" fill="#6a9a5b" />
       </svg>
       <motion.div initial={{ y: -260 }} animate={{ y: 0 }} transition={{ type: 'spring', delay: 0.4, bounce: 0.5 }}
-        className="absolute left-1/2 top-[29%] w-24 -translate-x-1/2 overflow-hidden rounded-t-[48px] border-[3px] border-plum bg-white text-center shadow-lg">
-        <div className="bg-marigold py-2.5 text-[11px] font-extrabold tracking-wide text-plum">PILVAI</div>
-        <div className="py-1.5 font-display text-2xl font-bold text-plum">0<span className="text-xs"> km</span></div>
+        className="absolute left-1/2 top-[29%] w-24 -translate-x-1/2 overflow-hidden rounded-t-[48px] border-[3px] border-peacock bg-white text-center shadow-lg">
+        <div className="bg-marigold py-2.5 text-[11px] font-extrabold tracking-wide text-peacock">PILVAI</div>
+        <div className="py-1.5 font-display text-2xl font-bold text-peacock">0<span className="text-xs"> km</span></div>
       </motion.div>
       <motion.div className="absolute bottom-[4%] left-[2%] w-[48%]" initial={{ x: '-110%' }} animate={{ x: 0 }} transition={{ type: 'spring', stiffness: 70, delay: 0.2 }}>
         <Char who="h" pose="wave" scarf={['#1f6b45', '#c0c6cc']} />
@@ -98,7 +98,7 @@ export function SceneHouses() {
         <Char who="s" pose="wave" flip scarf={['#f2c230', '#2a2a2a']} />
       </motion.div>
       <motion.div initial={{ scale: 3, opacity: 0, rotate: -30 }} animate={{ scale: 1, opacity: 1, rotate: -10 }} transition={{ delay: 2.8, type: 'spring', stiffness: 260, damping: 14 }}
-        className="absolute left-1/2 top-[48%] -translate-x-1/2 rounded-xl border-4 border-double border-maroon bg-paper/85 px-3 py-1 text-center font-extrabold uppercase leading-tight text-maroon shadow">
+        className="absolute left-1/2 top-[48%] -translate-x-1/2 rounded-xl border-4 border-double border-palm bg-paper/85 px-3 py-1 text-center font-extrabold uppercase leading-tight text-palm shadow">
         <span className="text-[10px] tracking-[.2em]">Both</span><br /><span className="text-lg">Pilvai Purebloods</span><br /><span className="text-sm">✓ Approved</span>
       </motion.div>
     </div>
@@ -107,10 +107,10 @@ export function SceneHouses() {
 
 /** 4 · Montage: food dates, beach sunsets, every Virat century. */
 export function SceneMontage() {
-  const strip = 'absolute inset-x-0 overflow-hidden border-y-[3px] border-plum'
-  const label = 'absolute z-10 rounded-lg bg-paper px-2 py-0.5 font-hand text-xl font-bold text-maroon shadow'
+  const strip = 'absolute inset-x-0 overflow-hidden border-y-[3px] border-peacock'
+  const label = 'absolute z-10 rounded-lg bg-paper px-2 py-0.5 font-hand text-xl font-bold text-palm shadow'
   return (
-    <div className="absolute inset-0 overflow-hidden bg-plum">
+    <div className="absolute inset-0 overflow-hidden bg-peacock">
       {/* food */}
       <motion.div className={`${strip} top-[27%] h-[24%] bg-[#fbe3ec]`} initial={{ x: '-100%' }} animate={{ x: 0 }} transition={{ delay: 0.3, type: 'spring', stiffness: 80 }}>
         {['🍜', '🥟', '🌮', '🍦'].map((e, i) => <span key={e} className="absolute text-2xl" style={{ left: `${44 + i * 12}%`, top: `${10 + (i % 2) * 18}%` }}>{e}</span>)}

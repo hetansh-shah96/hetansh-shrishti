@@ -26,9 +26,6 @@ const Live = lazyRetry(() => import('./pages/Live'))
 const CheckIn = lazyRetry(() => import('./pages/CheckIn'))
 const Wall = lazyRetry(() => import('./pages/Wall'))
 const Capsule = lazyRetry(() => import('./pages/Capsule'))
-const Bingo = lazyRetry(() => import('./pages/Bingo'))
-const LogoBoard = lazyRetry(() => import('./pages/LogoBoard'))
-const LogoBoard2 = lazyRetry(() => import('./pages/LogoBoard2'))
 const OgCard = lazyRetry(() => import('./pages/Exports').then(m => ({ default: m.OgCard })))
 const PrintCard = lazyRetry(() => import('./pages/Exports').then(m => ({ default: m.PrintCard })))
 import { currentPhase, datePhase } from './lib/phase'
@@ -64,10 +61,10 @@ function TabBar() {
         {tabsFor(phase).map(t => (
           <NavLink key={t.to} to={t.to} className="relative flex flex-1 flex-col items-center gap-0.5 pb-2 pt-2.5 text-xs font-bold">
             {({ isActive }) => <>
-              {isActive && <motion.span layoutId="tab-line" className="absolute inset-x-5 top-0 h-[3px] bg-rani" transition={{ type: 'spring', stiffness: 500, damping: 35 }} />}
+              {isActive && <motion.span layoutId="tab-line" className="absolute inset-x-5 top-0 h-[3px] bg-lotus" transition={{ type: 'spring', stiffness: 500, damping: 35 }} />}
               <svg viewBox="0 0 24 24" className={`size-6 ${isActive ? 'text-ink' : 'text-muted'}`} fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round"><path d={ICONS[t.to] ?? ICONS['/fun']} /></svg>
               <span className={isActive ? 'text-ink' : 'text-muted'}>{t.label}</span>
-              {t.badge && unread > 0 && phase >= 3 && <span className="absolute right-[24%] top-1.5 size-2 rounded-full bg-rani" />}
+              {t.badge && unread > 0 && phase >= 3 && <span className="absolute right-[24%] top-1.5 size-2 rounded-full bg-lotus" />}
             </>}
           </NavLink>
         ))}
@@ -79,7 +76,7 @@ function TabBar() {
 function Shell() {
   const loc = useLocation()
   const nav = useNavigate()
-  const fullscreen = ['/', '/story', '/characters', '/stickers', '/wall', '/og', '/print-card', '/logo', '/logo2'].includes(loc.pathname)
+  const fullscreen = ['/', '/story', '/characters', '/stickers', '/wall', '/og', '/print-card'].includes(loc.pathname)
   return (
     <>
       <AnimatePresence mode="wait">
@@ -111,9 +108,6 @@ function Shell() {
             <Route path="/checkin/:event/:code" element={<CheckIn />} />
             <Route path="/wall" element={<Wall />} />
             <Route path="/capsule" element={<Capsule />} />
-            <Route path="/bingo" element={<Bingo />} />
-            <Route path="/logo" element={<LogoBoard />} />
-            <Route path="/logo2" element={<LogoBoard2 />} />
             <Route path="/og" element={<OgCard />} />
             <Route path="/print-card" element={<PrintCard />} />
             <Route path="*" element={<Navigate to="/" replace />} />

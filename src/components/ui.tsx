@@ -16,7 +16,7 @@ export function Card({ children, className = '', delay = 0 }: { children: ReactN
 
 /** Small label above a heading. Sentence case, untracked, readable: used only where it carries a fact (a date, a step). */
 export const Eyebrow = ({ children, className = '' }: { children: ReactNode; className?: string }) =>
-  <p className={`text-[13px] font-semibold text-maroon ${className}`}>{children}</p>
+  <p className={`text-[13px] font-semibold text-palm in-[.night]:text-petal ${className}`}>{children}</p>
 
 export const H2 = ({ children }: { children: ReactNode }) =>
   <h2 className="font-display text-[1.8rem] font-bold leading-tight text-ink">{children}</h2>
@@ -26,9 +26,9 @@ export function Btn({ children, onClick, href, variant = 'primary', className = 
 }) {
   const cls = {
     // One primary recipe everywhere; 'gold' is kept as an alias so older call sites stay valid.
-    primary: 'bg-rani text-white',
-    gold: 'bg-rani text-white',
-    ghost: 'border border-ink/20 bg-paper text-maroon',
+    primary: 'bg-lotus text-white',
+    gold: 'bg-lotus text-white',
+    ghost: 'border border-ink/20 bg-paper text-palm',
   }[variant]
   const base = `inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold transition-colors disabled:cursor-not-allowed disabled:border-transparent disabled:bg-line disabled:text-muted ${cls} ${className}`
   if (href) return <motion.a whileTap={{ scale: 0.95 }} href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className={base}>{children}</motion.a>
@@ -61,9 +61,9 @@ export function LockedTile({ emoji, title, when }: { emoji: string; title: strin
 export function LockedPage({ emoji, title, when, teaser }: { emoji: string; title: string; when: string; teaser: string }) {
   return (
     <div className="pt-16 text-center">
-      <motion.div className="mx-auto grid size-28 place-items-center rounded-full bg-paper text-6xl shadow-[0_18px_40px_-20px_rgba(59,15,58,.5)]"
+      <motion.div className="mx-auto grid size-28 place-items-center rounded-full bg-paper text-6xl shadow-[0_18px_40px_-20px_rgba(18,56,47,.5)]"
         animate={{ rotate: [-4, 4, -4] }} transition={{ duration: 3, repeat: Infinity }}>{emoji}</motion.div>
-      <p className="mt-6 text-sm font-semibold text-maroon">Unlocks {when}</p>
+      <p className="mt-6 text-sm font-semibold text-palm">Unlocks {when}</p>
       <h2 className="mt-2 font-display text-3xl font-bold">{title}</h2>
       <p className="mx-auto mt-2 max-w-xs text-sm text-muted">{teaser}</p>
           </div>
@@ -75,12 +75,12 @@ export function ComesAlive({ icon, title, teaser }: { icon: IconName; title: str
   return (
     <div className="pt-10">
       <div className="rounded-3xl border border-line bg-paper p-6 text-center">
-        <span className="mx-auto grid size-16 place-items-center rounded-2xl bg-blush/60 text-maroon"><Icon name={icon} className="size-8" /></span>
+        <span className="mx-auto grid size-16 place-items-center rounded-2xl bg-petal/60 text-palm"><Icon name={icon} className="size-8" /></span>
         <h2 className="mt-4 font-display text-3xl font-bold">{title}</h2>
         <p className="mx-auto mt-2 max-w-xs text-[15px] text-ink-soft">{teaser}</p>
-        <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-cream px-4 py-2 text-sm font-bold text-maroon"><Icon name="clock" className="size-4" />Comes alive on 28–29 May</p>
+        <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-cream px-4 py-2 text-sm font-bold text-palm"><Icon name="clock" className="size-4" />Comes alive on 28–29 May</p>
       </div>
-      <a href="#/fun" className="mt-4 block py-3 text-center text-sm font-bold text-rani">Back to everything in the app</a>
+      <a href="#/fun" className="mt-4 block py-3 text-center text-sm font-bold text-lotus">Back to everything in the app</a>
     </div>
   )
 }

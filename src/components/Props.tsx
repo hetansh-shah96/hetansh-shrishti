@@ -111,7 +111,7 @@ export function Bat({ className = '' }: { className?: string }) {
 
 export function Placard({ text, className = '' }: { text: string; className?: string }) {
   return (
-    <motion.div className={`whitespace-nowrap rounded-xl border-[3px] border-plum bg-paper px-3 py-1.5 text-center font-hand text-2xl font-bold leading-none text-[#1c4fa3] shadow ${className}`}
+    <motion.div className={`whitespace-nowrap rounded-xl border-[3px] border-peacock bg-paper px-3 py-1.5 text-center font-hand text-2xl font-bold leading-none text-[#1c4fa3] shadow ${className}`}
       animate={{ rotate: [-6, 6, -6] }} transition={{ duration: 1.2, repeat: Infinity }}>{text}</motion.div>
   )
 }

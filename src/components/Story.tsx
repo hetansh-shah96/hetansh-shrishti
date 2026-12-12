@@ -29,7 +29,7 @@ export function SaveTheDate({ onEnter }: { onEnter?: () => void }) {
       <Sparkles count={18} />
       <div className="relative flex h-full flex-col items-center rounded-[28px] border-2 border-gold/60 px-4 pb-4 pt-6 text-center">
         <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-[11px] font-semibold tracking-[.25em] text-gold">WITH LOVE FROM THE SHAHS</motion.p>
-        <motion.h2 initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.3 }} className="mt-4 font-hand text-4xl font-bold text-blush">Save the Date</motion.h2>
+        <motion.h2 initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.3 }} className="mt-4 font-hand text-4xl font-bold text-petal">Save the Date</motion.h2>
         <motion.h1 initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.6, type: 'spring' }}
           className="mt-1 font-display text-5xl font-bold leading-none">
           {COUPLE.groom} <span className="gold-text italic font-normal">&amp;</span><br />{COUPLE.bride}
@@ -44,7 +44,7 @@ export function SaveTheDate({ onEnter }: { onEnter?: () => void }) {
           <AddToCalendar dark className="mt-3 !py-2.5" />
           {onEnter && (
             <motion.button onClick={onEnter} whileTap={{ scale: 0.95 }} animate={{ scale: [1, 1.04, 1] }} transition={{ duration: 1.8, repeat: Infinity }}
-              className="mt-2.5 block w-full rounded-full bg-gold px-6 py-3 text-sm font-extrabold text-plum shadow-[0_0_30px_rgba(201,162,39,.5)]">
+              className="mt-2.5 block w-full rounded-full bg-gold px-6 py-3 text-sm font-extrabold text-peacock shadow-[0_0_30px_rgba(201,162,39,.5)]">
               Open the invite →
             </motion.button>
           )}
@@ -77,19 +77,19 @@ export function StoryPlayer({ onDone }: { onDone: () => void }) {
 
   const Scene = slide.scene === 'date' ? null : SCENES[slide.scene]
   return (
-    <div className="fixed inset-0 z-40 flex justify-center bg-plum pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
+    <div className="fixed inset-0 z-40 flex justify-center bg-peacock pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
       <div className="relative h-full w-full max-w-[480px] overflow-hidden">
         <AnimatePresence mode="wait">
           <motion.div key={shown} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
             {Scene ? <Scene /> : <SaveTheDate onEnter={onDone} />}
             {slide.caption && (
-              <div className="absolute inset-x-4 top-14 z-10 rounded-2xl bg-paper/90 px-4 py-3 text-plum shadow-lg backdrop-blur">
+              <div className="absolute inset-x-4 top-14 z-10 rounded-2xl bg-paper/90 px-4 py-3 text-peacock shadow-lg backdrop-blur">
                 <Caption text={slide.caption} />
               </div>
             )}
           </motion.div>
         </AnimatePresence>
-        <BrushWipe k={wipe} color={['#f3d6de', '#f2c14e', '#d42a6b', '#fbf6ee'][wipe % 4]} />
+        <BrushWipe k={wipe} color={['#f7dfdc', '#f2c14e', '#b83254', '#fbf8f3'][wipe % 4]} />
 
         {/* tap zones (not on the last slide, which has its own button) */}
         {i < last && <>

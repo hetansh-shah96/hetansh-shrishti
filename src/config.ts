@@ -261,17 +261,6 @@ export const PUSH_PUBLIC_KEY = 'BIG7q1ANS7u-ZvSZyCWNRQ25zswVA__U62Z0aao7R-Tf4qLP
 export const WHATSAPP_REMINDER =
   'Hi {name}! 🙏 Just a gentle reminder to RSVP for Hetansh & Shrishti’s wedding on *29 May 2027*. It takes 30 seconds: {link}\n\nThank you! 💌'
 
-// ── Wedding bingo (Phase 4) ── each guest gets a shuffled 4×4 card from this list (needs 15+; one square is FREE)
-export const BINGO_MOMENTS = [
-  'Dhol starts and an uncle jumps in', 'Someone cries at the pheras', 'Groom’s nose caught at Ponkhvu',
-  'A kid falls asleep on chairs', 'Someone asks “beta, when is your turn?”', 'Photographer says “one more!”',
-  'Jutta chupai negotiations begin', 'Someone dances to Dholida', 'An aunty fixes someone’s dupatta',
-  'Second helping of dessert', 'A selfie with the couple', 'Someone talks F1 or Federer with the groom',
-  'Garba circle forms out of nowhere', 'Couple feed each other kansar', 'A WhatsApp forward about the wedding',
-  'Someone says “in our time…”', 'The bride laughs mid-ritual', 'Group photo with 20+ people',
-  'Someone wears #18', 'Kid steals the spotlight on stage',
-]
-
 // ── Where to stay (Phase 2 travel desk) ── researched 28 Nov 2026; confirm before Feb. No prices: they change daily.
 // TODO(Hetansh): if you book a room block / family rate somewhere, add it here with a note.
 export const STAYS: { name: string; tier: 'Closest' | 'Comfort' | 'Premium'; area: string; note: string }[] = [

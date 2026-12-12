@@ -9,7 +9,6 @@ export const MAGAZINE: { path: string; title: string; section: string }[] = [
   { path: '/chat', title: 'Letters & updates', section: 'Chat' },
   { path: '/quiz', title: 'How well do you know us?', section: 'Games' },
   { path: '/pureblood', title: 'The Pilvai Pureblood test', section: 'Games' },
-  { path: '/bingo', title: 'Wedding bingo', section: 'Games' },
   { path: '/hunt', title: 'The scavenger hunt', section: 'Games' },
   { path: '/photos', title: 'The album', section: 'Photos' },
   { path: '/live', title: 'Live from the mandap', section: 'Live' },

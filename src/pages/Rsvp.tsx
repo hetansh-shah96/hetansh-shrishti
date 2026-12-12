@@ -8,6 +8,7 @@ import { Btn, Card, H2, useToast } from '../components/ui'
 import { AddToCalendar } from '../components/AddToCalendar'
 import { PushToggle } from '../components/PushToggle'
 import { getInvite, sb, type Invite } from '../lib/supabase'
+import { inviteCode } from '../lib/guest'
 import { isStandalone, openInstall } from '../lib/install'
 
 type DayAnswer = { coming: boolean | null; count: number | null }
@@ -19,7 +20,9 @@ const input = 'w-full rounded-xl border border-line bg-paper px-3 py-3 text-[15p
 const label = 'mb-1 mt-4 block text-xs font-bold tracking-wide text-ink-soft'
 
 export default function Rsvp() {
-  const { code } = useParams()
+  // The RSVP tab has no code in its address: fall back to the invite saved on this phone, so a family edits its reply instead of sending a second one.
+  const params = useParams()
+  const code = params.code || inviteCode() || undefined
   const toast = useToast()
   const [invite, setInvite] = useState<Invite | null>(null)
   const [loading, setLoading] = useState(!!code)
@@ -84,14 +87,14 @@ export default function Rsvp() {
     setDone(true)
     navigator.vibrate?.([20, 40, 20])
     if (anyYes) {
-      const colors = ['#d42a6b', '#c9a227', '#f2a93b', '#fbf6ee']
+      const colors = ['#b83254', '#c9a227', '#f2a93b', '#fbf8f3']
       confetti({ particleCount: 140, spread: 80, origin: { y: 0.6 }, colors })
       setTimeout(() => confetti({ particleCount: 80, angle: 60, spread: 60, origin: { x: 0 }, colors }), 250)
       setTimeout(() => confetti({ particleCount: 80, angle: 120, spread: 60, origin: { x: 1 }, colors }), 400)
     }
   }
 
-  if (loading) return <p className="pt-20 text-center font-hand text-2xl text-rani">Finding your invite…</p>
+  if (loading) return <p className="pt-20 text-center font-hand text-2xl text-lotus">Finding your invite…</p>
 
   return (
     <div className="space-y-5 pt-6">
@@ -115,7 +118,7 @@ export default function Rsvp() {
                 <button onClick={openInstall} className="mt-3 flex w-full items-center gap-3 rounded-2xl border border-white/20 bg-white/10 p-3 text-left">
                   <img src={`${import.meta.env.BASE_URL}icon-192.png`} alt="" className="size-11 shrink-0 rounded-xl" />
                   <span className="min-w-0 flex-1"><span className="block font-bold">Get the app on your phone</span><span className="block text-xs text-white/70">Live updates on the day, works with poor signal</span></span>
-                  <span className="shrink-0 rounded-full bg-rani px-4 py-2 text-sm font-bold">Install</span>
+                  <span className="shrink-0 rounded-full bg-lotus px-4 py-2 text-sm font-bold">Install</span>
                 </button>
               )}
               {anyYes && <div className="mt-3 text-left"><PushToggle dark /></div>}
@@ -137,15 +140,15 @@ export default function Rsvp() {
               {days.map(d => {
                 const ev = f.events[d.id]
                 return (
-                  <div key={d.id} className={`mt-5 border-t border-line pt-4 ${error && ev.coming == null ? '-mx-2 rounded-2xl px-2 pb-2 ring-2 ring-rani' : ''}`}>
-                    <p className="text-sm font-bold text-rani">{d.label}</p>
+                  <div key={d.id} className={`mt-5 border-t border-line pt-4 ${error && ev.coming == null ? '-mx-2 rounded-2xl px-2 pb-2 ring-2 ring-lotus' : ''}`}>
+                    <p className="text-sm font-bold text-lotus">{d.label}</p>
                     <p className="font-bold">{d.title} {d.tentative && <span className="text-xs font-semibold text-muted">(tentative)</span>}</p>
                     <div className="mt-2 grid grid-cols-2 gap-2">
                       {[true, false].map(v => (
                         <motion.button type="button" key={String(v)} whileTap={{ scale: 0.95 }}
                           aria-pressed={ev.coming === v}
                           onClick={() => setDay(d.id, { coming: v, count: v ? ev.count ?? Math.min(2, max) : ev.count })}
-                          className={`min-h-11 rounded-xl border py-2.5 text-sm font-bold transition ${ev.coming === v ? (v ? 'border-rani bg-rani text-white' : 'border-ink bg-ink text-white') : 'border-line bg-paper text-ink-soft'}`}>
+                          className={`min-h-11 rounded-xl border py-2.5 text-sm font-bold transition ${ev.coming === v ? (v ? 'border-lotus bg-lotus text-white' : 'border-ink bg-ink text-white') : 'border-line bg-paper text-ink-soft'}`}>
                           {v ? 'Joyfully yes' : 'Sadly no'}
                         </motion.button>
                       ))}
@@ -168,14 +171,14 @@ export default function Rsvp() {
               <div className="flex flex-wrap gap-2">
                 {DIETS.map(d => (
                   <button type="button" key={d} onClick={() => setF({ ...f, dietary: d })}
-                    className={`rounded-full border px-3 py-1.5 text-xs font-bold ${f.dietary === d ? 'border-rani bg-rani text-white' : 'border-line bg-paper'}`}>{d}</button>
+                    className={`rounded-full border px-3 py-1.5 text-xs font-bold ${f.dietary === d ? 'border-lotus bg-lotus text-white' : 'border-line bg-paper'}`}>{d}</button>
                 ))}
               </div>
               <label className={label}>Travelling from</label>
               <div className="flex flex-wrap gap-2">
                 {FROM.map(d => (
                   <button type="button" key={d} onClick={() => setF({ ...f, coming_from: d })}
-                    className={`rounded-full border px-3 py-1.5 text-xs font-bold ${f.coming_from === d ? 'border-plum bg-plum text-white' : 'border-line bg-paper'}`}>{d}</button>
+                    className={`rounded-full border px-3 py-1.5 text-xs font-bold ${f.coming_from === d ? 'border-peacock bg-peacock text-white' : 'border-line bg-paper'}`}>{d}</button>
                 ))}
               </div>
               <label className={label} htmlFor="song">A song for the DJ night (optional)</label>
@@ -183,7 +186,7 @@ export default function Rsvp() {
               <label className={label} htmlFor="msg">A note for Hetansh & Shrishti (optional)</label>
               <textarea id="msg" maxLength={1000} rows={3} className={input} value={f.message} onChange={e => setF({ ...f, message: e.target.value })} placeholder="Wishes, advice, embarrassing stories…" />
 
-              {error && <p ref={errorRef} role="alert" className="mt-5 rounded-xl border border-rani/40 bg-blush/50 p-3 text-sm font-semibold text-maroon">{error}</p>}
+              {error && <p ref={errorRef} role="alert" className="mt-5 rounded-xl border border-lotus/40 bg-petal/50 p-3 text-sm font-semibold text-palm">{error}</p>}
               <Btn type="submit" disabled={sending} className="mt-5 w-full py-4 text-base">{sending ? 'Sending…' : invite?.rsvp ? 'Update my RSVP' : 'Send RSVP'}</Btn>
             </Card>
           </motion.form>

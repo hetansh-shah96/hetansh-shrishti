@@ -23,10 +23,10 @@ export function TeamScore({ compact = false }: { compact?: boolean }) {
   const myRank = me ? (players ?? []).findIndex(p => p.id === me) : -1
 
   return (
-    <div className="rounded-3xl border border-line bg-paper p-4 shadow-[0_18px_40px_-28px_rgba(59,15,58,.55)]">
+    <div className="rounded-3xl border border-line bg-paper p-4 shadow-[0_18px_40px_-28px_rgba(18,56,47,.55)]">
       <div className="flex justify-center gap-1">
         {(['teams', 'players'] as const).map(v => (
-          <button key={v} onClick={() => setView(v)} className={`min-h-10 rounded-full px-4 py-2 text-sm font-bold ${view === v ? 'bg-ink text-cream' : 'text-maroon'}`}>
+          <button key={v} onClick={() => setView(v)} className={`min-h-10 rounded-full px-4 py-2 text-sm font-bold ${view === v ? 'bg-ink text-cream' : 'text-palm'}`}>
             {v === 'teams' ? 'Team battle' : 'Top players'}
           </button>
         ))}
@@ -51,7 +51,7 @@ export function TeamScore({ compact = false }: { compact?: boolean }) {
             <motion.span className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 text-base" animate={{ left: `${pct}%` }} transition={{ type: 'spring', stiffness: 60 }}>💥</motion.span>
           </div>
           <p className="mt-2 text-center text-xs text-muted">
-            {s ? `${s.players_groom} vs ${s.players_bride} players. Quiz, photos, hunt and bingo all score.` : 'Loading scores…'}
+            {s ? `${s.players_groom} vs ${s.players_bride} players. Quiz, photos and the hunt all score.` : 'Loading scores…'}
           </p>
         </>
       ) : (
@@ -60,7 +60,7 @@ export function TeamScore({ compact = false }: { compact?: boolean }) {
             <ol className="divide-y divide-line">
               {top.map((p, i) => (
                 <motion.li key={p.id} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.04 }}
-                  className={`flex items-center gap-3 py-2 ${p.id === me ? 'rounded-lg bg-blush/50 px-2' : ''}`}>
+                  className={`flex items-center gap-3 py-2 ${p.id === me ? 'rounded-lg bg-petal/50 px-2' : ''}`}>
                   <span className="w-7 text-center font-display text-lg font-bold text-gold-deep">{i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1}</span>
                   <span className="min-w-0 flex-1 truncate text-sm"><b>{p.name}</b>{p.id === me ? ' (you)' : ''} <span className="text-muted">· {p.family}</span></span>
                   <span className="text-sm">{TEAMS[p.team].emoji}</span>
@@ -68,8 +68,8 @@ export function TeamScore({ compact = false }: { compact?: boolean }) {
                 </motion.li>
               ))}
             </ol>
-          ) : <p className="py-4 text-center text-sm text-muted">No points yet. Play the quiz, bingo or the hunt to get on the board!</p>}
-          {myRank >= top.length && <p className="mt-2 text-center text-xs font-bold text-rani">You’re #{myRank + 1} with {players![myRank].points} points</p>}
+          ) : <p className="py-4 text-center text-sm text-muted">No points yet. Play the quiz or the hunt to get on the board!</p>}
+          {myRank >= top.length && <p className="mt-2 text-center text-xs font-bold text-lotus">You’re #{myRank + 1} with {players![myRank].points} points</p>}
         </div>
       )}
     </div>

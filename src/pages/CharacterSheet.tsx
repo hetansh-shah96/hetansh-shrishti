@@ -8,9 +8,9 @@ import { Bat, BlueRiceBowl, Book, FingerHeart, Laptop, Placard, Pizza, Puppy, Sc
 function Panel({ title, sub, bg, children, dark }: { title: string; sub: string; bg: string; children: ReactNode; dark?: boolean }) {
   return (
     <div className={`relative overflow-hidden rounded-[28px] border-2 border-gold/50 ${bg}`} style={{ height: bg.includes('col-span-2') ? 470 : 600 }}>
-      <div className={`absolute inset-x-0 top-0 z-10 p-5 text-center ${dark ? 'text-cream' : 'text-plum'}`}>
+      <div className={`absolute inset-x-0 top-0 z-10 p-5 text-center ${dark ? 'text-cream' : 'text-peacock'}`}>
         <h3 className="font-display text-3xl font-bold">{title}</h3>
-        <p className={`font-hand text-2xl ${dark ? 'text-blush' : 'text-rani'}`}>{sub}</p>
+        <p className={`font-hand text-2xl ${dark ? 'text-petal' : 'text-lotus'}`}>{sub}</p>
       </div>
       {children}
     </div>
@@ -37,7 +37,7 @@ export default function CharacterSheet() {
         <WaxSeal size={92} />
         <div>
           <p className="text-xs font-bold uppercase tracking-[.3em] text-gold-deep">Character sheet · draft 1</p>
-          <h1 className="font-display text-6xl font-bold leading-none text-ink">Cartoon <span className="text-rani">Hetansh</span> <span className="gold-text italic font-normal">&amp;</span> <span className="text-rani">Shrishti</span></h1>
+          <h1 className="font-display text-6xl font-bold leading-none text-ink">Cartoon <span className="text-lotus">Hetansh</span> <span className="gold-text italic font-normal">&amp;</span> <span className="text-lotus">Shrishti</span></h1>
           <p className="mt-2 font-hand text-3xl text-ink-soft">foodies · beach people · K-drama · cricket crazy</p>
         </div>
       </header>
@@ -98,7 +98,7 @@ export default function CharacterSheet() {
 
         <Panel title="Match day" sub="Team India, jersey no. 18, always" bg="bg-[linear-gradient(#bfe3f2_0_55%,#7fb069_55%)]">
           <div className="absolute inset-x-[10%] top-[55%] h-[8%] rounded-[50%] bg-[#d9c49a]" />
-          {[0, 1, 2].map(i => <div key={i} className="absolute top-[34%] h-16 w-1.5 rounded bg-[#f3d9a8] outline outline-2 outline-plum" style={{ left: `${46 + i * 3}%` }} />)}
+          {[0, 1, 2].map(i => <div key={i} className="absolute top-[34%] h-16 w-1.5 rounded bg-[#f3d9a8] outline outline-2 outline-peacock" style={{ left: `${46 + i * 3}%` }} />)}
           <div className="absolute bottom-8 left-1/2 flex -translate-x-1/2 items-end gap-6">
             <Char who="h" outfit="cricket" pose="hold" prop={<Bat className="w-9 -rotate-[35deg]" />} at={[94, 50]} />
             <Char who="s" outfit="cricket" pose="heart" flip prop={<Placard text="VIRAT 18 ❤" />} at={[12, 18]} />

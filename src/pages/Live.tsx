@@ -23,8 +23,8 @@ function LiveScreen() {
   return (
     <div className="space-y-5 pt-6">
       <Card className="night relative overflow-hidden text-center text-cream">
-        <motion.span className="absolute right-4 top-4 flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-rani" animate={{ opacity: [1, 0.4, 1] }} transition={{ duration: 1.4, repeat: Infinity }}>
-          <span className="size-2 rounded-full bg-rani" /> Live
+        <motion.span className="absolute right-4 top-4 flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-lotus" animate={{ opacity: [1, 0.4, 1] }} transition={{ duration: 1.4, repeat: Infinity }}>
+          <span className="size-2 rounded-full bg-lotus" /> Live
         </motion.span>
         <Eyebrow className="text-gold">Happening now</Eyebrow>
         <AnimatePresence mode="wait">
@@ -39,7 +39,7 @@ function LiveScreen() {
 
       {latest && (
         <Card><Eyebrow>Latest update</Eyebrow><H3 className="mt-1">{latest.title}</H3>{latest.body && <p className="mt-1 whitespace-pre-line text-sm text-ink-soft">{latest.body}</p>}
-          <a href="#/chat" className="mt-1 inline-block py-2 text-sm font-bold text-rani">All updates ›</a></Card>
+          <a href="#/chat" className="mt-1 inline-block py-2 text-sm font-bold text-lotus">All updates ›</a></Card>
       )}
 
       <JoinGate why="Reactions">{() => <ReactionPad />}</JoinGate>

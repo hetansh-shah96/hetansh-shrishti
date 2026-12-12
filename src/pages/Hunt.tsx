@@ -35,7 +35,7 @@ function HuntList({ guest }: { guest: Guest }) {
     setBusy(t.id)
     try {
       await uploadPhoto(f, { album: 'Scavenger Hunt', caption: t.task, huntTask: t.id, huntPoints: t.pts })
-      confetti({ particleCount: 80, spread: 70, origin: { y: 0.7 }, colors: [TEAMS[guest.team].color, '#c9a227', '#d42a6b'] })
+      confetti({ particleCount: 80, spread: 70, origin: { y: 0.7 }, colors: [TEAMS[guest.team].color, '#c9a227', '#b83254'] })
       toast(`+${t.pts} for ${TEAMS[guest.team].name}! ${TEAMS[guest.team].emoji}`)
       setNonce(n => n + 1)
     } catch { toast('Upload failed, try again') }
@@ -47,8 +47,8 @@ function HuntList({ guest }: { guest: Guest }) {
       <div><H2>Scavenger hunt</H2>
         <p className="mt-1 text-sm text-muted">Each photo also goes into the “Scavenger Hunt” album for everyone to see.</p></div>
       <Card className="!p-4">
-        <div className="flex items-baseline justify-between"><span className="text-sm font-bold">Your points</span><span className="font-display text-3xl font-bold text-maroon tabular-nums">{points}<span className="text-base text-muted">/{max}</span></span></div>
-        <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-line"><motion.div className="h-full bg-rani" animate={{ width: `${(points / max) * 100}%` }} /></div>
+        <div className="flex items-baseline justify-between"><span className="text-sm font-bold">Your points</span><span className="font-display text-3xl font-bold text-palm tabular-nums">{points}<span className="text-base text-muted">/{max}</span></span></div>
+        <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-line"><motion.div className="h-full bg-lotus" animate={{ width: `${(points / max) * 100}%` }} /></div>
       </Card>
       <input ref={input} type="file" accept="image/*" capture="environment" hidden onChange={e => { onFile(e.target.files?.[0]); e.target.value = '' }} />
       <div className="grid gap-2.5">

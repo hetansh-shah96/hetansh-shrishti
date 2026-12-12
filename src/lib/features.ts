@@ -23,7 +23,6 @@ export const FEATURES: Feature[] = [
   { to: '/story', icon: 'play', title: 'Our story', blurb: 'Replay the save-the-date', group: 'play' },
   { to: '/live', icon: 'live', title: 'Live on the day', short: 'Live', blurb: 'Ritual tracker, reactions, livestream', group: 'day' },
   { to: '/photos', icon: 'camera', title: 'Photo albums', blurb: 'Everyone’s photos from every event', group: 'day' },
-  { to: '/bingo', icon: 'grid', title: 'Wedding bingo', short: 'Bingo', blurb: 'Spot the moments, complete a line', group: 'day' },
   { to: '/hunt', icon: 'search', title: 'Scavenger hunt', blurb: 'Snap the list, score for your side', group: 'day' },
 ]
 

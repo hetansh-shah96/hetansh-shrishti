@@ -25,7 +25,7 @@ function Arrive({ guest }: { guest: Guest }) {
     const { error } = await sb.rpc('checkin', { p_token: guestToken(), p_event: event, p_code: code, p_people: people })
     if (error) return toast(error.message.includes('code') ? 'This QR code isn’t valid. Ask at the welcome desk' : 'Could not check in, try again')
     setDone(true); navigator.vibrate?.([30, 50, 30])
-    confetti({ particleCount: 160, spread: 100, origin: { y: 0.6 }, colors: ['#d42a6b', '#c9a227', '#f2a93b', '#fbf6ee'] })
+    confetti({ particleCount: 160, spread: 100, origin: { y: 0.6 }, colors: ['#b83254', '#c9a227', '#f2a93b', '#fbf8f3'] })
   }
   if (!day) return <p className="pt-20 text-center text-muted">This check-in link isn’t recognised.</p>
   return (
@@ -38,7 +38,7 @@ function Arrive({ guest }: { guest: Guest }) {
             <h1 className="mt-2 font-display text-4xl font-bold">Welcome, {guest.name}! 🎉</h1>
             <p className="mt-1 text-white/75">{guest.family} · {people} {people > 1 ? 'people' : 'person'} checked in</p>
             <div className="mx-auto mt-4 w-56"><Couple /></div>
-            <p className="mt-2 font-hand text-2xl text-blush">So happy you made it</p>
+            <p className="mt-2 font-hand text-2xl text-petal">So happy you made it</p>
             <div className="mt-4 grid grid-cols-2 gap-2"><Btn variant="gold" href="#/live">Live updates</Btn><Btn variant="ghost" href="#/photos">Add photos</Btn></div>
           </motion.div>
         ) : (
